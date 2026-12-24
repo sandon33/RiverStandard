@@ -154,9 +154,9 @@ P2 · 8 days · Requires P16 · editor and test runner · Proposed target `scrip
 
 P2 · 8 days · Requires P17 · editor and test runner · Proposed target `resources/missions.tres`
 
-- [ ] P18-T001 — Create surveyor tutorial mission. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P18-T002 — Add courier defence and survival timer. Run [QA-18](testing.md#qa-18) and attach results.
-- [ ] Exit check — Courier loss triggers fallback marker and win advances once.
+- [x] P18-T001 — Create surveyor tutorial mission. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P18-T002 — Add courier defence and survival timer. Run [QA-18](testing.md#qa-18) and attach results.
+- [x] Exit check — Courier loss triggers fallback marker and win advances once.
 
 ## P19 · Persistence
 

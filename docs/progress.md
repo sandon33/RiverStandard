@@ -4,7 +4,7 @@
 
 ## Current handoff
 
-Phase 17 (`P17-T001`, `P17-T002`, QA-17 exit check) verified on 2026-12-24. **36 of 50 implementation tasks verified.** Next unblocked task: `P18-T001` (Scenarios — Mira surveyor tutorial, Daran courier defence — final Alpha phase!) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 18 (`P18-T001`, `P18-T002`, QA-18 exit check) verified on 2026-12-24 — **Alpha milestone (P14–P18) complete.** **38 of 50 implementation tasks verified.** Next unblocked task: `P19-T001` (Persistence — migration, backup recovery, replay checkpoints) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
@@ -12,7 +12,7 @@ Phase 17 (`P17-T001`, `P17-T002`, QA-17 exit check) verified on 2026-12-24. **36
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
 | Slice | P05–P10 | 26 | Complete (2026-12-24) |
 | MVP | P11–P13 | 12 | Complete (2026-12-24) |
-| Alpha | P14–P18 | 44 | In progress (P14–P17 done) |
+| Alpha | P14–P18 | 44 | Complete (2026-12-24) |
 | Persistence | P19–P19 | 5 | Open |
 | Optional network | P20–P20 | 12 | Open |
 | Beta | P21–P22 | 14 | Open |
@@ -61,3 +61,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P16-T002 | Godot 4.8.stable.official.6b1d9928d | 0–99 | Validated **100/100 `salt_reach`** and **100/100 `pine_narrows`** seeds: `max_route_diff=2 <= 2` cells, 100% resource parity (30/30 per side). QA-15 regression passed. | `tests/qa16_terrain_test.gd` | Start P17-T001 |
 | P17-T001 | Godot 4.8.stable.official.6b1d9928d | — | Implemented `TerritorySystem` (`scripts/territory.gd`): Charter unlock rules (`doctrine + yard + 2 houses`, `350F 150G`), Ridge Compact `-10 G` rider discount, River Standard sites (`60 W`, `12 m` aura). | `tests/qa17_territory_test.gd` | P17-T002 |
 | P17-T002 | Godot 4.8.stable.official.6b1d9928d | — | Defender pauses capture, empty site decays `1s/s`, **15 clear seconds flip ownership**, overlapping standards cap loaded speed at **1.2× base (`3.6 m/s`)**, and tribute transfers atomically. QA-16 regression passed. | `tests/qa17_territory_test.gd` | Start P18-T001 |
+| P18-T001 | Godot 4.8.stable.official.6b1d9928d | — | Added `MissionDef`, `resources/missions.tres` (`surveyor_tutorial`, Mira), and `ScenarioRunner` (`scripts/sim/scenario_runner.gd`) unlocking `courier_defence` cleanly on completion. | `tests/qa18_scenarios_test.gd` | P18-T002 |
+| P18-T002 | Godot 4.8.stable.official.6b1d9928d | — | Added Daran `courier_defence` mission: courier loss activates **fallback marker at `(47,26)`**, and 60 s survival win **advances exactly once** despite repeated triggers. QA-17 regression passed. | `tests/qa18_scenarios_test.gd` | Start P19-T001 |

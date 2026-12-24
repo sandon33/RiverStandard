@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.19 · 2026-12-24 · Phase 18 Scenarios — Alpha Complete (P18-T001, P18-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P18-T001`, `P18-T002`, and QA-18 exit check. **Alpha milestone (P14–P18) complete.**
+- **Changes**:
+  - Added `scripts/sim/mission_def.gd` (`MissionDef`), `resources/missions.tres` (`surveyor_tutorial`, Mira), and `scripts/sim/scenario_runner.gd` (`ScenarioRunner`).
+  - Implemented Daran `courier_defence` mission with courier-loss fallback marker at `(47,26)`, 60 s survival timer, and single-fire win advancement.
+  - Added headless test `tests/qa18_scenarios_test.gd` (tutorial unlock, fallback marker on courier loss, single-fire win). Re-ran `QA-17` regression (passed).
+
 ## 0.1.18 · 2026-12-24 · Phase 17 Territory & River Standard (P17-T001, P17-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

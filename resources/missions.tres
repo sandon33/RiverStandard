@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sim/mission_def.gd" id="1_mis"]
+
+[resource]
+script = ExtResource("1_mis")
+id = &"surveyor_tutorial"
+title = "The Knotted Cord"
+cast_name = "Mira"
+objective_text = "Guide workers to gather and deposit wood along the marked route."
+survival_duration_s = 0.0
+next_mission_id = &"courier_defence"
+fallback_marker_cell = Vector2i(18, 48)
