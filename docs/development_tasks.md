@@ -34,9 +34,9 @@ P0 · 3 days · Requires P01 · editor and test runner · Proposed target `scrip
 
 P0 · 5 days · Requires P02 · editor and test runner · Proposed target `scripts/grid.gd`
 
-- [ ] P03-T001 — Block water and reserve cells. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P03-T002 — Generate Twin Fords and route around wall. Run [QA-03](testing.md#qa-03) and attach results.
-- [ ] Exit check — Both spawns reach both fords on 100 seeds.
+- [x] P03-T001 — Block water and reserve cells. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P03-T002 — Generate Twin Fords and route around wall. Run [QA-03](testing.md#qa-03) and attach results.
+- [x] Exit check — Both spawns reach both fords on 100 seeds.
 
 ## P04 · Movement
 

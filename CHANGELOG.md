@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.4 · 2026-12-24 · Phase 03 Grid & Twin Fords (P03-T001, P03-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P03-T001`, `P03-T002`, and QA-03 exit check.
+- **Changes**:
+  - Added `scripts/grid.gd` (`NavGrid`): 2 m cell grid with `DRY`/`WATER`/`FORD`, atomic whole-footprint reservation/release, `passability_revision`, flood-fill, and 8-neighbour A* (binary min-heap, forbids cutting blocked corners).
+  - Added `scripts/sim/map_generator.gd` (`TwinFordsGenerator`): 96×96 symmetric Twin Fords layout per `docs/maps.md` (river cols 45–50, fords rows 24–29 & 66–71, hall origins `(14,46)`/`(78,46)`, standard sites `(43,27)`/`(52,68)`, 60 mirrored resources, route length parity ≤ 2 cells, retry up to 16× with fallback).
+  - Added headless test `tests/qa03_grid_test.gd`: verified atomic reservations, wall routing without corner cutting, determinism on seed 41, and **100/100 seeds (0–99) reachable with 0 fallbacks**. Re-ran `QA-02` and `QA-01` regressions (both passed).
+
 ## 0.1.3 · 2026-12-24 · Phase 02 Controls (P02-T001, P02-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
