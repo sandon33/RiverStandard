@@ -1,11 +1,17 @@
 class_name MatchController
 extends Node3D
 
-## Root controller for a single match instance.
-## Owns MatchState, immutable Definitions, and the fixed 50 ms simulation clock.
+## Root controller for a single playable match instance.
+## Owns MatchState, immutable Definitions, and all connected simulation systems.
+## Visual presentation lives cleanly in TerrainRenderer, EntityViewManager, and RuntimeHUD.
 
 signal tick_completed(tick_index: int, sim_time_s: float)
+signal match_initialized(map_data: Dictionary)
 signal match_restarted(match_seed: int)
+signal match_ended(result: StringName)
+signal entity_spawned(entity_id: int)
+signal entity_removed(entity_id: int)
+signal hud_message(text: String)
 
 const FIXED_DT_S: float = 0.05
 const FIXED_DT_MS: int = 50
@@ -14,9 +20,27 @@ const DEFAULT_SEED: int = 41
 var definitions: Definitions = Definitions.new()
 var state: MatchState = MatchState.new()
 var commands: CommandQueue = CommandQueue.new()
+var economy: EconomySystem = EconomySystem.new()
+var construction: ConstructionSystem = ConstructionSystem.new()
+var production: ProductionSystem = ProductionSystem.new()
+var combat: CombatSystem = CombatSystem.new()
+var vision: VisionSystem = VisionSystem.new()
+var research: ResearchSystem = ResearchSystem.new()
+var movement: MovementSystem = MovementSystem.new()
+var territory: TerritorySystem = TerritorySystem.new()
+var governor: GovernorAI = GovernorAI.new()
+var grid: NavGrid = NavGrid.new()
+var map_data: Dictionary = {}
+var culture: CultureDef
+var hall_ids: Dictionary = {}
+var tutorial: TutorialTracker = TutorialTracker.new()
+
 var paused: bool = false
 var _accumulator_s: float = 0.0
 var _initialized: bool = false
+var _next_group_id: int = 1
+var _next_building_id: int = 9000
+var _scout_targets: Array[Vector2i] = []
 
 
 func _ready() -> void:
@@ -34,19 +58,52 @@ func start_match(match_seed: int = DEFAULT_SEED) -> void:
 	definitions.load_defaults()
 	var errors := definitions.validate()
 	assert(errors.is_empty(), "Definitions validation failed: %s" % ", ".join(errors))
+
+	if culture == null:
+		culture = load("res://resources/league.tres") as CultureDef
+	if culture == null:
+		culture = CultureDef.new()
+
 	_accumulator_s = 0.0
 	paused = false
+	_next_group_id = 1
+	_next_building_id = 9000
 	commands.clear()
-	state.reset(match_seed)
+	movement.clear()
+	territory.clear()
+	tutorial.reset()
+
+	var boot := MatchBootstrap.setup_mirrored_match(
+		match_seed, culture, definitions, state, economy, construction,
+		production, combat, vision, research, governor
+	)
+	grid = boot["grid"]
+	map_data = boot["map_data"]
+	hall_ids = boot["hall_ids"]
+
+	# Register the two fixed River Standard crossing sites
+	var stds: Array = map_data.get("standards", [])
+	for i in range(stds.size()):
+		territory.register_site(i + 1, grid.cell_to_world(stds[i]), 0)
+
+	_scout_targets = [map_data["ford_north"], map_data["ford_south"]]
+
+	# Assign initial AI gathering so opponent visibly works right away
+	_assign_initial_ai_workers()
+
+	# Center camera on local player's hall at startup
+	var cam_rig := get_node_or_null("CameraRig") as CameraRig
+	if cam_rig != null and hall_ids.has(1):
+		var hall_pos: Vector3 = state.entities[hall_ids[1]]["position"]
+		cam_rig.focus_point(hall_pos)
+
 	_initialized = true
+	match_initialized.emit(map_data)
 
 
 func restart() -> void:
 	var current_seed := state.seed
-	_accumulator_s = 0.0
-	paused = false
-	commands.clear()
-	state.reset(current_seed)
+	start_match(current_seed)
 	match_restarted.emit(current_seed)
 
 
@@ -67,4 +124,271 @@ func advance_time(delta_s: float) -> int:
 func step_tick() -> void:
 	state.tick += 1
 	state.sim_time_s = float(state.tick) * FIXED_DT_S
+
+	# 1. Process queued player commands
+	var ready_cmds := commands.pop_for_tick(state.tick)
+	for cmd in ready_cmds:
+		_execute_command(cmd)
+
+	# 2. Step movement & sync positions across systems
+	movement.step(FIXED_DT_S, grid, state.entities)
+	for eid in state.entities.keys():
+		var rec: Dictionary = state.entities[eid]
+		if bool(rec.get("is_structure", false)):
+			continue
+		var pos: Vector3 = rec.get("position", Vector3.ZERO)
+		var cell := grid.world_to_cell(pos)
+		rec["cell"] = cell
+		if economy.workers.has(eid):
+			var w: Dictionary = economy.workers[eid]
+			if w["state"] == EconomySystem.WorkerState.IDLE:
+				w["position"] = pos
+			else:
+				# Economy owns moving gatherer positions
+				rec["position"] = w["position"]
+				rec["cell"] = grid.world_to_cell(w["position"])
+		if combat.combatants.has(eid):
+			combat.combatants[eid]["position"] = rec["position"]
+		vision.move_observer(eid, rec["cell"])
+
+	# 3. Step economy (gather, travel, deposit)
+	var prev_deposits := economy.deposited_events
+	economy.step(FIXED_DT_S)
+	if economy.deposited_events > prev_deposits:
+		tutorial.record_event(&"wood_deposited")
+	for wid in economy.workers.keys():
+		if not state.entities.has(wid):
+			continue
+		var w: Dictionary = economy.workers[wid]
+		if w["state"] != EconomySystem.WorkerState.IDLE:
+			state.entities[wid]["position"] = w["position"]
+			state.entities[wid]["cell"] = grid.world_to_cell(w["position"])
+			state.entities[wid]["gathering"] = (w["state"] == EconomySystem.WorkerState.GATHERING)
+		else:
+			state.entities[wid]["gathering"] = false
+
+	# 4. Step active construction foundations (player 1 auto-advances when placed with >=1 worker)
+	for bid in construction.foundations.keys():
+		var f: Dictionary = construction.foundations[bid]
+		if bool(f["finished"]):
+			continue
+		var workers_count := 1 if int(f["owner_id"]) == 1 else 0
+		if workers_count > 0:
+			var upd := construction.advance_build(bid, FIXED_DT_S, workers_count)
+			if state.entities.has(bid):
+				state.entities[bid]["build_stage"] = int(upd["stage"])
+				state.entities[bid]["build_progress"] = float(upd["progress"])
+			if bool(upd["finished"]):
+				_on_building_finished(bid, upd)
+
+	# 5. Step unit production queues
+	var spawned := production.step(FIXED_DT_S, grid, state)
+	for ev in spawned:
+		var new_id := int(ev["entity_id"])
+		var oid := int(ev["owner_id"])
+		var def_id: StringName = ev["def_id"]
+		var cell: Vector2i = ev["cell"]
+		var wpos := grid.cell_to_world(cell)
+		state.entities[new_id]["cell"] = cell
+		state.entities[new_id]["is_structure"] = false
+		var udef := definitions.get_unit(def_id)
+		if def_id == &"worker":
+			economy.register_worker(new_id, oid, wpos, udef.speed_mps)
+			if oid == 2:
+				_assign_worker_to_nearest_source(new_id, oid, &"wood" if (new_id % 2 == 0) else &"food")
+		combat.register_unit(new_id, oid, udef, wpos, def_id == &"bow")
+		vision.register_observer(new_id, oid, cell, udef.sight_m)
+		entity_spawned.emit(new_id)
+
+	# 6. Step combat & clear dead entities
+	var c_res := combat.step(FIXED_DT_S)
+	for dead_id in c_res["dead"]:
+		_remove_entity(int(dead_id))
+	if c_res["result"] != &"" and state.phase == MatchState.Phase.ACTIVE:
+		state.phase = MatchState.Phase.RESULT
+		match_ended.emit(c_res["result"])
+
+	# 7. Step research & vision
+	research.step(FIXED_DT_S, combat)
+	vision.step_tick(state.entities, state.tick)
+
+	# 8. Step enemy AI governor
+	var west_exit: Vector2i = map_data.get("west_exit", Vector2i(18, 48))
+	governor.step(FIXED_DT_S, definitions, grid, economy, construction, production, state, west_exit, _scout_targets, false)
+
 	tick_completed.emit(state.tick, state.sim_time_s)
+
+
+func issue_train(owner_id: int, unit_id: StringName) -> Dictionary:
+	var udef := definitions.get_unit(unit_id)
+	if udef == null:
+		return {"accepted": false, "reason": "unknown_unit"}
+	var producer_id := -1
+	for pid in production.producers.keys():
+		var p: Dictionary = production.producers[pid]
+		if int(p["owner_id"]) == owner_id and (p["produces"] as Array).has(unit_id):
+			producer_id = int(pid)
+			break
+	if producer_id < 0:
+		hud_message.emit("No producer for %s" % String(unit_id))
+		return {"accepted": false, "reason": "no_producer"}
+	var res := production.enqueue_unit(producer_id, owner_id, udef, economy)
+	if bool(res["accepted"]):
+		hud_message.emit("Training %s..." % String(unit_id))
+	else:
+		hud_message.emit("Cannot train: %s" % String(res["reason"]))
+	return res
+
+
+func issue_build(owner_id: int, building_id: StringName, origin_cell: Vector2i) -> Dictionary:
+	var bdef := definitions.get_building(building_id)
+	if bdef == null:
+		return {"placed": false, "reason": "unknown_building"}
+	var bid := _next_building_id
+	_next_building_id += 1
+	var res := construction.place_foundation(bid, owner_id, bdef, origin_cell, 0, grid, economy, true)
+	if not bool(res["placed"]):
+		hud_message.emit("Cannot build: %s" % String(res["reason"]))
+		return res
+	var sz: Vector2i = res["size"]
+	var center_cell := Vector2i(origin_cell.x + int(sz.x / 2), origin_cell.y + int(sz.y / 2))
+	var wpos := grid.cell_to_world(center_cell)
+	state.entities[bid] = {
+		"id": bid,
+		"def_id": building_id,
+		"owner_id": owner_id,
+		"position": wpos,
+		"cell": center_cell,
+		"is_structure": true,
+		"build_stage": ConstructionSystem.Stage.STAKES,
+		"build_progress": 0.0,
+	}
+	combat.register_structure(bid, owner_id, bdef, wpos, false)
+	if owner_id == 1 and building_id == &"house":
+		tutorial.record_event(&"house_placed")
+	hud_message.emit("Placed %s foundation" % String(building_id))
+	entity_spawned.emit(bid)
+	return {"placed": true, "building_id": bid, "cell": origin_cell}
+
+
+func find_source_near(world_pos: Vector3, radius_m: float = 2.6) -> int:
+	var best_id := -1
+	var best_d := radius_m
+	for sid in economy.sources.keys():
+		var s: Dictionary = economy.sources[sid]
+		if int(s["amount"]) <= 0:
+			continue
+		var d := world_pos.distance_to(s["position"])
+		if d <= best_d:
+			best_d = d
+			best_id = int(sid)
+	return best_id
+
+
+func find_enemy_near(owner_id: int, world_pos: Vector3, radius_m: float = 2.8) -> int:
+	var best_id := -1
+	var best_d := radius_m
+	for eid in state.entities.keys():
+		var rec: Dictionary = state.entities[eid]
+		if int(rec.get("owner_id", -1)) == owner_id:
+			continue
+		var d := world_pos.distance_to(rec.get("position", Vector3.ZERO))
+		if d <= best_d:
+			best_d = d
+			best_id = int(eid)
+	return best_id
+
+
+func _execute_command(cmd: Dictionary) -> void:
+	var order_type: StringName = cmd["order_type"]
+	var actors: Array = cmd["actor_ids"]
+	var target_pos: Vector3 = cmd["target_pos"]
+	var target_eid: int = int(cmd["target_entity_id"])
+	var issuer_id: int = int(cmd["issuer_id"])
+
+	if order_type == &"gather":
+		for aid in actors:
+			if economy.workers.has(aid) and economy.assign_gather(int(aid), target_eid):
+				tutorial.record_event(&"tree_selected")
+		return
+
+	if order_type == &"attack":
+		for aid in actors:
+			combat.set_target(int(aid), target_eid)
+		return
+
+	if order_type == &"stop" or order_type == &"hold":
+		for aid in actors:
+			combat.set_target(int(aid), -1)
+			if economy.workers.has(aid):
+				economy.workers[aid]["state"] = EconomySystem.WorkerState.IDLE
+		return
+
+	if order_type == &"move" or order_type == &"attack_move":
+		var unit_ids: Array[int] = []
+		for aid in actors:
+			var id_int := int(aid)
+			if state.entities.has(id_int) and not bool(state.entities[id_int].get("is_structure", false)):
+				unit_ids.append(id_int)
+				if economy.workers.has(id_int):
+					economy.workers[id_int]["state"] = EconomySystem.WorkerState.IDLE
+				combat.set_target(id_int, -1)
+		if not unit_ids.is_empty():
+			var goal_cell := grid.world_to_cell(target_pos)
+			var gid := _next_group_id
+			_next_group_id += 1
+			movement.issue_group_move(gid, unit_ids, goal_cell, MovementSystem.Formation.LINE, grid, state.entities, 3.0)
+
+
+func _on_building_finished(building_id: int, f: Dictionary) -> void:
+	var did: StringName = f["def_id"]
+	var oid := int(f["owner_id"])
+	var origin: Vector2i = f["origin"]
+	var sz: Vector2i = f["size"]
+	var bdef := definitions.get_building(did)
+	var center_pos := grid.cell_to_world(origin)
+	if did == &"depot":
+		economy.register_depot(building_id, oid, center_pos)
+	if did == &"house":
+		production.set_player_pop(oid, production.get_pop_used(oid), production.get_pop_cap(oid) + bdef.pop_provided)
+	if not bdef.produces.is_empty():
+		production.register_producer(building_id, oid, origin, sz, bdef.produces, origin + Vector2i(sz.x + 1, 1))
+	hud_message.emit("%s complete!" % String(did).capitalize())
+
+
+func _remove_entity(entity_id: int) -> void:
+	vision.remove_observer_immediately(entity_id)
+	economy.workers.erase(entity_id)
+	production.destroy_producer(entity_id)
+	if construction.foundations.has(entity_id):
+		construction.destroy_foundation(entity_id, grid)
+	state.entities.erase(entity_id)
+	entity_removed.emit(entity_id)
+
+
+func _assign_initial_ai_workers() -> void:
+	var idx := 0
+	for wid in economy.workers.keys():
+		if int(economy.workers[wid]["owner_id"]) == 2:
+			_assign_worker_to_nearest_source(int(wid), 2, &"food" if idx < 3 else &"wood")
+			idx += 1
+
+
+func _assign_worker_to_nearest_source(worker_id: int, owner_id: int, kind: StringName) -> void:
+	if not economy.workers.has(worker_id):
+		return
+	var pos: Vector3 = economy.workers[worker_id]["position"]
+	var best_sid := -1
+	var best_d := INF
+	for sid in economy.sources.keys():
+		var s: Dictionary = economy.sources[sid]
+		if s["kind"] != kind or int(s["amount"]) <= 0:
+			continue
+		if (s["claimants"] as Array).size() >= int(s["max_slots"]):
+			continue
+		var d := pos.distance_to(s["position"])
+		if d < best_d:
+			best_d = d
+			best_sid = int(sid)
+	if best_sid >= 0:
+		economy.assign_gather(worker_id, best_sid)

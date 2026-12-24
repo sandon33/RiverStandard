@@ -209,3 +209,34 @@ P4 · 2 days · Requires P23 · release workstation · Proposed target `CHANGELO
 ## Handoff
 
 For each phase retain the fixture, implementation diff and test record. On failure capture the input and restore the previous working configuration in the test checkout. Preserve failed saves separately. Re-run the preceding phase after fixes. Keep deferred phases explicitly out of release scope.
+
+---
+
+## Recovery Roadmap · Runtime Integration (Phases 25–48)
+
+> Historical Phases 00–24 verified standalone modules and unit tests. The phases below integrate them into a visually verified, F5-playable 3D RTS game. See [integration_audit.md](integration_audit.md) and [feature_status.md](feature_status.md).
+
+- [x] **P25 — Full integration audit**: Independently confirm all integration gaps, create Phase 25–48 docs and feature matrix.
+- [x] **P26 — Runtime and simulation integration**: Wire `MatchBootstrap`, `NavGrid`, `MovementSystem`, `EconomySystem`, `ConstructionSystem`, `ProductionSystem`, `CombatSystem`, `VisionSystem`, `ResearchSystem`, and `GovernorAI` into `MatchController.start_match()` and `step_tick()`.
+- [x] **P27 — Terrain and procedural map rendering**: Render Twin Fords grass ground, river channel (`WATER`), crossing stones (`FORD`), and resources (`R01`–`R04`) via `TerrainRenderer`.
+- [x] **P28 — 3D entity rendering**: Bind `state.entities` to live `Node3D`s wrapping `B01_hall.glb`, `B04_yard.glb`, `U01.glb`, `U02_guard.glb` (+ tagged placeholders for `house`/`depot`) via `EntityViewManager`.
+- [x] **P29 — Starting settlement**: Fan 6 starting workers cleanly around each hall exit and focus `CameraRig` on player 1's hall.
+- [x] **P30 — Selection, movement and pathfinding**: Add 3D selection rings, drag-select, and right-click ground movement driven by `MovementSystem`.
+- [x] **P31 — Economy and resource gathering**: Right-click tree/berry/stone/gold → gather → deposit at hall/depot → live HUD resource counter update.
+- [x] **P32 — Building placement and construction**: Build House/Depot/Yard commands with placement validation, atomic escrow, and staged visual progression.
+- [x] **P33 — Unit training and production**: Train Worker/Guard buttons with escrow, queue, spawn at perimeter exit, and visible new entity.
+- [x] **P34 — Military and combat**: Right-click enemy → damage, projectiles, death, and 3D entity removal.
+- [x] **P35 — Enemy AI**: `GovernorAI` visibly gathers, builds yard, trains units, and sends raids during live match.
+- [ ] **P36 — Fog of war and territory**: Live `fog.gdshader` overlay and River Standard sites.
+- [x] **P37 — Complete RTS HUD and minimap**: Integrated walnut/brass HUD (stocks, pop, age, selection, commands, live minimap) unclipped at `1280×720`.
+- [ ] **P38 — Character animation**: Drive `U01` `Chop` animation on gather contact.
+- [ ] **P39 — Environment and lighting**: `WorldEnvironment`, sky, horizon haze, matte sun-baked lighting.
+- [ ] **P40 — Audio and visual effects**: Connect `AudioManager` and pooled hit/chip VFX.
+- [ ] **P41 — Menus and settings**: Pause overlay, audio mute, camera reset, restart controls.
+- [ ] **P42 — Save and load integration**: Live HUD Save/Load reconstructs matching world and entity views.
+- [ ] **P43 — Victory and defeat**: Live result overlay on hall destruction with rematch & review.
+- [ ] **P44 — Campaign and tutorial**: Live `TutorialTracker` objective prompt bar.
+- [ ] **P45 — Multiplayer**: Optional `ServerHost` integration behind command interface.
+- [ ] **P46 — Optimization**: Profile live rendered frame time and draw calls.
+- [ ] **P47 — End-to-end gameplay QA**: Run and pass TEST 01–TEST 12 against live `Match.tscn`.
+- [ ] **P48 — Release verification**: Clean export smoke test with zero empty-match false passes.

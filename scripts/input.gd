@@ -260,7 +260,7 @@ func dispatch_order(order_type: StringName, target_pos: Vector3, target_entity_i
 
 
 func _dispatch_ground_order(screen_pos: Vector2, order_type: StringName) -> void:
-	if _camera_rig == null or _camera_rig.camera == null:
+	if _camera_rig == null or _camera_rig.camera == null or _match == null:
 		return
 	var cam := _camera_rig.camera
 	var origin := cam.project_ray_origin(screen_pos)
@@ -271,6 +271,18 @@ func _dispatch_ground_order(screen_pos: Vector2, order_type: StringName) -> void
 	if t < 0.0:
 		return
 	var ground_hit := origin + dir * t
+
+	# Context-sensitive right-click: enemy -> attack, resource -> gather, ground -> move
+	if order_type == &"move":
+		var enemy_id := _match.find_enemy_near(local_player_id, ground_hit, 3.0)
+		if enemy_id >= 0:
+			dispatch_order(&"attack", ground_hit, enemy_id)
+			return
+		var src_id := _match.find_source_near(ground_hit, 2.8)
+		if src_id >= 0:
+			dispatch_order(&"gather", ground_hit, src_id)
+			return
+
 	dispatch_order(order_type, ground_hit)
 
 

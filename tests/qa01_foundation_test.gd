@@ -53,6 +53,9 @@ func _run_all() -> void:
 
 	# 3. Verify 600 fixed ticks take exactly 30 simulated seconds (50 ms step)
 	match_node.start_match(41)
+	var base_count: int = match_node.state.entities.size()
+	var base_next_id: int = match_node.state.next_entity_id
+	_assert_true(base_count == 14, "Expected 14 starting entities (2 halls + 12 workers), got %d" % base_count)
 	var ticks_ran: int = match_node.advance_time(30.0)
 	_assert_true(ticks_ran == 600, "Expected 600 ticks in 30.0 s, got %d" % ticks_ran)
 	_assert_true(match_node.state.tick == 600, "Expected state.tick == 600, got %d" % match_node.state.tick)
@@ -64,20 +67,22 @@ func _run_all() -> void:
 	_assert_true(paused_ticks == 0 and match_node.state.tick == 600, "Paused match must not advance ticks")
 	match_node.paused = false
 
-	# 4. Verify entity ID allocation and restart clears IDs & runtime state
+	# 4. Verify entity ID allocation and restart restores exact starting settlement (14 entities: 2 halls + 12 workers)
+	var pre_add_count: int = match_node.state.entities.size()
+	var pre_add_next: int = match_node.state.next_entity_id
 	var id1: int = match_node.state.register_entity(&"worker", 1)
 	var id2: int = match_node.state.register_entity(&"guard", 2)
-	_assert_true(id1 == 1 and id2 == 2, "Expected IDs 1 and 2, got %d and %d" % [id1, id2])
-	_assert_true(match_node.state.entities.size() == 2, "Expected 2 registered entities before restart")
+	_assert_true(id1 == pre_add_next and id2 == pre_add_next + 1, "Expected sequential IDs %d and %d, got %d and %d" % [pre_add_next, pre_add_next + 1, id1, id2])
+	_assert_true(match_node.state.entities.size() == pre_add_count + 2, "Expected 2 added entities before restart")
 
 	match_node.restart()
 	_assert_true(match_node.state.seed == 41, "Restart must preserve seed 41")
 	_assert_true(match_node.state.tick == 0, "Restart must reset tick to 0")
 	_assert_true(match_node.state.sim_time_s == 0.0, "Restart must reset sim_time_s to 0.0")
-	_assert_true(match_node.state.next_entity_id == 1, "Restart must reset next_entity_id to 1")
-	_assert_true(match_node.state.entities.is_empty(), "Restart must clear entities")
+	_assert_true(match_node.state.next_entity_id == base_next_id, "Restart must reset next_entity_id to %d" % base_next_id)
+	_assert_true(match_node.state.entities.size() == base_count, "Restart must restore exact %d starting entities" % base_count)
 	var id_after: int = match_node.state.register_entity(&"worker", 1)
-	_assert_true(id_after == 1, "First ID after restart must be 1, got %d" % id_after)
+	_assert_true(id_after == base_next_id, "First ID after restart must be %d, got %d" % [base_next_id, id_after])
 
 	match_node.queue_free()
 	if _failed:

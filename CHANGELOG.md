@@ -2,6 +2,21 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.0 · 2026-12-24 · First Playable Integration Milestone (P25–P35, P37)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d` (D3D12 Forward+, RTX 3060 Ti).
+- **Recovery audit**: Created `docs/integration_audit.md`, `docs/runtime_integration.md`, `docs/playable_game_roadmap.md`, `docs/visual_acceptance_tests.md`, `docs/asset_integration.md`, `docs/gameplay_acceptance_tests.md`, `docs/feature_status.md`, and `docs/integration_progress.md`; extended `docs/development_tasks.md` with Phases 25–48.
+- **Runtime integration**:
+  - Wired `MatchBootstrap`, `NavGrid`, `MovementSystem`, `EconomySystem`, `ConstructionSystem`, `ProductionSystem`, `CombatSystem`, `VisionSystem`, `ResearchSystem`, `TerritorySystem`, and `GovernorAI` into `scripts/sim/match.gd` (`start_match()` and `step_tick()`).
+  - Added `scripts/view/terrain_renderer.gd` (Twin Fords `192×192 m` grass, river, fords, standard sites, 60 resource nodes).
+  - Added `scripts/view/entity_view_manager.gd` binding live `Node3D`s to `B01_hall.glb`, `B04_yard.glb`, `U01.glb` (`Chop` anim), and `U02_guard.glb` + team discs & glowing brass selection rings.
+  - Added `scripts/view/runtime_hud.gd`, `scripts/view/minimap_view.gd`, `WorldEnvironment`, and full unclipped `1280×720` HUD in `scenes/Match.tscn`.
+  - Upgraded `scripts/input.gd` with context-sensitive right-click (enemy → attack, resource → gather, ground → move).
+  - Visually inspected real D3D12 screenshots under `docs/evidence/phase_29/`, `phase_30/`, `phase_33/`; caught and fixed top-bar HUD overlap, bright roof exposure, and worker arc clearance.
+- **Verification**:
+  - `tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12** with real D3D12 rendering (0 errors).
+  - Updated `tests/qa01_foundation_test.gd` for populated 14-entity starting settlement; `QA-01`, `QA-02`, and `QA-23` all passed.
+
 ## 0.1.25 · 2026-12-24 · Phase 24 Support Rehearsal — Roadmap Complete (P24-T001, P24-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`, Blender `5.2.4 LTS`.

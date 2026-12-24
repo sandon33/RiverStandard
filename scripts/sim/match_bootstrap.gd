@@ -64,16 +64,21 @@ static func setup_mirrored_match(
 		combat.register_structure(hid, oid, hall_def, grid.cell_to_world(h_center), true)
 		vis.register_observer(hid, oid, h_center, 16.0)
 
-		for _i in range(culture.starting_workers):
+		for i in range(culture.starting_workers):
+			var angle := -1.0 + float(i) * (2.0 / maxf(1.0, float(culture.starting_workers - 1)))
+			var dir_x := 1.0 if oid == 1 else -1.0
+			var offset := Vector3(dir_x * (1.8 + cos(angle) * 2.2), 0.0, sin(angle) * 3.4)
+			var spawn_world := exit_world + offset
+			var spawn_cell := grid.world_to_cell(spawn_world)
 			var wid := state.register_entity(&"worker", oid, {
-				"position": exit_world,
-				"cell": exit_cell,
+				"position": spawn_world,
+				"cell": spawn_cell,
 				"speed_mps": worker_def.speed_mps,
 				"is_structure": false,
 			})
-			eco.register_worker(wid, oid, exit_world, worker_def.speed_mps)
-			combat.register_unit(wid, oid, worker_def, exit_world, false)
-			vis.register_observer(wid, oid, exit_cell, worker_def.sight_m)
+			eco.register_worker(wid, oid, spawn_world, worker_def.speed_mps)
+			combat.register_unit(wid, oid, worker_def, spawn_world, false)
+			vis.register_observer(wid, oid, spawn_cell, worker_def.sight_m)
 
 	# Register map resources as gatherable sources
 	var src_id := 1000
