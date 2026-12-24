@@ -4,13 +4,13 @@
 
 ## Current handoff
 
-Phase 04 (`P04-T001`, `P04-T002`, QA-04 exit check) verified on 2026-12-24 — **Prototype milestone (P00–P04) complete.** **10 of 50 implementation tasks verified.** Next unblocked task: `P05-T001` (Vertical Slice — Gathering + first Blender worker) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 05 (`P05-T001`, `P05-T002`, QA-05 exit check) verified on 2026-12-24. **12 of 50 implementation tasks verified.** Next unblocked task: `P06-T001` (Construction — footprints & staged foundation) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
 |---|---|---|---|
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
-| Slice | P05–P10 | 26 | Open |
+| Slice | P05–P10 | 26 | In progress (P05 done) |
 | MVP | P11–P13 | 12 | Open |
 | Alpha | P14–P18 | 44 | Open |
 | Persistence | P19–P19 | 5 | Open |
@@ -35,3 +35,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P03-T002 | Godot 4.8.stable.official.6b1d9928d | 0–99 | Implemented `TwinFordsGenerator` (`scripts/sim/map_generator.gd`) with 180° mirroring, river cols 45–50, ford rows 24–29 & 66–71, standard sites `(43,27)`/`(52,68)`, 60 mirrored resources, and route parity check. 100/100 seeds reachable with 0 fallbacks. QA-02 & QA-01 regressions passed. | `tests/qa03_grid_test.gd` | Start P04-T001 |
 | P04-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Implemented `MovementSystem.allocate_formation_slots` (`LINE`, `COLUMN`, `SQUARE`) mapping 12 units to unique walkable cells. Repeated calls deterministic with 12/12 unique cells. | `tests/qa04_movement_test.gd` | P04-T002 |
 | P04-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Squads compress to `COLUMN` inside fords and restore `LINE` on exit (Z-spread > X-spread). Both north & south ford crossings completed in **18.7 s** (limit 90 s) with **0 blocked-cell entries**. Full Prototype regressions (`QA-03`, `QA-02`, `QA-01`) passed. | `tests/qa04_movement_test.gd` | Start P05-T001 |
+| P05-T001 | Godot 4.8.stable.official.6b1d9928d / Blender 5.2.4 LTS | — | Implemented `EconomySystem` (`scripts/economy.gd`) with source interaction slots (3rd worker rejected when 2 slots full), fractional cargo preservation, and type-switch deposit rule. Exported matte low-poly `U01` worker (`1.75 m`, 2 material slots, grounded at Y=0) from `art_source/units/U01_worker.blend` to `assets/models/units/U01.glb`. | `tests/qa05_economy_test.gd` | P05-T002 |
+| P05-T002 | Godot 4.8.stable.official.6b1d9928d | — | Controlled 120 s fixture (6 m each way, 2 slots) deposited **160 wood** in 16 single-transaction deposit events; duplicate receipt ignored; depot removal redirected returning worker with 10 wood cargo intact to backup depot. QA-04 regression passed. | `tests/qa05_economy_test.gd` | Start P06-T001 |

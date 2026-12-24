@@ -50,9 +50,9 @@ P0 · 5 days · Requires P03 · editor and test runner · Proposed target `scrip
 
 P1 · 4 days · Requires P04 · Blender and Godot · Proposed target `scripts/economy.gd`
 
-- [ ] P05-T001 — Implement source slots and cargo. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P05-T002 — Deposit and redirect after depot removal. Run [QA-05](testing.md#qa-05) and attach results.
-- [ ] Exit check — Two workers deliver 160 wood in controlled 120 s fixture.
+- [x] P05-T001 — Implement source slots and cargo. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P05-T002 — Deposit and redirect after depot removal. Run [QA-05](testing.md#qa-05) and attach results.
+- [x] Exit check — Two workers deliver 160 wood in controlled 120 s fixture.
 
 ## P06 · Construction
 

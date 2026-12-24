@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.6 · 2026-12-24 · Phase 05 Gathering & U01 Worker (P05-T001, P05-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`, Blender `5.2.4 LTS`.
+- **Tasks**: Completed `P05-T001`, `P05-T002`, and QA-05 exit check.
+- **Changes**:
+  - Built and exported first Blender worker asset `assets/models/units/U01.glb` (1.75 m, 2 matte palette materials: clay `#B56B47`, reed `#C5AB70`, grounded at `Y=0`; editable source saved at `e:\WORK\GAME\Vasu\art_source\units\U01_worker.blend`).
+  - Added `scripts/economy.gd` (`EconomySystem`): source interaction slots, fractional cargo accumulation, single-transaction receipt-guarded deposits, depletion retargeting within 12 m, and depot-removal redirection with cargo intact.
+  - Added headless test `tests/qa05_economy_test.gd`: verified **160 wood deposited in 120 s**, slot limit enforcement, duplicate deposit rejection, depot-removal redirect with intact cargo, and imported `U01.glb` dimensions. Re-ran `QA-04` regression (passed).
+
 ## 0.1.5 · 2026-12-24 · Phase 04 Movement — Prototype Complete (P04-T001, P04-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
