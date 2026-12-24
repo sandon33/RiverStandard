@@ -4,14 +4,14 @@
 
 ## Current handoff
 
-Phase 10 (`P10-T001`, `P10-T002`, QA-10 exit check) verified on 2026-12-24 — **Vertical Slice milestone (P05–P10) complete.** **22 of 50 implementation tasks verified.** Next unblocked task: `P11-T001` (Research — doctrine exclusion, modifiers, serialization) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 11 (`P11-T001`, `P11-T002`, QA-11 exit check) verified on 2026-12-24. **24 of 50 implementation tasks verified.** Next unblocked task: `P12-T001` (Culture — Silt League roster & AI mirror) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
 |---|---|---|---|
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
 | Slice | P05–P10 | 26 | Complete (2026-12-24) |
-| MVP | P11–P13 | 12 | Open |
+| MVP | P11–P13 | 12 | In progress (P11 done) |
 | Alpha | P14–P18 | 44 | Open |
 | Persistence | P19–P19 | 5 | Open |
 | Optional network | P20–P20 | 12 | Open |
@@ -47,3 +47,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P09-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Standard AI on seed 41 built yard, trained **5 guards & 3 bows**, scouted both crossings, and issued a **reachable raid at 222.3 s** (limit 720 s), keeping 2 defenders home. QA-08 regression passed. | `tests/qa09_governor_test.gd` | Start P10-T001 |
 | P10-T001 | Godot 4.8.stable.official.6b1d9928d | — | Implemented `VisionSystem` (`scripts/vision.gd`) with explored/current masks, ridge line-of-sight blocking, immediate dead-observer removal, dated structure silhouettes, and `shaders/fog.gdshader`. | `tests/qa10_vision_test.gd` | P10-T002 |
 | P10-T002 | Godot 4.8.stable.official.6b1d9928d | — | Single-source `get_permitted_view()` confirmed **hidden enemy squad absent from hover, audio, minimap, and target list** before crossing boundary and visible after; dead observer removed moving unit immediately while retaining structure silhouette (`last_seen_tick=10`). QA-09 regression passed. | `tests/qa10_vision_test.gd` | Start P11-T001 |
+| P11-T001 | Godot 4.8.stable.official.6b1d9928d | — | Added `DoctrineDef`, `resources/doctrine.tres`, and `ResearchSystem` (`scripts/sim/research.gd`) with mutual exclusion between `deep_baskets` and `drill_ground`, pending lock, and cancel refund clearing pending choice. | `tests/qa11_research_test.gd` | P11-T002 |
+| P11-T002 | Godot 4.8.stable.official.6b1d9928d | — | Serialized pending and completed doctrines; idempotent `applied_mods` guard ensured **repeated load (3×) granted +10 guard HP bonus exactly once** (`90 -> 100`). QA-10 regression passed. | `tests/qa11_research_test.gd` | Start P12-T001 |

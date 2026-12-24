@@ -98,9 +98,9 @@ P1 · 4 days · Requires P09 · editor and test runner · Proposed target `shade
 
 P1 · 3 days · Requires P10 · editor and test runner · Proposed target `resources/doctrine.tres`
 
-- [ ] P11-T001 — Validate doctrine exclusion. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P11-T002 — Apply modifiers and serialize pending choice. Run [QA-11](testing.md#qa-11) and attach results.
-- [ ] Exit check — Repeated load grants guard bonus exactly once.
+- [x] P11-T001 — Validate doctrine exclusion. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P11-T002 — Apply modifiers and serialize pending choice. Run [QA-11](testing.md#qa-11) and attach results.
+- [x] Exit check — Repeated load grants guard bonus exactly once.
 
 ## P12 · Culture
 

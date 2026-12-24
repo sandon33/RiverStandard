@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.12 · 2026-12-24 · Phase 11 Research (P11-T001, P11-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P11-T001`, `P11-T002`, and QA-11 exit check.
+- **Changes**:
+  - Added `scripts/sim/doctrine_def.gd` (`DoctrineDef`), `resources/doctrine.tres` (`drill_ground`), and `scripts/sim/research.gd` (`ResearchSystem`): mutually exclusive Settlement-age doctrines (`deep_baskets` vs `drill_ground`), cancellation refunds clearing pending choice, mid-research serialization, and idempotent once-only modifier application.
+  - Added headless test `tests/qa11_research_test.gd` (doctrine exclusion, cancel, mid-research reload, and 3× repeated load granting `+10` guard HP exactly once). Re-ran `QA-10` regression (passed).
+
 ## 0.1.11 · 2026-12-24 · Phase 10 Vision — Vertical Slice Complete (P10-T001, P10-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

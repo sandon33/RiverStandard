@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DoctrineDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sim/doctrine_def.gd" id="1_doc"]
+
+[resource]
+script = ExtResource("1_doc")
+id = &"drill_ground"
+display_name = "Drill ground"
+cost = {
+"food": 100,
+"wood": 30
+}
+research_time_s = 45.0
+exclusive_group = &"settlement_doctrine"
+modifier_key = &"guard_hp_bonus"
+modifier_value = 10
