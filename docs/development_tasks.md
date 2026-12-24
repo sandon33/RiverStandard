@@ -74,9 +74,9 @@ P1 · 3 days · Requires P06 · editor and test runner · Proposed target `scrip
 
 P1 · 5 days · Requires P07 · editor and test runner · Proposed target `scripts/combat.gd`
 
-- [ ] P08-T001 — Resolve hits and cooldowns. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P08-T002 — Add projectiles and hall defeat. Run [QA-08](testing.md#qa-08) and attach results.
-- [ ] Exit check — 12 stationary bow hits kill guard and simultaneous hall losses draw.
+- [x] P08-T001 — Resolve hits and cooldowns. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P08-T002 — Add projectiles and hall defeat. Run [QA-08](testing.md#qa-08) and attach results.
+- [x] Exit check — 12 stationary bow hits kill guard and simultaneous hall losses draw.
 
 ## P09 · Opponent
 

@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.9 · 2026-12-24 · Phase 08 Combat (P08-T001, P08-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P08-T001`, `P08-T002`, and QA-08 exit check.
+- **Changes**:
+  - Added `scripts/combat.gd` (`CombatSystem`): `max(1, base + bonus - armor)` damage, persistent cooldowns across target switches, 18 m/s aimed projectiles (0.6 m radius, dodgeable, no friendly fire), simultaneous hit resolution before deaths, and hall defeat/draw evaluation.
+  - Added headless test `tests/qa08_combat_test.gd` (**12 stationary bow shots killed guard, last arrow left at 22.0 s**; dodge verified; simultaneous hall losses drew). Re-ran `QA-07` regression (passed).
+
 ## 0.1.8 · 2026-12-24 · Phase 07 Production (P07-T001, P07-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
