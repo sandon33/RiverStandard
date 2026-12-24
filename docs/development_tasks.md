@@ -170,9 +170,9 @@ P2 · 5 days · Requires P18 · editor and test runner · Proposed target `scrip
 
 P3 · 12 days · Requires P19 · editor and test runner · Proposed target `scripts/server.gd`
 
-- [ ] P20-T001 — Validate two clients on host. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P20-T002 — Simulate loss and reconnect. Run [QA-20](testing.md#qa-20) and attach results.
-- [ ] Exit check — Repeated orders charge once and rejoin restores permitted view within 60 s.
+- [x] P20-T001 — Validate two clients on host. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P20-T002 — Simulate loss and reconnect. Run [QA-20](testing.md#qa-20) and attach results.
+- [x] Exit check — Repeated orders charge once and rejoin restores permitted view within 60 s.
 
 ## P21 · Performance
 

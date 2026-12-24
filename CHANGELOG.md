@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.21 · 2026-12-24 · Phase 20 Network Pilot (P20-T001, P20-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P20-T001`, `P20-T002`, and QA-20 exit check.
+- **Changes**:
+  - Added `scripts/server.gd` (`ServerHost`): host-authoritative 2-client validation, content-version check, foreign-actor rejection, idempotent sequence ack (repeated orders charge once), filtered vision snapshot delivery, and 60 s reconnect window.
+  - Added headless test `tests/qa20_network_test.gd` (2 clients, version mismatch rejected, repeated order charged once, rejoin at 30 s restored filtered view, expired at 65 s). Re-ran `QA-19` regression (passed).
+
 ## 0.1.20 · 2026-12-24 · Phase 19 Persistence (P19-T001, P19-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
