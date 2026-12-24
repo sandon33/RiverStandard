@@ -138,9 +138,9 @@ P2 · 6 days · Requires P14 · editor and test runner · Proposed target `scene
 
 P2 · 7 days · Requires P15 · Blender and Godot · Proposed target `resources/biomes.tres`
 
-- [ ] P16-T001 — Author dry and snow variants. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P16-T002 — Validate routes and resource parity. Run [QA-16](testing.md#qa-16) and attach results.
-- [ ] Exit check — 100 seeds per biome pass two-cell route tolerance.
+- [x] P16-T001 — Author dry and snow variants. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P16-T002 — Validate routes and resource parity. Run [QA-16](testing.md#qa-16) and attach results.
+- [x] Exit check — 100 seeds per biome pass two-cell route tolerance.
 
 ## P17 · Territory
 

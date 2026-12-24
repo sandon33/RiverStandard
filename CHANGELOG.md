@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.17 · 2026-12-24 · Phase 16 Terrain Biomes (P16-T001, P16-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P16-T001`, `P16-T002`, and QA-16 exit check.
+- **Changes**:
+  - Added `scripts/sim/biome_def.gd` (`BiomeDef`), `resources/biomes.tres` (`salt_reach` dry variant), and `scripts/sim/biome_generator.gd` (`BiomeGenerator`) supporting `salt_reach` (2 passes) and `pine_narrows` (snow, 3 cliff passes).
+  - Added headless test `tests/qa16_terrain_test.gd`: **100/100 `salt_reach`** and **100/100 `pine_narrows`** seeds pass with `max_route_diff = 2 <= 2` cells and 100% resource parity. Re-ran `QA-15` regression (passed).
+
 ## 0.1.16 · 2026-12-24 · Phase 15 Feedback & Audio (P15-T001, P15-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
