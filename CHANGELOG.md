@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.10 · 2026-12-24 · Phase 09 Opponent AI (P09-T001, P09-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P09-T001`, `P09-T002`, and QA-09 exit check.
+- **Changes**:
+  - Added `scripts/governor.gd` (`GovernorAI`): ranked planner (Easy 4s / Standard 2s / Hard 1s) managing defense, housing reserves, worker production, yard placement, 2:1 guard/bow training, crossing scouting, reachable raiding, and rejected-action logging.
+  - Added headless test `tests/qa09_governor_test.gd` (seed 41: built yard, trained 5 guards & 3 bows, scouted both fords, issued reachable raid at **222.3 s**, keeping 2 defenders home). Re-ran `QA-08` regression (passed).
+
 ## 0.1.9 · 2026-12-24 · Phase 08 Combat (P08-T001, P08-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

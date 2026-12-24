@@ -82,9 +82,9 @@ P1 · 5 days · Requires P07 · editor and test runner · Proposed target `scrip
 
 P1 · 6 days · Requires P08 · editor and test runner · Proposed target `scripts/governor.gd`
 
-- [ ] P09-T001 — Schedule economy decisions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P09-T002 — Scout and send first raid. Run [QA-09](testing.md#qa-09) and attach results.
-- [ ] Exit check — Standard AI trains troops and issues a reachable raid by 12 min on seed 41.
+- [x] P09-T001 — Schedule economy decisions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P09-T002 — Scout and send first raid. Run [QA-09](testing.md#qa-09) and attach results.
+- [x] Exit check — Standard AI trains troops and issues a reachable raid by 12 min on seed 41.
 
 ## P10 · Vision
 
