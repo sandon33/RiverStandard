@@ -200,7 +200,10 @@ func select_nearest_at(screen_pos: Vector2, max_px: float = 28.0) -> Array[int]:
 		if dist <= best_dist:
 			best_dist = dist
 			best_id = int(eid)
-	selected_ids = [best_id] if best_id >= 0 else []
+	var next_sel: Array[int] = []
+	if best_id >= 0:
+		next_sel.append(best_id)
+	selected_ids = next_sel
 	selection_changed.emit(selected_ids)
 	return selected_ids
 
