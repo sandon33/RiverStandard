@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.8 · 2026-12-24 · Phase 07 Production (P07-T001, P07-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P07-T001`, `P07-T002`, and QA-07 exit check.
+- **Changes**:
+  - Added `scripts/production.gd` (`ProductionSystem`): 5-slot producer queues, atomic population & resource escrow, unstarted/active cancel refunds, zero-refund producer destruction cleanup, nearest-to-rally perimeter exit spawning, and `blocked_exit` hold.
+  - Added headless test `tests/qa07_production_test.gd` (blocked exit retained paid order and released exactly 1 paid unit when cleared; no duplicate spawns; cancel refund and destroy cleanup verified). Re-ran `QA-06` regression (passed).
+
 ## 0.1.7 · 2026-12-24 · Phase 06 Construction (P06-T001, P06-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

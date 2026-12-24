@@ -66,9 +66,9 @@ P1 · 4 days · Requires P05 · editor and test runner · Proposed target `scene
 
 P1 · 3 days · Requires P06 · editor and test runner · Proposed target `scripts/production.gd`
 
-- [ ] P07-T001 — Reserve population and cost. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P07-T002 — Queue spawn and rally. Run [QA-07](testing.md#qa-07) and attach results.
-- [ ] Exit check — Blocked exit releases exactly one paid unit when cleared.
+- [x] P07-T001 — Reserve population and cost. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P07-T002 — Queue spawn and rally. Run [QA-07](testing.md#qa-07) and attach results.
+- [x] Exit check — Blocked exit releases exactly one paid unit when cleared.
 
 ## P08 · Combat
 
