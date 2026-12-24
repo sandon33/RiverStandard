@@ -13,6 +13,7 @@ const DEFAULT_SEED: int = 41
 
 var definitions: Definitions = Definitions.new()
 var state: MatchState = MatchState.new()
+var commands: CommandQueue = CommandQueue.new()
 var paused: bool = false
 var _accumulator_s: float = 0.0
 var _initialized: bool = false
@@ -35,6 +36,7 @@ func start_match(match_seed: int = DEFAULT_SEED) -> void:
 	assert(errors.is_empty(), "Definitions validation failed: %s" % ", ".join(errors))
 	_accumulator_s = 0.0
 	paused = false
+	commands.clear()
 	state.reset(match_seed)
 	_initialized = true
 
@@ -43,6 +45,7 @@ func restart() -> void:
 	var current_seed := state.seed
 	_accumulator_s = 0.0
 	paused = false
+	commands.clear()
 	state.reset(current_seed)
 	match_restarted.emit(current_seed)
 

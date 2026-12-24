@@ -26,9 +26,9 @@ P0 · 3 days · Requires P00 · editor and test runner · Proposed target `scene
 
 P0 · 3 days · Requires P01 · editor and test runner · Proposed target `scripts/input.gd`
 
-- [ ] P02-T001 — Bind pan zoom and drag selection. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P02-T002 — Dispatch orders and show selection count. Run [QA-02](testing.md#qa-02) and attach results.
-- [ ] Exit check — Select 12 actors and recall after moving camera without UI click-through.
+- [x] P02-T001 — Bind pan zoom and drag selection. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P02-T002 — Dispatch orders and show selection count. Run [QA-02](testing.md#qa-02) and attach results.
+- [x] Exit check — Select 12 actors and recall after moving camera without UI click-through.
 
 ## P03 · Grid
 

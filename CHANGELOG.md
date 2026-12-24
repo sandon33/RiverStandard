@@ -2,6 +2,17 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.3 · 2026-12-24 · Phase 02 Controls (P02-T001, P02-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P02-T001`, `P02-T002`, and QA-02 exit check.
+- **Changes**:
+  - Added `scripts/sim/commands.gd` (`CommandQueue`) wired into `MatchController`; validates duplicate sequence numbers and foreign actor ownership.
+  - Added `scripts/view/camera_rig.gd` (`CameraRig`) with WASD pan, Q/E rotate, and wheel zoom clamped to 14–52 m.
+  - Added `scripts/input.gd` (`MatchInput`) with drag-box selection, control groups (`Ctrl+1..9` / `1..9`), `Space` centering, order dispatch (`H`/`X`/right-click/`A`), and UI click-through blocking.
+  - Added `scripts/view/selection_hud.gd` and updated `scenes/Match.tscn` with ground plane, north-west sunlight, `Camera3D`, `MatchInput`, and minimal dark-walnut `SelectionPanel` + `SelectionBox`.
+  - Added headless test `tests/qa02_controls_test.gd` (passed with 0 errors); re-ran `tests/qa01_foundation_test.gd` regression (passed with 0 errors).
+
 ## 0.1.2 · 2026-12-24 · Phase 01 Foundation (P01-T001, P01-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

@@ -4,12 +4,12 @@
 
 ## Current handoff
 
-Phase 01 (`P01-T001`, `P01-T002`, QA-01 exit check) verified on 2026-12-24. **4 of 50 implementation tasks verified.** Next unblocked task: `P02-T001` in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 02 (`P02-T001`, `P02-T002`, QA-02 exit check) verified on 2026-12-24. **6 of 50 implementation tasks verified.** Next unblocked task: `P03-T001` in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
 |---|---|---|---|
-| Prototype | P00–P04 | 17 | In progress (P00–P01 done) |
+| Prototype | P00–P04 | 17 | In progress (P00–P02 done) |
 | Slice | P05–P10 | 26 | Open |
 | MVP | P11–P13 | 12 | Open |
 | Alpha | P14–P18 | 44 | Open |
@@ -29,3 +29,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P00-T002 | Godot 4.8.stable.official.6b1d9928d / Blender 5.2.4 LTS | — | Both MCP servers live. Exported 2 m cube (`QA00_TestCube`) as GLB Y-up, imported in Godot headless, verified `size=(2.0, 2.0, 2.0)`, `min_y=0.0`, `max_y=2.0`. Scratch scene `scenes/qa00_cube_check.tscn` created with `Node3D` root and `Marker3D` child `TestMarker`, verified on disk, then removed test files. | `scratch/qa00_godot.log` | Start P01-T001 |
 | P01-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Created `scenes/Match.tscn` (`Match` root with `Terrain`, `Entities`, `CameraRig`, `Effects`, `HUD` CanvasLayer) and set as `run/main_scene`. Created immutable `UnitDef`, `BuildingDef`, and locked `Definitions` (5 units, 8 buildings matching `balancing.md`). Fixed repeated `load_defaults()` reassigning read-only dicts instead of `.clear()`. | `tests/qa01_foundation_test.gd` | P01-T002 |
 | P01-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | `MatchController` 50 ms fixed clock ran 600 ticks in 30.0 simulated seconds; pause halted ticks; `restart()` preserved seed 41 and reset tick, sim time, entities, and `next_entity_id` to 1. Zero errors/warnings. | `tests/qa01_foundation_test.gd` | Start P02-T001 |
+| P02-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Implemented `CameraRig` (WASD pan, Q/E rotate, wheel zoom clamped 14–52 m, focus) and `MatchInput` (drag-box selection, Ctrl+1..9 control groups, Space center, UI click-through blocking). Drag selected 12 friendly actors, excluded enemy, recalled after panning away. | `tests/qa02_controls_test.gd` | P02-T002 |
+| P02-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Added `CommandQueue` (sorted by tick/issuer/seq, rejects duplicate sequence & foreign actors) and minimal dark-walnut `SelectionPanel` HUD showing `Selected: 12` with `Center` button. Restart clears selection, groups, and queue. QA-01 regression passed. | `tests/qa02_controls_test.gd`, `tests/qa01_foundation_test.gd` | Start P03-T001 |
