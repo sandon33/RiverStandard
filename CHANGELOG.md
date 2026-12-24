@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.5 · 2026-12-24 · Phase 04 Movement — Prototype Complete (P04-T001, P04-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P04-T001`, `P04-T002`, and QA-04 exit check. **Prototype milestone (P00–P04) complete.**
+- **Changes**:
+  - Added `scripts/movement.gd` (`MovementSystem`): deterministic `LINE`/`COLUMN`/`SQUARE` formation slot allocation, slowest-member squad speed, stall replanning (20 ticks, max 3 attempts), automatic compression to `COLUMN` inside fords, restoration to `LINE` on exit, and strict blocked-cell avoidance.
+  - Added headless test `tests/qa04_movement_test.gd` (passed both north and south fords in **18.7 s** with **0 blocked-cell entries**, deterministic 12/12 unique slots). Full Prototype regression suite (`QA-03`, `QA-02`, `QA-01`) passed with 0 errors.
+- **Known issues**: Closed `R03` (choke congestion) after passing QA-04 on both crossings.
+
 ## 0.1.4 · 2026-12-24 · Phase 03 Grid & Twin Fords (P03-T001, P03-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

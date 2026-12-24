@@ -42,9 +42,9 @@ P0 · 5 days · Requires P02 · editor and test runner · Proposed target `scrip
 
 P0 · 5 days · Requires P03 · editor and test runner · Proposed target `scripts/movement.gd`
 
-- [ ] P04-T001 — Allocate formation slots. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P04-T002 — Compress through ford and restore line. Run [QA-04](testing.md#qa-04) and attach results.
-- [ ] Exit check — 12 units cross within 90 s with zero blocked-cell entries.
+- [x] P04-T001 — Allocate formation slots. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P04-T002 — Compress through ford and restore line. Run [QA-04](testing.md#qa-04) and attach results.
+- [x] Exit check — 12 units cross within 90 s with zero blocked-cell entries.
 
 ## P05 · Gathering
 

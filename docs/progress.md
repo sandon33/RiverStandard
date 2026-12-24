@@ -4,12 +4,12 @@
 
 ## Current handoff
 
-Phase 03 (`P03-T001`, `P03-T002`, QA-03 exit check) verified on 2026-12-24. **8 of 50 implementation tasks verified.** Next unblocked task: `P04-T001` in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 04 (`P04-T001`, `P04-T002`, QA-04 exit check) verified on 2026-12-24 — **Prototype milestone (P00–P04) complete.** **10 of 50 implementation tasks verified.** Next unblocked task: `P05-T001` (Vertical Slice — Gathering + first Blender worker) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
 |---|---|---|---|
-| Prototype | P00–P04 | 17 | In progress (P00–P03 done) |
+| Prototype | P00–P04 | 17 | Complete (2026-12-24) |
 | Slice | P05–P10 | 26 | Open |
 | MVP | P11–P13 | 12 | Open |
 | Alpha | P14–P18 | 44 | Open |
@@ -33,3 +33,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P02-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Added `CommandQueue` (sorted by tick/issuer/seq, rejects duplicate sequence & foreign actors) and minimal dark-walnut `SelectionPanel` HUD showing `Selected: 12` with `Center` button. Restart clears selection, groups, and queue. QA-01 regression passed. | `tests/qa02_controls_test.gd`, `tests/qa01_foundation_test.gd` | Start P03-T001 |
 | P03-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Implemented `NavGrid` (`scripts/grid.gd`): 96×96 (2 m/cell), `DRY`/`WATER`/`FORD`, atomic whole-footprint reservation/release, `passability_revision`, flood-fill, and 8-neighbour A* forbidding diagonal corner cutting. Verified wall routing and repeated seed 41 determinism. | `tests/qa03_grid_test.gd` | P03-T002 |
 | P03-T002 | Godot 4.8.stable.official.6b1d9928d | 0–99 | Implemented `TwinFordsGenerator` (`scripts/sim/map_generator.gd`) with 180° mirroring, river cols 45–50, ford rows 24–29 & 66–71, standard sites `(43,27)`/`(52,68)`, 60 mirrored resources, and route parity check. 100/100 seeds reachable with 0 fallbacks. QA-02 & QA-01 regressions passed. | `tests/qa03_grid_test.gd` | Start P04-T001 |
+| P04-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Implemented `MovementSystem.allocate_formation_slots` (`LINE`, `COLUMN`, `SQUARE`) mapping 12 units to unique walkable cells. Repeated calls deterministic with 12/12 unique cells. | `tests/qa04_movement_test.gd` | P04-T002 |
+| P04-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Squads compress to `COLUMN` inside fords and restore `LINE` on exit (Z-spread > X-spread). Both north & south ford crossings completed in **18.7 s** (limit 90 s) with **0 blocked-cell entries**. Full Prototype regressions (`QA-03`, `QA-02`, `QA-01`) passed. | `tests/qa04_movement_test.gd` | Start P05-T001 |

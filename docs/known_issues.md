@@ -9,7 +9,7 @@ These are open risks and decisions. No game defects have been reproduced.
 |---|---|---|---|
 | R01 | Existing project unavailable here | Developer, run P00 locally | Closed (2026-12-24): `project.godot` inspected; no main scene set yet (expected before P01) |
 | R02 | MCP operations unknown | Tools lead, compare returned editor objects | Closed (2026-12-24): Godot MCP and Blender MCP live; QA-00 cube export/import passed |
-| R03 | Choke congestion | Gameplay, test staggered paths | QA-04 passes twice |
+| R03 | Choke congestion | Gameplay, test staggered paths | Closed (2026-12-24): QA-04 passed on both north & south fords (18.7 s each, 0 blocked-cell entries) |
 | R04 | Hardware target provisional | QA, choose representative machine | Three timing traces attached |
 | R05 | Scope exceeds solo capacity | Producer, defer P20 and optional content | MVP backlog estimated from actual prototype velocity |
 | R06 | Save divergence | Simulation, compare tick snapshots | First mismatch fixed and QA-19 passes |
