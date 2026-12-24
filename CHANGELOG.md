@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.24 · 2026-12-24 · Phase 23 Release (P23-T001, P23-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P23-T001`, `P23-T002`, and QA-23 exit check. **Launch milestone complete.**
+- **Changes**:
+  - Added `export_presets.cfg` (Windows Desktop preset excluding `tests/*`, `docs/*`, `art_source/*`, and `*.md`) and `LICENSES.txt` provenance & license ledger.
+  - Added headless test `tests/qa23_release_test.gd` (export exclusions, license ledger, offline `Match.tscn` launch, and v1 save migration/load check — passed).
+- **Known issues**: Closed `R07` with `LICENSES.txt`.
+
 ## 0.1.23 · 2026-12-24 · Phase 22 QA — Beta Complete (P22-T001, P22-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

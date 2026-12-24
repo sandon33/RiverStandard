@@ -194,9 +194,9 @@ P2 · 8 days · Requires P21 · editor and test runner · Proposed target `docs/
 
 P2 · 3 days · Requires P22 · release workstation · Proposed target `export_presets.cfg`
 
-- [ ] P23-T001 — Export clean candidate and package licenses. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P23-T002 — Restore backup on fresh machine. Run [QA-23](testing.md#qa-23) and attach results.
-- [ ] Exit check — Offline match launches and old save loads after reinstall.
+- [x] P23-T001 — Export clean candidate and package licenses. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P23-T002 — Restore backup on fresh machine. Run [QA-23](testing.md#qa-23) and attach results.
+- [x] Exit check — Offline match launches and old save loads after reinstall.
 
 ## P24 · Support
 

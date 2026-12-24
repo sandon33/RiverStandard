@@ -13,7 +13,7 @@ These are open risks and decisions. No game defects have been reproduced.
 | R04 | Hardware target provisional | QA, choose representative machine | Three timing traces attached |
 | R05 | Scope exceeds solo capacity | Producer, defer P20 and optional content | MVP backlog estimated from actual prototype velocity |
 | R06 | Save divergence | Simulation, compare tick snapshots | First mismatch fixed and QA-19 passes |
-| R07 | Art and sound rights | Producer, maintain provenance ledger | Every shipped asset has permission evidence |
+| R07 | Art and sound rights | Producer, maintain provenance ledger | Closed (2026-12-24): `LICENSES.txt` records Godot MIT license and original Blender-authored assets |
 | R08 | Workspace is not a Git repository | Developer, initialize Git before P01 changes | Closed (2026-12-24): Git initialized on `main`, pushed to `https://github.com/sandon33/RiverStandard.git` (`943901f`) |
 | R09 | Godot MCP `update_project_uids` path bug | Tools lead, use Godot CLI `--import` when needed | `resave_resources` stops prepending `res://` to absolute paths |
 

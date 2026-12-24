@@ -1,0 +1,18 @@
+River Standard — Third-Party Notices & Asset Provenance Ledger
+===============================================================
+
+Engine
+------
+- Godot Engine 4.8.stable.official.6b1d9928d (MIT License)
+  https://godotengine.org/license/
+
+Authored 3D Assets (Blender 5.2.4 LTS, original project works)
+--------------------------------------------------------------
+- U01.glb         | Worker (rigged, 30 fps Chop clip) | Source: art_source/units/U01_worker_rigged.blend | Author: Project team | 2026-12-24
+- U02_guard.glb   | Guard (spear & shield)            | Source: Blender MCP export                       | Author: Project team | 2026-12-24
+- B01_hall.glb    | Hall (8 m wide, roof & flag)      | Source: Blender MCP export                       | Author: Project team | 2026-12-24
+- B04_yard.glb    | Military Yard (6 m wide, awning)  | Source: Blender MCP export                       | Author: Project team | 2026-12-24
+
+Audio
+-----
+- No bundled third-party audio files. AudioManager routes procedural/licensed cues per docs/audio_vfx.md.
