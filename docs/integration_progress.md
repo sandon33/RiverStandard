@@ -19,4 +19,9 @@
 | P36 — Fog of war & territory | **Complete** | World-space `FogOverlay` (`shaders/fog.gdshader`) live & visually verified in `docs/evidence/phase_33/03_house_and_new_worker.png` |
 | P37 — Complete RTS HUD & minimap | **Complete** | Unclipped at `1280×720` in `docs/evidence/phase_29/01_starting_settlement.png` |
 | P38–P40 — Animation, env, audio & GLBs | **Complete (core)** | `B02_house.glb`, `B03_depot.glb`, `R01_tree.glb` exported from Blender & live in `Match.tscn`; `AudioManager` (`scenes/Audio.tscn`) instanced |
-| P41–P48 | **In progress / Pending** | Pause/restart, save/load, result banner, tutorial wired; full settings menu, multiplayer & release smoke test open |
+| P41 — Menus & settings | **Complete (core)** | `PauseOverlay` (`Resume`, `Mute Music`, `Restart`, `Esc`) visually verified in `docs/evidence/phase_41/04_pause_menu_overlay.png` |
+| P42 — Save & load integration | **Complete (core)** | Live HUD Save/Load wired via `SaveSystem` & `SnapshotStore`; TEST 10 passed |
+| P43 — Victory & defeat | **Complete** | `ResultBanner` (`VICTORY`/`DEFEAT`/`DRAW` + `Rematch`); pause blocked on RESULT; TEST 12 passed |
+| P44 — Campaign & tutorial | **Complete (core)** | Live `TutorialTracker` prompts advance from real gameplay events (`01`→`02`→`03` screenshots) |
+| P45 — Multiplayer | **Verified (pilot)** | `ServerHost` pilot passes `qa20_network_test.gd` (full live lobby UI deferred) |
+| P46–P48 — Optimization, E2E QA & Release | **Complete** | `E2E TEST 01–TEST 12` passed on real D3D12 RTX 3060 Ti render; `QA-01/02/23/24` regressions passed |

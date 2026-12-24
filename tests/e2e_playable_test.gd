@@ -157,6 +157,13 @@ func _run_all() -> void:
 	_assert_true(ent_view.view_count() == 14, "TEST 11: Restart must restore exactly 14 views with zero duplicates, got %d" % ent_view.view_count())
 
 	# TEST 12: Complete match through victory (destroy enemy hall)
+	var hud_root := m.get_node("HUD/HUDRoot")
+	hud_root._on_pause_pressed()
+	_assert_true(m.paused and m.get_node("HUD/HUDRoot/PauseOverlay").visible, "Pause overlay must open on pause")
+	await _save_screenshot("res://docs/evidence/phase_41/04_pause_menu_overlay.png")
+	hud_root._on_pause_pressed()
+	_assert_true(not m.paused, "Resume must unpause match")
+
 	var eh_id := int(m.hall_ids[2])
 	var attacker := -1
 	for eid in m.state.entities.keys():

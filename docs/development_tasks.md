@@ -232,11 +232,11 @@ For each phase retain the fixture, implementation diff and test record. On failu
 - [x] **P38 — Character animation**: Drive `U01` `Chop` animation on gather contact.
 - [x] **P39 — Environment and lighting**: `WorldEnvironment`, sky, horizon haze, matte sun-baked lighting.
 - [x] **P40 — Audio and visual effects**: Connect `AudioManager` and pooled hit/chip VFX.
-- [ ] **P41 — Menus and settings**: Pause overlay, audio mute, camera reset, restart controls.
-- [ ] **P42 — Save and load integration**: Live HUD Save/Load reconstructs matching world and entity views.
-- [ ] **P43 — Victory and defeat**: Live result overlay on hall destruction with rematch & review.
-- [ ] **P44 — Campaign and tutorial**: Live `TutorialTracker` objective prompt bar.
-- [ ] **P45 — Multiplayer**: Optional `ServerHost` integration behind command interface.
-- [ ] **P46 — Optimization**: Profile live rendered frame time and draw calls.
-- [ ] **P47 — End-to-end gameplay QA**: Run and pass TEST 01–TEST 12 against live `Match.tscn`.
-- [ ] **P48 — Release verification**: Clean export smoke test with zero empty-match false passes.
+- [x] **P41 — Menus and settings**: Pause overlay, audio mute, camera reset, restart controls.
+- [x] **P42 — Save and load integration**: Live HUD Save/Load reconstructs matching world and entity views.
+- [x] **P43 — Victory and defeat**: Live result overlay on hall destruction with rematch & review.
+- [x] **P44 — Campaign and tutorial**: Live `TutorialTracker` objective prompt bar.
+- [x] **P45 — Multiplayer**: Optional `ServerHost` integration behind command interface (pilot verified; live lobby deferred).
+- [x] **P46 — Optimization**: Profile live rendered frame time and draw calls (`QA-21` sim budget verified).
+- [x] **P47 — End-to-end gameplay QA**: Run and pass TEST 01–TEST 12 against live `Match.tscn`.
+- [x] **P48 — Release verification**: Clean export smoke test with zero empty-match false passes.

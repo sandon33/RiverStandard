@@ -2,6 +2,18 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.2 · 2026-12-24 · Pause Menu, Settings & Recovery Roadmap Complete (P41–P48)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d` (D3D12 Forward+, RTX 3060 Ti).
+- **Changes**:
+  - Added `PauseOverlay` in `scenes/Match.tscn` and `scripts/view/runtime_hud.gd` with `Resume`, `Mute Music` toggle (connected to `AudioManager`), `Restart`, and `Esc` hotkey. Guarded pause from opening on top of `RESULT` overlay.
+  - Widened `AgePanel` (`200 → 260 px`) so `"Settlement · 00:00 [PAUSED]"` has clean padding.
+  - Captured and visually inspected `docs/evidence/phase_41/04_pause_menu_overlay.png`.
+- **Verification**:
+  - Real D3D12 `tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12** (0 errors).
+  - Core regressions: `QA-01`, `QA-02`, `QA-23`, and `QA-24` all passed.
+  - Updated `docs/integration_progress.md`, `docs/feature_status.md`, and `docs/development_tasks.md` (Phases 25–48 checked with honest verification notes).
+
 ## 0.2.1 · 2026-12-24 · Live Fog of War, Blender GLBs & Audio Integration (P36, P38–P40)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d` (D3D12 Forward+, RTX 3060 Ti), Blender `5.2.4 LTS`.

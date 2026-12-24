@@ -13,14 +13,18 @@ extends Control
 @onready var selection_box: ColorRect = $SelectionBox
 @onready var result_banner: PanelContainer = $ResultBanner
 @onready var result_label: Label = $ResultBanner/VBox/ResultLabel
+@onready var pause_overlay: PanelContainer = $PauseOverlay
+@onready var mute_music_btn: CheckButton = $PauseOverlay/VBox/MuteMusicBtn
 
 var _match: MatchController
 var _match_input: MatchInput
+var _audio: AudioManager
 
 
 func _ready() -> void:
 	_match = get_node_or_null("../..") as MatchController
 	_match_input = get_node_or_null("../../MatchInput") as MatchInput
+	_audio = get_node_or_null("../../Audio") as AudioManager
 
 	if _match_input != null:
 		_match_input.selection_changed.connect(_on_selection_changed)
@@ -28,7 +32,10 @@ func _ready() -> void:
 		_on_selection_changed(_match_input.selected_ids)
 	if _match != null:
 		_match.match_ended.connect(_on_match_ended)
-		_match.match_restarted.connect(func(_s): if result_banner: result_banner.visible = false)
+		_match.match_restarted.connect(func(_s):
+			if result_banner: result_banner.visible = false
+			if pause_overlay: pause_overlay.visible = false
+		)
 
 	if center_button != null:
 		center_button.pressed.connect(func(): if _match_input: _match_input.center_on_selection())
@@ -42,11 +49,28 @@ func _ready() -> void:
 	_bind_btn("CommandsPanel/Grid/PauseBtn", _on_pause_pressed)
 	_bind_btn("CommandsPanel/Grid/RestartBtn", func(): if _match: _match.restart())
 	_bind_btn("ResultBanner/VBox/RematchBtn", func(): if _match: _match.restart())
+	_bind_btn("PauseOverlay/VBox/ResumeBtn", _on_pause_pressed)
+	_bind_btn("PauseOverlay/VBox/PauseRestartBtn", func(): if _match: _match.restart())
+
+	if mute_music_btn != null:
+		mute_music_btn.toggled.connect(func(on: bool):
+			if _audio != null:
+				_audio.set_bus_muted(&"Music", on)
+		)
 
 	if selection_box != null:
 		selection_box.visible = false
 	if result_banner != null:
 		result_banner.visible = false
+	if pause_overlay != null:
+		pause_overlay.visible = false
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if (event as InputEventKey).keycode == KEY_ESCAPE:
+			_on_pause_pressed()
+			get_viewport().set_input_as_handled()
 
 
 func _process(_delta: float) -> void:
@@ -98,8 +122,13 @@ func _on_load_pressed() -> void:
 
 
 func _on_pause_pressed() -> void:
-	if _match != null:
-		_match.paused = not _match.paused
+	if _match == null:
+		return
+	if _match.state.phase == MatchState.Phase.RESULT:
+		return
+	_match.paused = not _match.paused
+	if pause_overlay != null:
+		pause_overlay.visible = _match.paused
 
 
 func _on_selection_changed(ids: Array[int]) -> void:

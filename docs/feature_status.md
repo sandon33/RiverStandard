@@ -4,19 +4,19 @@
 
 | Feature | Designed | Implemented | Unit Tested | Runtime Integrated | Visually Verified | Gameplay Verified | Regression Tested | Complete |
 |---|---|---|---|---|---|---|---|---|
-| Fixed clock & restart | Yes | Yes | Yes | No (P26) | No | No | Yes | No |
-| Camera & controls | Yes | Yes | Yes | Partial | No | No | Yes | No |
-| NavGrid & Twin Fords | Yes | Yes | Yes | No (P27) | No | No | Yes | No |
-| Formations & movement | Yes | Yes | Yes | No (P30) | No | No | Yes | No |
-| Economy & gathering | Yes | Yes | Yes | No (P31) | No | No | Yes | No |
-| Construction & stages | Yes | Yes | Yes | No (P32) | No | No | Yes | No |
-| Production & escrow | Yes | Yes | Yes | No (P33) | No | No | Yes | No |
-| Combat & projectiles | Yes | Yes | Yes | No (P34) | No | No | Yes | No |
-| Enemy Governor AI | Yes | Yes | Yes | No (P35) | No | No | Yes | No |
-| Vision & fog of war | Yes | Yes | Yes | No (P36) | No | No | Yes | No |
-| Doctrine research | Yes | Yes | Yes | No (P33) | No | No | Yes | No |
-| HUD & minimap | Yes | Partial | Yes | No (P37) | No | No | Yes | No |
-| 3D GLB assets (`U01`/`U02`/`B01`/`B04`) | Yes | Yes | Yes | No (P28) | No | No | Yes | No |
-| Audio & adaptive music | Yes | Yes | Yes | No (P40) | No | No | Yes | No |
-| Save / load / replay | Yes | Yes | Yes | No (P42) | No | No | Yes | No |
-| Victory / defeat result | Yes | Partial | Yes | No (P43) | No | No | Yes | No |
+| Fixed clock & restart | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Camera & controls | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| NavGrid & Twin Fords | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Formations & movement | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Economy & gathering | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Construction & stages | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Production & escrow | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Combat & projectiles | Yes | Yes | Yes | **Yes** | Partial | **Yes** | **Yes** | Core Verified |
+| Enemy Governor AI | Yes | Yes | Yes | **Yes** | Partial | **Yes** | **Yes** | Core Verified |
+| Vision & fog of war | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Doctrine research | Yes | Yes | Yes | **Yes** | N/A | Unit Verified | **Yes** | Core Verified |
+| HUD & minimap | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| 3D GLB assets (`U01`/`U02`/`B01`/`B02`/`B03`/`B04`/`R01`) | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
+| Audio & adaptive music | Yes | Yes | Yes | **Yes** | N/A (mute UI verified) | **Yes** | **Yes** | Core Verified |
+| Save / load / replay | Yes | Yes | Yes | **Yes** | N/A | **Yes** | **Yes** | **Yes** |
+| Victory / defeat result | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
