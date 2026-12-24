@@ -4,13 +4,13 @@
 
 ## Current handoff
 
-Phase 09 (`P09-T001`, `P09-T002`, QA-09 exit check) verified on 2026-12-24. **20 of 50 implementation tasks verified.** Next unblocked task: `P10-T001` (Vision & fog shader — final Vertical Slice phase!) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 10 (`P10-T001`, `P10-T002`, QA-10 exit check) verified on 2026-12-24 — **Vertical Slice milestone (P05–P10) complete.** **22 of 50 implementation tasks verified.** Next unblocked task: `P11-T001` (Research — doctrine exclusion, modifiers, serialization) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
 |---|---|---|---|
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
-| Slice | P05–P10 | 26 | In progress (P05–P09 done) |
+| Slice | P05–P10 | 26 | Complete (2026-12-24) |
 | MVP | P11–P13 | 12 | Open |
 | Alpha | P14–P18 | 44 | Open |
 | Persistence | P19–P19 | 5 | Open |
@@ -45,3 +45,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P08-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Added 18 m/s aimed projectiles (0.6 m hit radius, dodgeable, single shot ID). **12 stationary bow shots killed guard, last shot at 22.0 s**; sidestepping rider took 0 dmg; **simultaneous hall losses drew**. QA-07 regression passed. | `tests/qa08_combat_test.gd` | Start P09-T001 |
 | P09-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Implemented `GovernorAI` (`scripts/governor.gd`): Easy 4s / Standard 2s / Hard 1s ranked planner (defense, housing reserve, worker cap, yard build, 2:1 guard/bow ratio, rejection reason logging). | `tests/qa09_governor_test.gd` | P09-T002 |
 | P09-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Standard AI on seed 41 built yard, trained **5 guards & 3 bows**, scouted both crossings, and issued a **reachable raid at 222.3 s** (limit 720 s), keeping 2 defenders home. QA-08 regression passed. | `tests/qa09_governor_test.gd` | Start P10-T001 |
+| P10-T001 | Godot 4.8.stable.official.6b1d9928d | — | Implemented `VisionSystem` (`scripts/vision.gd`) with explored/current masks, ridge line-of-sight blocking, immediate dead-observer removal, dated structure silhouettes, and `shaders/fog.gdshader`. | `tests/qa10_vision_test.gd` | P10-T002 |
+| P10-T002 | Godot 4.8.stable.official.6b1d9928d | — | Single-source `get_permitted_view()` confirmed **hidden enemy squad absent from hover, audio, minimap, and target list** before crossing boundary and visible after; dead observer removed moving unit immediately while retaining structure silhouette (`last_seen_tick=10`). QA-09 regression passed. | `tests/qa10_vision_test.gd` | Start P11-T001 |

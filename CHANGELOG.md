@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.11 · 2026-12-24 · Phase 10 Vision — Vertical Slice Complete (P10-T001, P10-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P10-T001`, `P10-T002`, and QA-10 exit check. **Vertical Slice milestone (P05–P10) complete.**
+- **Changes**:
+  - Added `scripts/vision.gd` (`VisionSystem`): per-team explored/current masks, ridge blocking, immediate dead-observer removal, dated structure silhouettes, and single-source `get_permitted_view()` filtering hover, audio, minimap, target list, and AI.
+  - Added `shaders/fog.gdshader` spatial fog-of-war overlay (unknown dark, explored muted, visible clear).
+  - Added headless test `tests/qa10_vision_test.gd` (hidden squad excluded from hover/audio/minimap/targets; dead observer cleared moving unit immediately and retained structure silhouette; ridge blocked LOS; `fog.gdshader` loaded). Re-ran `QA-09` regression (passed).
+
 ## 0.1.10 · 2026-12-24 · Phase 09 Opponent AI (P09-T001, P09-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

@@ -90,9 +90,9 @@ P1 · 6 days · Requires P08 · editor and test runner · Proposed target `scrip
 
 P1 · 4 days · Requires P09 · editor and test runner · Proposed target `shaders/fog.gdshader`
 
-- [ ] P10-T001 — Track explored and current masks. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P10-T002 — Filter map cues and AI observations. Run [QA-10](testing.md#qa-10) and attach results.
-- [ ] Exit check — Hidden squad absent from hover audio minimap and target list.
+- [x] P10-T001 — Track explored and current masks. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P10-T002 — Filter map cues and AI observations. Run [QA-10](testing.md#qa-10) and attach results.
+- [x] Exit check — Hidden squad absent from hover audio minimap and target list.
 
 ## P11 · Research
 
