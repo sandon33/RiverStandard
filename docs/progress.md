@@ -4,14 +4,14 @@
 
 ## Current handoff
 
-Phase 11 (`P11-T001`, `P11-T002`, QA-11 exit check) verified on 2026-12-24. **24 of 50 implementation tasks verified.** Next unblocked task: `P12-T001` (Culture — Silt League roster & AI mirror) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 12 (`P12-T001`, `P12-T002`, QA-12 exit check) verified on 2026-12-24. **26 of 50 implementation tasks verified.** Next unblocked task: `P13-T001` (MVP interface — HUD, snapshot slots, tutorial, 720p layout) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
 |---|---|---|---|
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
 | Slice | P05–P10 | 26 | Complete (2026-12-24) |
-| MVP | P11–P13 | 12 | In progress (P11 done) |
+| MVP | P11–P13 | 12 | In progress (P11–P12 done) |
 | Alpha | P14–P18 | 44 | Open |
 | Persistence | P19–P19 | 5 | Open |
 | Optional network | P20–P20 | 12 | Open |
@@ -49,3 +49,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P10-T002 | Godot 4.8.stable.official.6b1d9928d | — | Single-source `get_permitted_view()` confirmed **hidden enemy squad absent from hover, audio, minimap, and target list** before crossing boundary and visible after; dead observer removed moving unit immediately while retaining structure silhouette (`last_seen_tick=10`). QA-09 regression passed. | `tests/qa10_vision_test.gd` | Start P11-T001 |
 | P11-T001 | Godot 4.8.stable.official.6b1d9928d | — | Added `DoctrineDef`, `resources/doctrine.tres`, and `ResearchSystem` (`scripts/sim/research.gd`) with mutual exclusion between `deep_baskets` and `drill_ground`, pending lock, and cancel refund clearing pending choice. | `tests/qa11_research_test.gd` | P11-T002 |
 | P11-T002 | Godot 4.8.stable.official.6b1d9928d | — | Serialized pending and completed doctrines; idempotent `applied_mods` guard ensured **repeated load (3×) granted +10 guard HP bonus exactly once** (`90 -> 100`). QA-10 regression passed. | `tests/qa11_research_test.gd` | Start P12-T001 |
+| P12-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Added `CultureDef` (`scripts/sim/culture_def.gd`), `resources/league.tres` (`silt_league`), and `MatchBootstrap` (`scripts/sim/match_bootstrap.gd`) setting up mirrored Twin Fords skirmish for player 1 and AI player 2. | `tests/qa12_culture_test.gd` | P12-T002 |
+| P12-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Verified repeated bootstrap creates zero duplicates: both sides start at tick 0 with **6 workers, 1 hall, 0 troops, 6/10 pop, and identical 200F/180W/50S/0G stock**. QA-11 regression passed. | `tests/qa12_culture_test.gd` | Start P13-T001 |

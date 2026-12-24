@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CultureDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sim/culture_def.gd" id="1_cult"]
+
+[resource]
+script = ExtResource("1_cult")
+id = &"silt_league"
+display_name = "Silt League"
+starting_workers = 6
+starting_stock = {
+"food": 200,
+"gold": 0,
+"stone": 50,
+"wood": 180
+}
+allowed_units = Array[StringName]([&"worker", &"guard", &"bow"])
+allowed_buildings = Array[StringName]([&"hall", &"house", &"depot", &"yard", &"plot", &"tower"])
+allowed_doctrines = Array[StringName]([&"deep_baskets", &"drill_ground"])
+banner_shape = &"heron"
+primary_color = Color(0.71, 0.42, 0.28, 1)
+trim_color = Color(0.77, 0.67, 0.44, 1)

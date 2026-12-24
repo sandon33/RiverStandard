@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.13 · 2026-12-24 · Phase 12 Culture (P12-T001, P12-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P12-T001`, `P12-T002`, and QA-12 exit check.
+- **Changes**:
+  - Added `scripts/sim/culture_def.gd` (`CultureDef`), `resources/league.tres` (`silt_league` MVP roster), and `scripts/sim/match_bootstrap.gd` (`MatchBootstrap`) wiring mirrored Twin Fords matches across all simulation systems.
+  - Added headless test `tests/qa12_culture_test.gd` (repeated bootstrap duplicate-free; both sides start at tick 0 with 6 workers, 1 hall, 0 troops, and identical `200F / 180W / 50S / 0G`). Re-ran `QA-11` regression (passed).
+
 ## 0.1.12 · 2026-12-24 · Phase 11 Research (P11-T001, P11-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

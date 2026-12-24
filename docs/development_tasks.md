@@ -106,9 +106,9 @@ P1 · 3 days · Requires P10 · editor and test runner · Proposed target `resou
 
 P1 · 2 days · Requires P11 · editor and test runner · Proposed target `resources/league.tres`
 
-- [ ] P12-T001 — Create League roster and AI mirror. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P12-T002 — Check producers and starting stock. Run [QA-12](testing.md#qa-12) and attach results.
-- [ ] Exit check — Both sides have six workers and identical stock at tick zero.
+- [x] P12-T001 — Create League roster and AI mirror. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P12-T002 — Check producers and starting stock. Run [QA-12](testing.md#qa-12) and attach results.
+- [x] Exit check — Both sides have six workers and identical stock at tick zero.
 
 ## P13 · MVP interface
 
