@@ -4,7 +4,7 @@
 
 ## Current handoff
 
-Phase 13 (`P13-T001`, `P13-T002`, QA-13 exit check) verified on 2026-12-24 — **MVP milestone (P11–P13) complete.** **28 of 50 implementation tasks verified.** Next unblocked task: `P14-T001` (Art — rigged Blender worker & modular building/army LODs) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 14 (`P14-T001`, `P14-T002`, QA-14 exit check) verified on 2026-12-24. **30 of 50 implementation tasks verified.** Next unblocked task: `P15-T001` (Feedback — audio buses, pools, adaptive mix) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
@@ -12,7 +12,7 @@ Phase 13 (`P13-T001`, `P13-T002`, QA-13 exit check) verified on 2026-12-24 — *
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
 | Slice | P05–P10 | 26 | Complete (2026-12-24) |
 | MVP | P11–P13 | 12 | Complete (2026-12-24) |
-| Alpha | P14–P18 | 44 | Open |
+| Alpha | P14–P18 | 44 | In progress (P14 done) |
 | Persistence | P19–P19 | 5 | Open |
 | Optional network | P20–P20 | 12 | Open |
 | Beta | P21–P22 | 14 | Open |
@@ -53,3 +53,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P12-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Verified repeated bootstrap creates zero duplicates: both sides start at tick 0 with **6 workers, 1 hall, 0 troops, 6/10 pop, and identical 200F/180W/50S/0G stock**. QA-11 regression passed. | `tests/qa12_culture_test.gd` | Start P13-T001 |
 | P13-T001 | Godot 4.8.stable.official.6b1d9928d | 41–43 | Built `scenes/HUD.tscn` (Stocks, Age, Objectives, Minimap, Selection, Commands) and `SnapshotStore` (`scripts/sim/snapshot_store.gd`). Fixed root offset anchor bug caught by QA-13; verified **0 clipped panels at 1280×720**. | `tests/qa13_mvp_test.gd` | P13-T002 |
 | P13-T002 | Godot 4.8.stable.official.6b1d9928d | 41–43 | Added `TutorialTracker` (out-of-order advance, dismiss, replay). Executed **3 complete matches** with mid-match save/reload restoring tick, stock, and pending doctrine cleanly. QA-12 regression passed. | `tests/qa13_mvp_test.gd` | Start P14-T001 |
+| P14-T001 | Godot 4.8.stable.official.6b1d9928d / Blender 5.2.4 LTS | — | Rigged `U01` worker (2-bone armature, 30 fps `Chop` clip, frame 21 contact, `1.75 m`, grounded at `Y=0`), saved `art_source/units/U01_worker_rigged.blend`, exported `assets/models/units/U01.glb`. Added `WorkerAnimEvents` latch. | `tests/qa14_art_test.gd` | P14-T002 |
+| P14-T002 | Godot 4.8.stable.official.6b1d9928d / Blender 5.2.4 LTS | — | Exported modular `B01_hall.glb` (`7.9 m`), `B04_yard.glb` (`2.8 m`), and `U02_guard.glb` (`1.85 m`) grounded at `Y=0`. Verified **30 contact events over 30 loops** and zero floating feet. QA-13 regression passed. | `tests/qa14_art_test.gd` | Start P15-T001 |

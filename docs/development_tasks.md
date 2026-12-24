@@ -122,9 +122,9 @@ P1 · 7 days · Requires P12 · editor and test runner · Proposed target `scene
 
 P2 · 15 days · Requires P13 · Blender and Godot · Proposed target `assets/models/U01.glb`
 
-- [ ] P14-T001 — Rig worker and approve export. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P14-T002 — Produce modular buildings and army LODs. Run [QA-14](testing.md#qa-14) and attach results.
-- [ ] Exit check — One contact event per loop over 30 loops and no floating feet.
+- [x] P14-T001 — Rig worker and approve export. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P14-T002 — Produce modular buildings and army LODs. Run [QA-14](testing.md#qa-14) and attach results.
+- [x] Exit check — One contact event per loop over 30 loops and no floating feet.
 
 ## P15 · Feedback
 

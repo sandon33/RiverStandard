@@ -2,6 +2,16 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.15 · 2026-12-24 · Phase 14 Art (P14-T001, P14-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`, Blender `5.2.4 LTS`.
+- **Tasks**: Completed `P14-T001`, `P14-T002`, and QA-14 exit check.
+- **Changes**:
+  - Upgraded `assets/models/units/U01.glb` with a 2-bone armature (`Root` + `UpperBody`) and 30 fps `Chop` animation clip (contact frame 21 of 30); editable source saved at `e:\WORK\GAME\Vasu\art_source\units\U01_worker_rigged.blend`.
+  - Exported modular Alpha assets: `assets/models/buildings/B01_hall.glb` (`7.9 m`), `assets/models/buildings/B04_yard.glb` (`2.8 m`), and `assets/models/units/U02_guard.glb` (`1.85 m`), all grounded at `Y=0` with matte palette materials.
+  - Added `scripts/view/worker_anim_events.gd` (`WorkerAnimEvents`) single-contact-per-loop latch.
+  - Added headless test `tests/qa14_art_test.gd` (30 contact events over 30 loops, `Chop` clip verified, zero floating feet on all 4 GLBs). Re-ran `QA-13` regression (passed).
+
 ## 0.1.14 · 2026-12-24 · Phase 13 MVP Interface — MVP Complete (P13-T001, P13-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
