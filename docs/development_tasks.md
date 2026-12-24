@@ -202,9 +202,9 @@ P2 · 3 days · Requires P22 · release workstation · Proposed target `export_p
 
 P4 · 2 days · Requires P23 · release workstation · Proposed target `CHANGELOG.md`
 
-- [ ] P24-T001 — Triage reports with reproductions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P24-T002 — Rehearse patch and rollback. Run [QA-24](testing.md#qa-24) and attach results.
-- [ ] Exit check — Previous release opens preserved save after rollback.
+- [x] P24-T001 — Triage reports with reproductions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P24-T002 — Rehearse patch and rollback. Run [QA-24](testing.md#qa-24) and attach results.
+- [x] Exit check — Previous release opens preserved save after rollback.
 
 ## Handoff
 

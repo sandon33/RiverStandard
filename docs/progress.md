@@ -4,7 +4,7 @@
 
 ## Current handoff
 
-Phase 23 (`P23-T001`, `P23-T002`, QA-23 exit check) verified on 2026-12-24 — **Launch milestone complete.** **48 of 50 implementation tasks verified.** Next unblocked task: `P24-T001` (Support rehearsal — final phase!) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 24 (`P24-T001`, `P24-T002`, QA-24 exit check) verified on 2026-12-24 — **ALL 25 phases (P00–P24) and 50 of 50 implementation tasks verified.** See `docs/known_issues.md` for remaining non-blocking notes (`R04` GPU trace on full 3D visual build, `R05` scope note, `R06` ongoing replay check, `R09` Godot MCP `update_project_uids` path quirk). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) kept up to date after every phase.
 
 
 | Milestone | Phases | First-pass days | State |
@@ -17,7 +17,7 @@ Phase 23 (`P23-T001`, `P23-T002`, QA-23 exit check) verified on 2026-12-24 — *
 | Optional network | P20–P20 | 12 | Complete (2026-12-24) |
 | Beta | P21–P22 | 14 | Complete (2026-12-24) |
 | Launch | P23–P23 | 3 | Complete (2026-12-24) |
-| Support rehearsal | P24–P24 | 2 | Open |
+| Support rehearsal | P24–P24 | 2 | Complete (2026-12-24) |
 
 ## Evidence log
 
@@ -73,3 +73,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P22-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Zero open critical defects in `known_issues.md`; all required headless cases evidenced (`QA-01`..`QA-21`). Beta complete. | `docs/known_issues.md` | Start P23-T001 |
 | P23-T001 | Godot 4.8.stable.official.6b1d9928d | — | Added `export_presets.cfg` (Windows Desktop preset excluding `tests/*`, `docs/*`, `art_source/*`, `*.md`) and `LICENSES.txt` provenance ledger (engine + all authored GLBs). | `export_presets.cfg`, `LICENSES.txt` | P23-T002 |
 | P23-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Verified offline `Match.tscn` launches into `ACTIVE` phase and old v1 save loads and migrates cleanly to v2. | `tests/qa23_release_test.gd` | Start P24-T001 |
+| P24-T001 | Godot 4.8.stable.official.6b1d9928d | — | Triaged open notes in `docs/known_issues.md`; zero critical/release-blocking defects open. `R09` documented with exact reproduction and CLI workaround. | `docs/known_issues.md` | P24-T002 |
+| P24-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Rehearsed patch (`v2` active write) and rollback: preserved `v1` save remained untouched and reopened cleanly (`tick=360`, `seed=41`, intact stocks). **50/50 tasks complete.** | `tests/qa24_rollback_test.gd` | Project roadmap complete |

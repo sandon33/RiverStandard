@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.25 · 2026-12-24 · Phase 24 Support Rehearsal — Roadmap Complete (P24-T001, P24-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`, Blender `5.2.4 LTS`.
+- **Tasks**: Completed `P24-T001`, `P24-T002`, and QA-24 exit check. **All 25 phases (P00–P24) and 50/50 implementation tasks verified.**
+- **Changes**:
+  - Triaged `docs/known_issues.md` (zero release blockers; `R09` retains exact reproduction & CLI workaround).
+  - Added headless test `tests/qa24_rollback_test.gd` confirming patch saves (`v2`) leave preserved `v1` saves untouched and previous-release readers reopen preserved saves cleanly after rollback.
+
 ## 0.1.24 · 2026-12-24 · Phase 23 Release (P23-T001, P23-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
