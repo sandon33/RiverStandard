@@ -58,9 +58,9 @@ P1 · 4 days · Requires P04 · Blender and Godot · Proposed target `scripts/ec
 
 P1 · 4 days · Requires P05 · editor and test runner · Proposed target `scenes/Foundation.tscn`
 
-- [ ] P06-T001 — Preview and validate footprints. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P06-T002 — Build and cancel staged foundation. Run [QA-06](testing.md#qa-06) and attach results.
-- [ ] Exit check — Quarter-built yard returns 75 wood and frees every cell.
+- [x] P06-T001 — Preview and validate footprints. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P06-T002 — Build and cancel staged foundation. Run [QA-06](testing.md#qa-06) and attach results.
+- [x] Exit check — Quarter-built yard returns 75 wood and frees every cell.
 
 ## P07 · Production
 

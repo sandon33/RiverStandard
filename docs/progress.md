@@ -4,13 +4,13 @@
 
 ## Current handoff
 
-Phase 05 (`P05-T001`, `P05-T002`, QA-05 exit check) verified on 2026-12-24. **12 of 50 implementation tasks verified.** Next unblocked task: `P06-T001` (Construction — footprints & staged foundation) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 06 (`P06-T001`, `P06-T002`, QA-06 exit check) verified on 2026-12-24. **14 of 50 implementation tasks verified.** Next unblocked task: `P07-T001` (Production — pop/cost escrow, queue, spawn, rally) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
 |---|---|---|---|
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
-| Slice | P05–P10 | 26 | In progress (P05 done) |
+| Slice | P05–P10 | 26 | In progress (P05–P06 done) |
 | MVP | P11–P13 | 12 | Open |
 | Alpha | P14–P18 | 44 | Open |
 | Persistence | P19–P19 | 5 | Open |
@@ -37,3 +37,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P04-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Squads compress to `COLUMN` inside fords and restore `LINE` on exit (Z-spread > X-spread). Both north & south ford crossings completed in **18.7 s** (limit 90 s) with **0 blocked-cell entries**. Full Prototype regressions (`QA-03`, `QA-02`, `QA-01`) passed. | `tests/qa04_movement_test.gd` | Start P05-T001 |
 | P05-T001 | Godot 4.8.stable.official.6b1d9928d / Blender 5.2.4 LTS | — | Implemented `EconomySystem` (`scripts/economy.gd`) with source interaction slots (3rd worker rejected when 2 slots full), fractional cargo preservation, and type-switch deposit rule. Exported matte low-poly `U01` worker (`1.75 m`, 2 material slots, grounded at Y=0) from `art_source/units/U01_worker.blend` to `assets/models/units/U01.glb`. | `tests/qa05_economy_test.gd` | P05-T002 |
 | P05-T002 | Godot 4.8.stable.official.6b1d9928d | — | Controlled 120 s fixture (6 m each way, 2 slots) deposited **160 wood** in 16 single-transaction deposit events; duplicate receipt ignored; depot removal redirected returning worker with 10 wood cargo intact to backup depot. QA-04 regression passed. | `tests/qa05_economy_test.gd` | Start P06-T001 |
+| P06-T001 | Godot 4.8.stable.official.6b1d9928d | — | Implemented `ConstructionSystem` (`scripts/sim/construction.gd`) with quarter-turn footprint rotation and preview validation (`out_of_bounds`, `not_dry_land`, `not_visible`, `footprint_blocked`, insufficient cost). Added `scenes/Foundation.tscn` + `FoundationView` (`Stakes`/`Frame`/`Finished`). | `tests/qa06_construction_test.gd` | P06-T002 |
+| P06-T002 | Godot 4.8.stable.official.6b1d9928d | — | Atomic cost/cell placement, 1–3 builder speed scaling, 0/33/100 stage transitions, **quarter-built yard cancel refunded 75 wood and freed all 9 cells**, enemy destruction refunded 0 and freed all 9 cells. QA-05 regression passed. | `tests/qa06_construction_test.gd` | Start P07-T001 |

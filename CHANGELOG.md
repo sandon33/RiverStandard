@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.7 · 2026-12-24 · Phase 06 Construction (P06-T001, P06-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P06-T001`, `P06-T002`, and QA-06 exit check.
+- **Changes**:
+  - Added `scripts/sim/construction.gd` (`ConstructionSystem`): quarter-turn rotation, placement validation (`not_visible`, `out_of_bounds`, `not_dry_land`, `footprint_blocked`, insufficient cost), atomic placement/reservation, 1–3 worker build speed scaling, 0/33/100% stage progression, floored unbuilt cancel refund, and zero-refund destruction cleanup.
+  - Added `scenes/Foundation.tscn` and `scripts/view/foundation_view.gd` toggling `Stakes`, `Frame`, and `Finished` stages.
+  - Added headless test `tests/qa06_construction_test.gd` (quarter-built yard returned **75 wood** and freed all 9 cells; destroy returned 0 and freed all 9 cells; 0/33/100 stage toggles verified). Re-ran `QA-05` regression (passed).
+
 ## 0.1.6 · 2026-12-24 · Phase 05 Gathering & U01 Worker (P05-T001, P05-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`, Blender `5.2.4 LTS`.
