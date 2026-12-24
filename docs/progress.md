@@ -4,7 +4,7 @@
 
 ## Current handoff
 
-Phase 18 (`P18-T001`, `P18-T002`, QA-18 exit check) verified on 2026-12-24 — **Alpha milestone (P14–P18) complete.** **38 of 50 implementation tasks verified.** Next unblocked task: `P19-T001` (Persistence — migration, backup recovery, replay checkpoints) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 19 (`P19-T001`, `P19-T002`, QA-19 exit check) verified on 2026-12-24 — **Persistence milestone complete.** **40 of 50 implementation tasks verified.** Next unblocked task: `P20-T001` (optional Network pilot — server-owned validation, loss & reconnect) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
@@ -13,7 +13,7 @@ Phase 18 (`P18-T001`, `P18-T002`, QA-18 exit check) verified on 2026-12-24 — *
 | Slice | P05–P10 | 26 | Complete (2026-12-24) |
 | MVP | P11–P13 | 12 | Complete (2026-12-24) |
 | Alpha | P14–P18 | 44 | Complete (2026-12-24) |
-| Persistence | P19–P19 | 5 | Open |
+| Persistence | P19–P19 | 5 | Complete (2026-12-24) |
 | Optional network | P20–P20 | 12 | Open |
 | Beta | P21–P22 | 14 | Open |
 | Launch | P23–P23 | 3 | Open |
@@ -63,3 +63,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P17-T002 | Godot 4.8.stable.official.6b1d9928d | — | Defender pauses capture, empty site decays `1s/s`, **15 clear seconds flip ownership**, overlapping standards cap loaded speed at **1.2× base (`3.6 m/s`)**, and tribute transfers atomically. QA-16 regression passed. | `tests/qa17_territory_test.gd` | Start P18-T001 |
 | P18-T001 | Godot 4.8.stable.official.6b1d9928d | — | Added `MissionDef`, `resources/missions.tres` (`surveyor_tutorial`, Mira), and `ScenarioRunner` (`scripts/sim/scenario_runner.gd`) unlocking `courier_defence` cleanly on completion. | `tests/qa18_scenarios_test.gd` | P18-T002 |
 | P18-T002 | Godot 4.8.stable.official.6b1d9928d | — | Added Daran `courier_defence` mission: courier loss activates **fallback marker at `(47,26)`**, and 60 s survival win **advances exactly once** despite repeated triggers. QA-17 regression passed. | `tests/qa18_scenarios_test.gd` | Start P19-T001 |
+| P19-T001 | Godot 4.8.stable.official.6b1d9928d | 41 | Added `SaveSystem` (`scripts/save.gd`): atomic temp-write + validate + `.bak` rotation, ordered `v1->v2` copy migration, future-schema rejection, and JSON-normalized SHA-256 checksums. Fixed float/int round-trip checksum bug caught by QA-19. | `tests/qa19_persistence_test.gd` | P19-T002 |
+| P19-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Corrupt primary slot **left active match completely intact**; backup recovery restored valid `tick=120`; **600-tick replay checksum matched** uninterrupted run. QA-18 regression passed. | `tests/qa19_persistence_test.gd` | Start P20-T001 |

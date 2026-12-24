@@ -162,9 +162,9 @@ P2 · 8 days · Requires P17 · editor and test runner · Proposed target `resou
 
 P2 · 5 days · Requires P18 · editor and test runner · Proposed target `scripts/save.gd`
 
-- [ ] P19-T001 — Add migration and backup recovery. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P19-T002 — Record replay checkpoints. Run [QA-19](testing.md#qa-19) and attach results.
-- [ ] Exit check — Corrupt slot leaves active match intact and replay matches 600 ticks.
+- [x] P19-T001 — Add migration and backup recovery. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P19-T002 — Record replay checkpoints. Run [QA-19](testing.md#qa-19) and attach results.
+- [x] Exit check — Corrupt slot leaves active match intact and replay matches 600 ticks.
 
 ## P20 · Network pilot
 

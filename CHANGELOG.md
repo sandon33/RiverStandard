@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.20 · 2026-12-24 · Phase 19 Persistence (P19-T001, P19-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P19-T001`, `P19-T002`, and QA-19 exit check. **Persistence milestone complete.**
+- **Changes**:
+  - Added `scripts/save.gd` (`SaveSystem`): atomic temp-file writes with validation and `.bak` rotation, ordered `v1→v2` copy migration, future-schema rejection, non-destructive corrupt-load guard, JSON-normalized SHA-256 checksums (fixed int/float round-trip bug caught by QA-19), and 600-tick replay checkpoint verification.
+  - Added headless test `tests/qa19_persistence_test.gd` (migration, future-schema rejection, corrupt slot leaves active match intact, `.bak` recovery, 600-tick replay checksum match). Re-ran `QA-18` regression (passed).
+
 ## 0.1.19 · 2026-12-24 · Phase 18 Scenarios — Alpha Complete (P18-T001, P18-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.
