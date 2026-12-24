@@ -18,9 +18,9 @@ P0 · 1 days · Requires local project access · Blender and Godot · Proposed t
 
 P0 · 3 days · Requires P00 · editor and test runner · Proposed target `scenes/Match.tscn`
 
-- [ ] P01-T001 — Create Match and immutable definitions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P01-T002 — Run fixed clock and restart. Run [QA-01](testing.md#qa-01) and attach results.
-- [ ] Exit check — 600 ticks take 30 simulated seconds and restart clears IDs.
+- [x] P01-T001 — Create Match and immutable definitions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P01-T002 — Run fixed clock and restart. Run [QA-01](testing.md#qa-01) and attach results.
+- [x] Exit check — 600 ticks take 30 simulated seconds and restart clears IDs.
 
 ## P02 · Controls
 

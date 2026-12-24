@@ -2,6 +2,18 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.2 · 2026-12-24 · Phase 01 Foundation (P01-T001, P01-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P01-T001`, `P01-T002`, and QA-01 exit check.
+- **Changes**:
+  - Added `scenes/Match.tscn` (`Match` root with `Terrain`, `Entities`, `CameraRig`, `Effects`, and `HUD` `CanvasLayer`) and set it as `application/run/main_scene` in `project.godot`.
+  - Added immutable definition resources `scripts/sim/unit_def.gd`, `scripts/sim/building_def.gd`, and locked registry `scripts/sim/definitions.gd` (5 units, 8 buildings matching `docs/balancing.md`).
+  - Added `scripts/sim/match_state.gd` and `scripts/sim/match.gd` (`MatchController`) with fixed 50 ms simulation clock, pause guard, and deterministic `restart()` clearing entity IDs.
+  - Added headless test `tests/qa01_foundation_test.gd` (passed with 0 errors: 600 ticks = 30.0 s, restart clears IDs, repeated `load_defaults()` has no duplicate registrations).
+  - Updated `AGENTS.md` to require pushing to `origin main` after each completed phase.
+- **Known issues**: Closed `R08` after initializing Git and pushing Phase 00 (`943901f`).
+
 ## 0.1.1 · 2026-12-24 · Phase 00 Audit (P00-T001, P00-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d` (`E:\WORK\installed\Godot_v4.8-stable_win64\`), Blender `5.2.4 LTS`.
