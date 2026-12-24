@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.23 · 2026-12-24 · Phase 22 QA — Beta Complete (P22-T001, P22-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P22-T001`, `P22-T002`, and QA-22 exit check. **Beta milestone (P21–P22) complete.**
+- **Results**: Ran full automated regression suite `QA-01` through `QA-21` in a single pass — **21 passed, 0 failed out of 21** (17 s). Zero open critical defects.
+
 ## 0.1.22 · 2026-12-24 · Phase 21 Performance (P21-T001, P21-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

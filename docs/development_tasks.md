@@ -186,9 +186,9 @@ P2 · 6 days · Requires P19 if solo, otherwise P20 · editor and test runner ·
 
 P2 · 8 days · Requires P21 · editor and test runner · Proposed target `docs/testing.md`
 
-- [ ] P22-T001 — Run regression and usability matrix. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P22-T002 — Fix blockers and retest. Run [QA-22](testing.md#qa-22) and attach results.
-- [ ] Exit check — No open critical issues and all required cases evidenced.
+- [x] P22-T001 — Run regression and usability matrix. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P22-T002 — Fix blockers and retest. Run [QA-22](testing.md#qa-22) and attach results.
+- [x] Exit check — No open critical issues and all required cases evidenced.
 
 ## P23 · Release
 
