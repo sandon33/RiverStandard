@@ -4,7 +4,7 @@
 
 ## Current handoff
 
-Phase 14 (`P14-T001`, `P14-T002`, QA-14 exit check) verified on 2026-12-24. **30 of 50 implementation tasks verified.** Next unblocked task: `P15-T001` (Feedback — audio buses, pools, adaptive mix) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 15 (`P15-T001`, `P15-T002`, QA-15 exit check) verified on 2026-12-24. **32 of 50 implementation tasks verified.** Next unblocked task: `P16-T001` (Terrain — dry & snow biome variants + 100-seed route parity) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
@@ -12,7 +12,7 @@ Phase 14 (`P14-T001`, `P14-T002`, QA-14 exit check) verified on 2026-12-24. **30
 | Prototype | P00–P04 | 17 | Complete (2026-12-24) |
 | Slice | P05–P10 | 26 | Complete (2026-12-24) |
 | MVP | P11–P13 | 12 | Complete (2026-12-24) |
-| Alpha | P14–P18 | 44 | In progress (P14 done) |
+| Alpha | P14–P18 | 44 | In progress (P14–P15 done) |
 | Persistence | P19–P19 | 5 | Open |
 | Optional network | P20–P20 | 12 | Open |
 | Beta | P21–P22 | 14 | Open |
@@ -55,3 +55,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P13-T002 | Godot 4.8.stable.official.6b1d9928d | 41–43 | Added `TutorialTracker` (out-of-order advance, dismiss, replay). Executed **3 complete matches** with mid-match save/reload restoring tick, stock, and pending doctrine cleanly. QA-12 regression passed. | `tests/qa13_mvp_test.gd` | Start P14-T001 |
 | P14-T001 | Godot 4.8.stable.official.6b1d9928d / Blender 5.2.4 LTS | — | Rigged `U01` worker (2-bone armature, 30 fps `Chop` clip, frame 21 contact, `1.75 m`, grounded at `Y=0`), saved `art_source/units/U01_worker_rigged.blend`, exported `assets/models/units/U01.glb`. Added `WorkerAnimEvents` latch. | `tests/qa14_art_test.gd` | P14-T002 |
 | P14-T002 | Godot 4.8.stable.official.6b1d9928d / Blender 5.2.4 LTS | — | Exported modular `B01_hall.glb` (`7.9 m`), `B04_yard.glb` (`2.8 m`), and `U02_guard.glb` (`1.85 m`) grounded at `Y=0`. Verified **30 contact events over 30 loops** and zero floating feet. QA-13 regression passed. | `tests/qa14_art_test.gd` | Start P15-T001 |
+| P15-T001 | Godot 4.8.stable.official.6b1d9928d | — | Built `scenes/Audio.tscn` + `AudioManager` (`scripts/view/audio_manager.gd`) routing `Music`, `Ambience`, `SFX`, `Combat`, `Dialogue`, and `UI` into `Master` with 32-voice world pool, 40 m cull, fog gating, and per-cue limits. | `tests/qa15_audio_test.gd` | P15-T002 |
+| P15-T002 | Godot 4.8.stable.official.6b1d9928d | — | Flood test stayed at **28 ≤ 32 world voices**; muting `Music` left `WARN` audible on `UI` bus; adaptive layers escalated (`SKIRMISH` on 3 hits/5s, `BATTLE` on 10+ units, `PEACE` after 20s quiet); particles capped at **1500**. QA-14 regression passed. | `tests/qa15_audio_test.gd` | Start P16-T001 |

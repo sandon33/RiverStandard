@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.16 · 2026-12-24 · Phase 15 Feedback & Audio (P15-T001, P15-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P15-T001`, `P15-T002`, and QA-15 exit check.
+- **Changes**:
+  - Added `scenes/Audio.tscn` and `scripts/view/audio_manager.gd` (`AudioManager`): 6 buses routed to `Master`, 32-voice world pool with priority/distance stealing, 40 m cull, visibility gating, `WARN` cooldown, adaptive music layer transitions, and 1500-particle cap.
+  - Added headless test `tests/qa15_audio_test.gd` (world voices `28 <= 32`, muting `Music` leaves `WARN` audible, adaptive escalation/cooldown and particle cap verified). Re-ran `QA-14` regression (passed).
+
 ## 0.1.15 · 2026-12-24 · Phase 14 Art (P14-T001, P14-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`, Blender `5.2.4 LTS`.

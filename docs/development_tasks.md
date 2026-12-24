@@ -130,9 +130,9 @@ P2 · 15 days · Requires P13 · Blender and Godot · Proposed target `assets/mo
 
 P2 · 6 days · Requires P14 · editor and test runner · Proposed target `scenes/Audio.tscn`
 
-- [ ] P15-T001 — Route cue buses and pools. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P15-T002 — Mix adaptive layers and debris. Run [QA-15](testing.md#qa-15) and attach results.
-- [ ] Exit check — World voices stay within 32 and disabling music leaves warning audible.
+- [x] P15-T001 — Route cue buses and pools. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P15-T002 — Mix adaptive layers and debris. Run [QA-15](testing.md#qa-15) and attach results.
+- [x] Exit check — World voices stay within 32 and disabling music leaves warning audible.
 
 ## P16 · Terrain
 
