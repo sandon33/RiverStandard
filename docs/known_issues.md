@@ -1,0 +1,25 @@
+# Risks and unresolved decisions
+
+[Project index](../gameplan.md) · Revision 0.1 · Design proposal
+
+These are open risks and decisions. No game defects have been reproduced.
+
+
+| ID | Risk | Owner and action | Close when |
+|---|---|---|---|
+| R01 | Existing project unavailable here | Developer, run P00 locally | Closed (2026-12-24): `project.godot` inspected; no main scene set yet (expected before P01) |
+| R02 | MCP operations unknown | Tools lead, compare returned editor objects | Closed (2026-12-24): Godot MCP and Blender MCP live; QA-00 cube export/import passed |
+| R03 | Choke congestion | Gameplay, test staggered paths | QA-04 passes twice |
+| R04 | Hardware target provisional | QA, choose representative machine | Three timing traces attached |
+| R05 | Scope exceeds solo capacity | Producer, defer P20 and optional content | MVP backlog estimated from actual prototype velocity |
+| R06 | Save divergence | Simulation, compare tick snapshots | First mismatch fixed and QA-19 passes |
+| R07 | Art and sound rights | Producer, maintain provenance ledger | Every shipped asset has permission evidence |
+| R08 | Workspace is not a Git repository | Developer, initialize Git before P01 changes | `git status` succeeds |
+| R09 | Godot MCP `update_project_uids` path bug | Tools lead, use Godot CLI `--import` when needed | `resave_resources` stops prepending `res://` to absolute paths |
+
+## Defect entry
+
+- **Low · R09 · Godot MCP `update_project_uids` prepends `res://` to absolute Windows path** (2026-12-24, Godot 4.8.stable.official.6b1d9928d, Windows): Calling `update_project_uids` with `projectPath: "e:/WORK/GAME/Vasu/vasu"` searched `res://e:/WORK/GAME/Vasu/vasu/` and reported 0 scenes/scripts found. Workaround: run `Godot_v4.8-stable_win64_console.exe --headless --path . --import` directly when importing/resaving resources.
+- **Note · No Godot-specific Agent Marketplace skills found** (2026-12-24): Marketplace search for `godot`/`blender` returned official `blender` plugin (MCP already live) and CAD/robotics plugins, with no dedicated Godot skill package. Existing local `blender-*` (5.2+/5.3) skills are already installed.
+
+Record severity, build, operating system, map seed, reproduction steps, expected behavior, observed behavior, frequency, attachment, owner and retest build. Treat data loss, repeatable crashes and unwinnable required missions as release blockers.

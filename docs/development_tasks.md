@@ -1,0 +1,211 @@
+# Implementation order and acceptance checks
+
+[Project index](../gameplan.md) · Revision 0.1 · Design proposal
+
+Process phases in numeric order. Each second task depends on its first. Use the prior phase as baseline except that P21 can proceed from P19 when multiplayer is deferred. Prototype minimal visibility for AI in P09 and basic serialization for research in P11. Complete them in P10 and P13. Start placeholder views at P02 and one Blender worker at P05.
+
+Estimates are one experienced generalist’s engineering days for first passes with placeholders. Exclude asset volume, commissioning, learning, external testing and rework. P20 is optional. P24 estimates a single rehearsal. All boxes are open.
+
+## P00 · Audit
+
+P0 · 1 days · Requires local project access · Blender and Godot · Proposed target `docs/mcp_setup.md`
+
+- [x] P00-T001 — Record local versions and inspect main scene. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P00-T002 — Test both connections and import cube. Run [QA-00](testing.md#qa-00) and attach results.
+- [x] Exit check — Cube measures 2 m within 1 cm and scene root matches editor.
+
+## P01 · Foundation
+
+P0 · 3 days · Requires P00 · editor and test runner · Proposed target `scenes/Match.tscn`
+
+- [ ] P01-T001 — Create Match and immutable definitions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P01-T002 — Run fixed clock and restart. Run [QA-01](testing.md#qa-01) and attach results.
+- [ ] Exit check — 600 ticks take 30 simulated seconds and restart clears IDs.
+
+## P02 · Controls
+
+P0 · 3 days · Requires P01 · editor and test runner · Proposed target `scripts/input.gd`
+
+- [ ] P02-T001 — Bind pan zoom and drag selection. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P02-T002 — Dispatch orders and show selection count. Run [QA-02](testing.md#qa-02) and attach results.
+- [ ] Exit check — Select 12 actors and recall after moving camera without UI click-through.
+
+## P03 · Grid
+
+P0 · 5 days · Requires P02 · editor and test runner · Proposed target `scripts/grid.gd`
+
+- [ ] P03-T001 — Block water and reserve cells. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P03-T002 — Generate Twin Fords and route around wall. Run [QA-03](testing.md#qa-03) and attach results.
+- [ ] Exit check — Both spawns reach both fords on 100 seeds.
+
+## P04 · Movement
+
+P0 · 5 days · Requires P03 · editor and test runner · Proposed target `scripts/movement.gd`
+
+- [ ] P04-T001 — Allocate formation slots. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P04-T002 — Compress through ford and restore line. Run [QA-04](testing.md#qa-04) and attach results.
+- [ ] Exit check — 12 units cross within 90 s with zero blocked-cell entries.
+
+## P05 · Gathering
+
+P1 · 4 days · Requires P04 · Blender and Godot · Proposed target `scripts/economy.gd`
+
+- [ ] P05-T001 — Implement source slots and cargo. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P05-T002 — Deposit and redirect after depot removal. Run [QA-05](testing.md#qa-05) and attach results.
+- [ ] Exit check — Two workers deliver 160 wood in controlled 120 s fixture.
+
+## P06 · Construction
+
+P1 · 4 days · Requires P05 · editor and test runner · Proposed target `scenes/Foundation.tscn`
+
+- [ ] P06-T001 — Preview and validate footprints. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P06-T002 — Build and cancel staged foundation. Run [QA-06](testing.md#qa-06) and attach results.
+- [ ] Exit check — Quarter-built yard returns 75 wood and frees every cell.
+
+## P07 · Production
+
+P1 · 3 days · Requires P06 · editor and test runner · Proposed target `scripts/production.gd`
+
+- [ ] P07-T001 — Reserve population and cost. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P07-T002 — Queue spawn and rally. Run [QA-07](testing.md#qa-07) and attach results.
+- [ ] Exit check — Blocked exit releases exactly one paid unit when cleared.
+
+## P08 · Combat
+
+P1 · 5 days · Requires P07 · editor and test runner · Proposed target `scripts/combat.gd`
+
+- [ ] P08-T001 — Resolve hits and cooldowns. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P08-T002 — Add projectiles and hall defeat. Run [QA-08](testing.md#qa-08) and attach results.
+- [ ] Exit check — 12 stationary bow hits kill guard and simultaneous hall losses draw.
+
+## P09 · Opponent
+
+P1 · 6 days · Requires P08 · editor and test runner · Proposed target `scripts/governor.gd`
+
+- [ ] P09-T001 — Schedule economy decisions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P09-T002 — Scout and send first raid. Run [QA-09](testing.md#qa-09) and attach results.
+- [ ] Exit check — Standard AI trains troops and issues a reachable raid by 12 min on seed 41.
+
+## P10 · Vision
+
+P1 · 4 days · Requires P09 · editor and test runner · Proposed target `shaders/fog.gdshader`
+
+- [ ] P10-T001 — Track explored and current masks. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P10-T002 — Filter map cues and AI observations. Run [QA-10](testing.md#qa-10) and attach results.
+- [ ] Exit check — Hidden squad absent from hover audio minimap and target list.
+
+## P11 · Research
+
+P1 · 3 days · Requires P10 · editor and test runner · Proposed target `resources/doctrine.tres`
+
+- [ ] P11-T001 — Validate doctrine exclusion. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P11-T002 — Apply modifiers and serialize pending choice. Run [QA-11](testing.md#qa-11) and attach results.
+- [ ] Exit check — Repeated load grants guard bonus exactly once.
+
+## P12 · Culture
+
+P1 · 2 days · Requires P11 · editor and test runner · Proposed target `resources/league.tres`
+
+- [ ] P12-T001 — Create League roster and AI mirror. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P12-T002 — Check producers and starting stock. Run [QA-12](testing.md#qa-12) and attach results.
+- [ ] Exit check — Both sides have six workers and identical stock at tick zero.
+
+## P13 · MVP interface
+
+P1 · 7 days · Requires P12 · editor and test runner · Proposed target `scenes/HUD.tscn`
+
+- [ ] P13-T001 — Build HUD and basic snapshot slots. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P13-T002 — Run tutorial and load a mid-match save. Run [QA-13](testing.md#qa-13) and attach results.
+- [ ] Exit check — Three complete matches with working reload and no clipped controls at 720p.
+
+## P14 · Art
+
+P2 · 15 days · Requires P13 · Blender and Godot · Proposed target `assets/models/U01.glb`
+
+- [ ] P14-T001 — Rig worker and approve export. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P14-T002 — Produce modular buildings and army LODs. Run [QA-14](testing.md#qa-14) and attach results.
+- [ ] Exit check — One contact event per loop over 30 loops and no floating feet.
+
+## P15 · Feedback
+
+P2 · 6 days · Requires P14 · editor and test runner · Proposed target `scenes/Audio.tscn`
+
+- [ ] P15-T001 — Route cue buses and pools. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P15-T002 — Mix adaptive layers and debris. Run [QA-15](testing.md#qa-15) and attach results.
+- [ ] Exit check — World voices stay within 32 and disabling music leaves warning audible.
+
+## P16 · Terrain
+
+P2 · 7 days · Requires P15 · Blender and Godot · Proposed target `resources/biomes.tres`
+
+- [ ] P16-T001 — Author dry and snow variants. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P16-T002 — Validate routes and resource parity. Run [QA-16](testing.md#qa-16) and attach results.
+- [ ] Exit check — 100 seeds per biome pass two-cell route tolerance.
+
+## P17 · Territory
+
+P2 · 8 days · Requires P16 · editor and test runner · Proposed target `scripts/territory.gd`
+
+- [ ] P17-T001 — Add Charter Compact and standards. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P17-T002 — Implement contested capture and tribute. Run [QA-17](testing.md#qa-17) and attach results.
+- [ ] Exit check — 15 clear seconds flip ownership and loaded speed never exceeds 1.2 times base.
+
+## P18 · Scenarios
+
+P2 · 8 days · Requires P17 · editor and test runner · Proposed target `resources/missions.tres`
+
+- [ ] P18-T001 — Create surveyor tutorial mission. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P18-T002 — Add courier defence and survival timer. Run [QA-18](testing.md#qa-18) and attach results.
+- [ ] Exit check — Courier loss triggers fallback marker and win advances once.
+
+## P19 · Persistence
+
+P2 · 5 days · Requires P18 · editor and test runner · Proposed target `scripts/save.gd`
+
+- [ ] P19-T001 — Add migration and backup recovery. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P19-T002 — Record replay checkpoints. Run [QA-19](testing.md#qa-19) and attach results.
+- [ ] Exit check — Corrupt slot leaves active match intact and replay matches 600 ticks.
+
+## P20 · Network pilot
+
+P3 · 12 days · Requires P19 · editor and test runner · Proposed target `scripts/server.gd`
+
+- [ ] P20-T001 — Validate two clients on host. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P20-T002 — Simulate loss and reconnect. Run [QA-20](testing.md#qa-20) and attach results.
+- [ ] Exit check — Repeated orders charge once and rejoin restores permitted view within 60 s.
+
+## P21 · Performance
+
+P2 · 6 days · Requires P19 if solo, otherwise P20 · editor and test runner · Proposed target `tests/stress.tscn`
+
+- [ ] P21-T001 — Capture baseline at four loads. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P21-T002 — Optimize largest measured cost. Run [QA-21](testing.md#qa-21) and attach results.
+- [ ] Exit check — Meet signed hardware budget for three runs or reduce supported count.
+
+## P22 · QA
+
+P2 · 8 days · Requires P21 · editor and test runner · Proposed target `docs/testing.md`
+
+- [ ] P22-T001 — Run regression and usability matrix. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P22-T002 — Fix blockers and retest. Run [QA-22](testing.md#qa-22) and attach results.
+- [ ] Exit check — No open critical issues and all required cases evidenced.
+
+## P23 · Release
+
+P2 · 3 days · Requires P22 · release workstation · Proposed target `export_presets.cfg`
+
+- [ ] P23-T001 — Export clean candidate and package licenses. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P23-T002 — Restore backup on fresh machine. Run [QA-23](testing.md#qa-23) and attach results.
+- [ ] Exit check — Offline match launches and old save loads after reinstall.
+
+## P24 · Support
+
+P4 · 2 days · Requires P23 · release workstation · Proposed target `CHANGELOG.md`
+
+- [ ] P24-T001 — Triage reports with reproductions. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [ ] P24-T002 — Rehearse patch and rollback. Run [QA-24](testing.md#qa-24) and attach results.
+- [ ] Exit check — Previous release opens preserved save after rollback.
+
+## Handoff
+
+For each phase retain the fixture, implementation diff and test record. On failure capture the input and restore the previous working configuration in the test checkout. Preserve failed saves separately. Re-run the preceding phase after fixes. Keep deferred phases explicitly out of release scope.
