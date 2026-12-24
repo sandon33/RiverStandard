@@ -4,7 +4,7 @@
 
 ## Current handoff
 
-Phase 20 (`P20-T001`, `P20-T002`, QA-20 exit check) verified on 2026-12-24 — **Optional Network pilot complete.** **42 of 50 implementation tasks verified.** Next unblocked task: `P21-T001` (Performance — baseline at 100/250/500/1000 actors) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
+Phase 21 (`P21-T001`, `P21-T002`, QA-21 exit check) verified on 2026-12-24. **44 of 50 implementation tasks verified.** Next unblocked task: `P22-T001` (QA — full regression suite across all phases) in [the backlog](development_tasks.md). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) initialized; push after every completed phase.
 
 
 | Milestone | Phases | First-pass days | State |
@@ -15,7 +15,7 @@ Phase 20 (`P20-T001`, `P20-T002`, QA-20 exit check) verified on 2026-12-24 — *
 | Alpha | P14–P18 | 44 | Complete (2026-12-24) |
 | Persistence | P19–P19 | 5 | Complete (2026-12-24) |
 | Optional network | P20–P20 | 12 | Complete (2026-12-24) |
-| Beta | P21–P22 | 14 | Open |
+| Beta | P21–P22 | 14 | In progress (P21 done) |
 | Launch | P23–P23 | 3 | Open |
 | Support rehearsal | P24–P24 | 2 | Open |
 
@@ -67,3 +67,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | P19-T002 | Godot 4.8.stable.official.6b1d9928d | 41 | Corrupt primary slot **left active match completely intact**; backup recovery restored valid `tick=120`; **600-tick replay checksum matched** uninterrupted run. QA-18 regression passed. | `tests/qa19_persistence_test.gd` | Start P20-T001 |
 | P20-T001 | Godot 4.8.stable.official.6b1d9928d | — | Implemented `ServerHost` (`scripts/server.gd`): version check, 2-client host-authoritative validation, foreign actor rejection, and idempotent sequence caching so **repeated orders charge once**. | `tests/qa20_network_test.gd` | P20-T002 |
 | P20-T002 | Godot 4.8.stable.official.6b1d9928d | — | Disconnect/reconnect slot reservation (`60 s`): rejoin at `30 s` succeeded with `last_seq=10` and **filtered vision snapshot** (hidden unit 2 excluded); rejoin at `65 s` expired. QA-19 regression passed. | `tests/qa20_network_test.gd` | Start P21-T001 |
+| P21-T001 | Godot 4.8.stable.official.6b1d9928d | — | Added `tests/stress.tscn` and `tests/qa21_stress_test.gd` profiling 3 runs each at 100/250/500/1000 actors (sim p95 ms): 100 `[0.215, 0.424, 0.246]`, 250 `[1.615, 0.580, 0.476]`, 500 `[0.974, 2.286, 1.723]`, 1000 `[2.264, 2.123, 2.343]`. | `tests/qa21_stress_test.gd` | P21-T002 |
+| P21-T002 | Godot 4.8.stable.official.6b1d9928d | — | All 3 runs at 250 actors stayed well within **6.0 ms/tick sim budget** (max `1.615 ms`); even 1000 actors peaked at `2.343 ms/tick`. | `tests/qa21_stress_test.gd` | Start P22-T001 |

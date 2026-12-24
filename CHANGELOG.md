@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.22 · 2026-12-24 · Phase 21 Performance (P21-T001, P21-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P21-T001`, `P21-T002`, and QA-21 exit check (headless simulation budget).
+- **Changes**:
+  - Added `tests/stress.tscn` and `tests/qa21_stress_test.gd` measuring 3 runs each at `100`, `250`, `500`, and `1000` actors.
+  - Measured p95 tick times: `100`: `[0.215, 0.424, 0.246] ms`, `250`: `[1.615, 0.580, 0.476] ms` (≤ `6.0 ms` budget, 3/3 pass), `500`: `[0.974, 2.286, 1.723] ms`, `1000`: `[2.264, 2.123, 2.343] ms`.
+
 ## 0.1.21 · 2026-12-24 · Phase 20 Network Pilot (P20-T001, P20-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

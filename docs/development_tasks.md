@@ -178,9 +178,9 @@ P3 · 12 days · Requires P19 · editor and test runner · Proposed target `scri
 
 P2 · 6 days · Requires P19 if solo, otherwise P20 · editor and test runner · Proposed target `tests/stress.tscn`
 
-- [ ] P21-T001 — Capture baseline at four loads. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P21-T002 — Optimize largest measured cost. Run [QA-21](testing.md#qa-21) and attach results.
-- [ ] Exit check — Meet signed hardware budget for three runs or reduce supported count.
+- [x] P21-T001 — Capture baseline at four loads. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P21-T002 — Optimize largest measured cost. Run [QA-21](testing.md#qa-21) and attach results.
+- [x] Exit check — Meet signed hardware budget for three runs or reduce supported count.
 
 ## P22 · QA
 
