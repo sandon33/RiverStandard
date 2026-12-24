@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.18 · 2026-12-24 · Phase 17 Territory & River Standard (P17-T001, P17-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P17-T001`, `P17-T002`, and QA-17 exit check.
+- **Changes**:
+  - Added `scripts/territory.gd` (`TerritorySystem`): Charter unlock requirements, Ridge Compact rider discount (`-10 G`), River Standard raising (`60 W`), non-stacking `1.2×` loaded worker speed within `12 m`, contested capture (`15 s` uncontested flip, defender pause, `1 s/s` empty decay), and atomic tribute transfer.
+  - Added headless test `tests/qa17_territory_test.gd` (15s clear flip, defender pause, decay, `3.6 m/s` cap in overlapping standards, atomic tribute). Re-ran `QA-16` regression (passed).
+
 ## 0.1.17 · 2026-12-24 · Phase 16 Terrain Biomes (P16-T001, P16-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

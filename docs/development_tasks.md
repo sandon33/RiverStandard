@@ -146,9 +146,9 @@ P2 · 7 days · Requires P15 · Blender and Godot · Proposed target `resources/
 
 P2 · 8 days · Requires P16 · editor and test runner · Proposed target `scripts/territory.gd`
 
-- [ ] P17-T001 — Add Charter Compact and standards. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P17-T002 — Implement contested capture and tribute. Run [QA-17](testing.md#qa-17) and attach results.
-- [ ] Exit check — 15 clear seconds flip ownership and loaded speed never exceeds 1.2 times base.
+- [x] P17-T001 — Add Charter Compact and standards. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P17-T002 — Implement contested capture and tribute. Run [QA-17](testing.md#qa-17) and attach results.
+- [x] Exit check — 15 clear seconds flip ownership and loaded speed never exceeds 1.2 times base.
 
 ## P18 · Scenarios
 
