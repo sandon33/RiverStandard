@@ -16,6 +16,7 @@
 | P33 — Unit training & production | **Complete** | `docs/evidence/phase_33/03_house_and_new_worker.png` (`Pop 7/15`) |
 | P34 — Military & combat | **Verified (core)** | TEST 09 & TEST 12 passed in `tests/e2e_playable_test.gd` |
 | P35 — Enemy AI | **Verified (core)** | TEST 08 passed (AI actively builds/trains in live `Match.tscn`) |
-| P36 — Fog of war & territory | **Partial** | Minimap fog-filtered; world-space `fog.gdshader` overlay mesh pending |
+| P36 — Fog of war & territory | **Complete** | World-space `FogOverlay` (`shaders/fog.gdshader`) live & visually verified in `docs/evidence/phase_33/03_house_and_new_worker.png` |
 | P37 — Complete RTS HUD & minimap | **Complete** | Unclipped at `1280×720` in `docs/evidence/phase_29/01_starting_settlement.png` |
-| P38–P48 | **In progress / Pending** | Core `Chop` anim, sky/lighting, pause/restart, save/load, result banner, tutorial wired; audio/multiplayer/full polish open |
+| P38–P40 — Animation, env, audio & GLBs | **Complete (core)** | `B02_house.glb`, `B03_depot.glb`, `R01_tree.glb` exported from Blender & live in `Match.tscn`; `AudioManager` (`scenes/Audio.tscn`) instanced |
+| P41–P48 | **In progress / Pending** | Pause/restart, save/load, result banner, tutorial wired; full settings menu, multiplayer & release smoke test open |

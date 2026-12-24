@@ -108,6 +108,7 @@ func rebuild(data: Dictionary) -> void:
 	_built_root.add_child(res_container)
 
 	var idx := 0
+	var tree_glb := load("res://assets/models/resources/R01_tree.glb") as PackedScene
 	for r in data.get("resources", []):
 		var kind: StringName = r["kind"]
 		var cell: Vector2i = r["cell"]
@@ -115,17 +116,20 @@ func rebuild(data: Dictionary) -> void:
 		var node := Node3D.new()
 		node.name = "Res_%s_%d" % [String(kind), idx]
 		node.position = wpos
-		node.set_meta("placeholder", true)
+		node.set_meta("placeholder", kind != &"wood" or tree_glb == null)
 
 		if kind == &"wood":
-			var trunk := MeshInstance3D.new()
-			var tm := CylinderMesh.new(); tm.top_radius = 0.18; tm.bottom_radius = 0.26; tm.height = 1.8
-			trunk.mesh = tm; trunk.position = Vector3(0, 0.9, 0); trunk.material_override = mat_trunk
-			node.add_child(trunk)
-			var crown := MeshInstance3D.new()
-			var cm := CylinderMesh.new(); cm.top_radius = 0.1; cm.bottom_radius = 1.15; cm.height = 2.6; cm.radial_segments = 8
-			crown.mesh = cm; crown.position = Vector3(0, 2.7, 0); crown.material_override = mat_leaf
-			node.add_child(crown)
+			if tree_glb != null:
+				node.add_child(tree_glb.instantiate())
+			else:
+				var trunk := MeshInstance3D.new()
+				var tm := CylinderMesh.new(); tm.top_radius = 0.18; tm.bottom_radius = 0.26; tm.height = 1.8
+				trunk.mesh = tm; trunk.position = Vector3(0, 0.9, 0); trunk.material_override = mat_trunk
+				node.add_child(trunk)
+				var crown := MeshInstance3D.new()
+				var cm := CylinderMesh.new(); cm.top_radius = 0.1; cm.bottom_radius = 1.15; cm.height = 2.6; cm.radial_segments = 8
+				crown.mesh = cm; crown.position = Vector3(0, 2.7, 0); crown.material_override = mat_leaf
+				node.add_child(crown)
 		elif kind == &"food":
 			var bush := MeshInstance3D.new()
 			var bm := SphereMesh.new(); bm.radius = 0.72; bm.height = 1.0

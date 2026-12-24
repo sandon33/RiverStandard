@@ -2,6 +2,17 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.1 · 2026-12-24 · Live Fog of War, Blender GLBs & Audio Integration (P36, P38–P40)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d` (D3D12 Forward+, RTX 3060 Ti), Blender `5.2.4 LTS`.
+- **Changes**:
+  - Exported 3 new Blender GLBs grounded at `Y=0`: `assets/models/buildings/B02_house.glb` (`3.35 m`), `assets/models/buildings/B03_depot.glb` (`2.525 m`), and `assets/models/resources/R01_tree.glb` (`4.4 m`), wired directly into `EntityViewManager` and `TerrainRenderer`.
+  - Added `scripts/view/fog_overlay.gd` (`FogOverlay`) driving `shaders/fog.gdshader` from a live `96×96` `VisionSystem` mask texture over the Twin Fords world.
+  - Instanced `scenes/Audio.tscn` (`AudioManager`) inside `scenes/Match.tscn`.
+- **Verification**:
+  - `tests/e2e_playable_test.gd` re-run with real D3D12 rendering: **PASS TEST 01–TEST 12** (0 errors).
+  - Visually inspected refreshed screenshots in `docs/evidence/phase_29/` and `phase_33/` confirming live organic fog-of-war clearing, `B02_house.glb`, and layered `R01_tree.glb` trees.
+
 ## 0.2.0 · 2026-12-24 · First Playable Integration Milestone (P25–P35, P37)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d` (D3D12 Forward+, RTX 3060 Ti).

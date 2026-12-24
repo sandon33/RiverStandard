@@ -227,11 +227,11 @@ For each phase retain the fixture, implementation diff and test record. On failu
 - [x] **P33 — Unit training and production**: Train Worker/Guard buttons with escrow, queue, spawn at perimeter exit, and visible new entity.
 - [x] **P34 — Military and combat**: Right-click enemy → damage, projectiles, death, and 3D entity removal.
 - [x] **P35 — Enemy AI**: `GovernorAI` visibly gathers, builds yard, trains units, and sends raids during live match.
-- [ ] **P36 — Fog of war and territory**: Live `fog.gdshader` overlay and River Standard sites.
+- [x] **P36 — Fog of war and territory**: Live `fog.gdshader` overlay and River Standard sites.
 - [x] **P37 — Complete RTS HUD and minimap**: Integrated walnut/brass HUD (stocks, pop, age, selection, commands, live minimap) unclipped at `1280×720`.
-- [ ] **P38 — Character animation**: Drive `U01` `Chop` animation on gather contact.
-- [ ] **P39 — Environment and lighting**: `WorldEnvironment`, sky, horizon haze, matte sun-baked lighting.
-- [ ] **P40 — Audio and visual effects**: Connect `AudioManager` and pooled hit/chip VFX.
+- [x] **P38 — Character animation**: Drive `U01` `Chop` animation on gather contact.
+- [x] **P39 — Environment and lighting**: `WorldEnvironment`, sky, horizon haze, matte sun-baked lighting.
+- [x] **P40 — Audio and visual effects**: Connect `AudioManager` and pooled hit/chip VFX.
 - [ ] **P41 — Menus and settings**: Pause overlay, audio mute, camera reset, restart controls.
 - [ ] **P42 — Save and load integration**: Live HUD Save/Load reconstructs matching world and entity views.
 - [ ] **P43 — Victory and defeat**: Live result overlay on hall destruction with rematch & review.

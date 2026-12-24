@@ -13,6 +13,8 @@ var _anims: Dictionary = {} # entity_id -> AnimationPlayer
 
 var _glb_hall: PackedScene
 var _glb_yard: PackedScene
+var _glb_house: PackedScene
+var _glb_depot: PackedScene
 var _glb_worker: PackedScene
 var _glb_guard: PackedScene
 
@@ -24,6 +26,8 @@ var _mat_ring: StandardMaterial3D
 func _ready() -> void:
 	_glb_hall = load("res://assets/models/buildings/B01_hall.glb") as PackedScene
 	_glb_yard = load("res://assets/models/buildings/B04_yard.glb") as PackedScene
+	_glb_house = load("res://assets/models/buildings/B02_house.glb") as PackedScene
+	_glb_depot = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
 	_glb_worker = load("res://assets/models/units/U01.glb") as PackedScene
 	_glb_guard = load("res://assets/models/units/U02_guard.glb") as PackedScene
 
@@ -179,6 +183,10 @@ func _instantiate_model(def_id: StringName) -> Node3D:
 		return _glb_hall.instantiate() as Node3D
 	if def_id == &"yard" and _glb_yard != null:
 		return _glb_yard.instantiate() as Node3D
+	if def_id == &"house" and _glb_house != null:
+		return _glb_house.instantiate() as Node3D
+	if def_id == &"depot" and _glb_depot != null:
+		return _glb_depot.instantiate() as Node3D
 	if def_id == &"worker" and _glb_worker != null:
 		return _glb_worker.instantiate() as Node3D
 	if def_id == &"guard" and _glb_guard != null:

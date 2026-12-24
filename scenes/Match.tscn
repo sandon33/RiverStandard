@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/view/terrain_renderer.gd" id="5_terr"]
 [ext_resource type="Script" path="res://scripts/view/entity_view_manager.gd" id="6_ent"]
 [ext_resource type="Script" path="res://scripts/view/minimap_view.gd" id="7_mini"]
+[ext_resource type="Script" path="res://scripts/view/fog_overlay.gd" id="8_fog"]
+[ext_resource type="PackedScene" path="res://scenes/Audio.tscn" id="9_audio"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_basin"]
 sky_top_color = Color(0.46, 0.62, 0.78, 1)
@@ -67,6 +69,11 @@ current = true
 fov = 45.0
 
 [node name="Effects" type="Node3D" parent="."]
+
+[node name="FogOverlay" type="MeshInstance3D" parent="."]
+script = ExtResource("8_fog")
+
+[node name="Audio" parent="." instance=ExtResource("9_audio")]
 
 [node name="MatchInput" type="Node" parent="."]
 script = ExtResource("3_input")
