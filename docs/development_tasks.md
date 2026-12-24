@@ -114,9 +114,9 @@ P1 · 2 days · Requires P11 · editor and test runner · Proposed target `resou
 
 P1 · 7 days · Requires P12 · editor and test runner · Proposed target `scenes/HUD.tscn`
 
-- [ ] P13-T001 — Build HUD and basic snapshot slots. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
-- [ ] P13-T002 — Run tutorial and load a mid-match save. Run [QA-13](testing.md#qa-13) and attach results.
-- [ ] Exit check — Three complete matches with working reload and no clipped controls at 720p.
+- [x] P13-T001 — Build HUD and basic snapshot slots. Record a baseline fixture and verify the output can be inspected twice without duplicate registration.
+- [x] P13-T002 — Run tutorial and load a mid-match save. Run [QA-13](testing.md#qa-13) and attach results.
+- [x] Exit check — Three complete matches with working reload and no clipped controls at 720p.
 
 ## P14 · Art
 

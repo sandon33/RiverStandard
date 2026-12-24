@@ -2,6 +2,16 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.1.14 · 2026-12-24 · Phase 13 MVP Interface — MVP Complete (P13-T001, P13-T002)
+
+- **Build**: Godot `4.8.stable.official.6b1d9928d`.
+- **Tasks**: Completed `P13-T001`, `P13-T002`, and QA-13 exit check. **MVP milestone (P11–P13) complete.**
+- **Changes**:
+  - Added `scenes/HUD.tscn` (walnut/ivory/brass layout: Stocks, Age, Objectives, Minimap, Selection, Commands) verified with zero clipped panels at `1280×720` (caught and fixed double-offset anchor bug on root node).
+  - Added `scripts/sim/snapshot_store.gd` (`SnapshotStore`) JSON save/load slots preserving tick, seed, stock, pop, and research state.
+  - Added `scripts/view/tutorial_tracker.gd` (`TutorialTracker`) with event-driven step progression, out-of-order handling, dismiss, and replay.
+  - Added headless test `tests/qa13_mvp_test.gd` (720p bounds check, tutorial flow, and 3 complete matches with mid-match save/reload). Re-ran `QA-12` regression (passed).
+
 ## 0.1.13 · 2026-12-24 · Phase 12 Culture (P12-T001, P12-T002)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d`.

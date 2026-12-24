@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="Style_walnut"]
+bg_color = Color(0.18, 0.14, 0.11, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.51, 0.31, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StocksPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 460.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("Style_walnut")
+
+[node name="StocksLabel" type="Label" parent="StocksPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "F 200  W 180  S 50  G 0  Pop 6/10"
+
+[node name="AgePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 12.0
+offset_right = 90.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("Style_walnut")
+
+[node name="AgeLabel" type="Label" parent="AgePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "Settlement"
+horizontal_alignment = 1
+
+[node name="ObjectivesPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -312.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 112.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("Style_walnut")
+
+[node name="ObjectiveLabel" type="Label" parent="ObjectivesPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "Select an idle worker near your hall."
+autowrap_mode = 2
+
+[node name="MinimapPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -192.0
+offset_right = 192.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_walnut")
+
+[node name="MinimapLabel" type="Label" parent="MinimapPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.67, 0.44, 1)
+text = "Twin Fords"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -120.0
+offset_right = 180.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_walnut")
+
+[node name="SelectionLabel" type="Label" parent="SelectionPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "Selected: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CommandsPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -132.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_walnut")
+
+[node name="Grid" type="GridContainer" parent="CommandsPanel"]
+layout_mode = 2
+columns = 2
+
+[node name="SaveBtn" type="Button" parent="CommandsPanel/Grid"]
+custom_minimum_size = Vector2(96, 40)
+layout_mode = 2
+text = "Save"
+
+[node name="LoadBtn" type="Button" parent="CommandsPanel/Grid"]
+custom_minimum_size = Vector2(96, 40)
+layout_mode = 2
+text = "Load"
+
+[node name="PauseBtn" type="Button" parent="CommandsPanel/Grid"]
+custom_minimum_size = Vector2(96, 40)
+layout_mode = 2
+text = "Pause"
+
+[node name="RestartBtn" type="Button" parent="CommandsPanel/Grid"]
+custom_minimum_size = Vector2(96, 40)
+layout_mode = 2
+text = "Restart"
