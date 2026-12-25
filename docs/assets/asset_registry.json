@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "processing_version": "1.0.0",
-  "last_scan_utc": "2026-12-25T06:22:37Z",
-  "total_assets": 454,
+  "last_scan_utc": "2026-12-25T06:42:28Z",
+  "total_assets": 455,
   "exact_duplicate_groups": 7,
   "corrupt_or_empty_count": 0,
   "quarantine_or_warning_count": 0,
@@ -14628,6 +14628,45 @@
       "notes": null
     },
     {
+      "asset_id": "b01_hall_new_63da7c50",
+      "original_path": "assets/models/buildings/B01_hall_new.glb",
+      "source_package": "project_blender_exports",
+      "source_sha256": "63da7c50f9e635f5cf284e591341e16e5bbe6277b37f4d2b35e4ba2e8d4e3936",
+      "byte_size": 6805616,
+      "format": "glb",
+      "output_paths": [
+        "assets/models/buildings/B01_hall_new.glb"
+      ],
+      "output_hashes": {
+        "assets/models/buildings/B01_hall_new.glb": "63da7c50f9e635f5cf284e591341e16e5bbe6277b37f4d2b35e4ba2e8d4e3936"
+      },
+      "type": "model",
+      "category": "buildings",
+      "subcategory": "town_halls",
+      "tags": [],
+      "civilization": "silt_league",
+      "style": "matte_low_poly",
+      "poly_tier": "high_poly",
+      "triangle_count": 134950,
+      "dimensions": [
+        48.603,
+        27.162,
+        22.437
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": null,
+      "license": "Project Original (authored in Blender 5.2.4 LTS)",
+      "attribution": "River Standard Project Team",
+      "confidence": "high",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": null
+    },
+    {
       "asset_id": "b02_house_224583c1",
       "original_path": "assets/models/buildings/B02_house.glb",
       "source_package": "project_blender_exports",
@@ -14870,17 +14909,17 @@
       "notes": null
     },
     {
-      "asset_id": "hall_3d5bdf71",
+      "asset_id": "hall_e4880b50",
       "original_path": "assets/ui/icons/buildings/hall.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "3d5bdf71ccba1bf3f16baaa6de5b7550f72b72c47785865513defe0f4d0620da",
-      "byte_size": 13390,
+      "source_sha256": "e4880b5045b0c787ddc78220b1a34e221a14074001ac8c4f88fca7fef80164b8",
+      "byte_size": 28150,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/buildings/hall.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/buildings/hall.png": "3d5bdf71ccba1bf3f16baaa6de5b7550f72b72c47785865513defe0f4d0620da"
+        "assets/ui/icons/buildings/hall.png": "e4880b5045b0c787ddc78220b1a34e221a14074001ac8c4f88fca7fef80164b8"
       },
       "type": "image",
       "category": "buildings",
@@ -14891,8 +14930,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        86,
-        62
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -14905,20 +14944,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 86x62 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "house_d841e052",
+      "asset_id": "house_96b3117f",
       "original_path": "assets/ui/icons/buildings/house.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "d841e0525981925e3a852228c7bc99ecd430d9f9c8c121a68b61661a9ee2090f",
-      "byte_size": 12950,
+      "source_sha256": "96b3117f840f75762e42ecc860710f798c16b33216839ed82a405181fa09b749",
+      "byte_size": 29035,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/buildings/house.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/buildings/house.png": "d841e0525981925e3a852228c7bc99ecd430d9f9c8c121a68b61661a9ee2090f"
+        "assets/ui/icons/buildings/house.png": "96b3117f840f75762e42ecc860710f798c16b33216839ed82a405181fa09b749"
       },
       "type": "image",
       "category": "buildings",
@@ -14929,8 +14968,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        84,
-        62
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -14943,20 +14982,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 84x62 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "yard_d9dc1d39",
+      "asset_id": "yard_749b86f7",
       "original_path": "assets/ui/icons/buildings/yard.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "d9dc1d391a19ac7f869f8412191c91dfcd286e70952adf380fbb843a2667b6ef",
-      "byte_size": 13102,
+      "source_sha256": "749b86f7f76e831079cc03a0f6eff092a1a91d69d85fa46abc4ba54354ce826e",
+      "byte_size": 28000,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/buildings/yard.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/buildings/yard.png": "d9dc1d391a19ac7f869f8412191c91dfcd286e70952adf380fbb843a2667b6ef"
+        "assets/ui/icons/buildings/yard.png": "749b86f7f76e831079cc03a0f6eff092a1a91d69d85fa46abc4ba54354ce826e"
       },
       "type": "image",
       "category": "buildings",
@@ -14967,8 +15006,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        84,
-        62
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -14981,7 +15020,7 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 84x62 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
       "asset_id": "coins_83ca9dbc",
@@ -15022,17 +15061,17 @@
       "notes": "PNG 55x52 alpha=True"
     },
     {
-      "asset_id": "food_apple_d3cc48f4",
+      "asset_id": "food_apple_70892a98",
       "original_path": "assets/ui/icons/resources/food_apple.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "d3cc48f4e9f82781e0299526a17ebf9274a6ab8f5f73775c2787fab2af2c8b18",
-      "byte_size": 5313,
+      "source_sha256": "70892a98ae84309e4ff1e9cf7d62e30ce38dd303d6646b1dc0ef1a119e36649a",
+      "byte_size": 23777,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/resources/food_apple.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/resources/food_apple.png": "d3cc48f4e9f82781e0299526a17ebf9274a6ab8f5f73775c2787fab2af2c8b18"
+        "assets/ui/icons/resources/food_apple.png": "70892a98ae84309e4ff1e9cf7d62e30ce38dd303d6646b1dc0ef1a119e36649a"
       },
       "type": "image",
       "category": "review",
@@ -15043,8 +15082,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        44,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15057,7 +15096,7 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 44x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
       "asset_id": "food_meat_02d66818",
@@ -15136,17 +15175,17 @@
       "notes": "PNG 51x52 alpha=True"
     },
     {
-      "asset_id": "gold_1809f1ae",
+      "asset_id": "gold_2875e76f",
       "original_path": "assets/ui/icons/resources/gold.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "1809f1ae35262a72ed2713494f65c381e62d8dc320c4e78b74cfda90e4e42138",
-      "byte_size": 6892,
+      "source_sha256": "2875e76fba42b27d1434f5c60b498e6021f1c358a0a70e45961d5dc7bea0d369",
+      "byte_size": 26094,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/resources/gold.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/resources/gold.png": "1809f1ae35262a72ed2713494f65c381e62d8dc320c4e78b74cfda90e4e42138"
+        "assets/ui/icons/resources/gold.png": "2875e76fba42b27d1434f5c60b498e6021f1c358a0a70e45961d5dc7bea0d369"
       },
       "type": "image",
       "category": "review",
@@ -15157,8 +15196,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        58,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15171,7 +15210,7 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 58x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
       "asset_id": "iron_c4a43981",
@@ -15212,17 +15251,17 @@
       "notes": "PNG 45x52 alpha=True"
     },
     {
-      "asset_id": "population_f988dce8",
+      "asset_id": "population_85eb3b9b",
       "original_path": "assets/ui/icons/resources/population.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "f988dce89c8ba6a49e08ba486bbc16d753690ce50ca988d7dcf5a1ca9258efe2",
-      "byte_size": 6617,
+      "source_sha256": "85eb3b9be8bc7b94594621efdea506f13b3b76357db703f7383b5a3e3ee8c11f",
+      "byte_size": 30366,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/resources/population.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/resources/population.png": "f988dce89c8ba6a49e08ba486bbc16d753690ce50ca988d7dcf5a1ca9258efe2"
+        "assets/ui/icons/resources/population.png": "85eb3b9be8bc7b94594621efdea506f13b3b76357db703f7383b5a3e3ee8c11f"
       },
       "type": "image",
       "category": "review",
@@ -15233,8 +15272,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        52,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15247,20 +15286,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 52x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "stone_0c474b0f",
+      "asset_id": "stone_dfd680f6",
       "original_path": "assets/ui/icons/resources/stone.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "0c474b0f97987af5f42f1906d8c933dae415ad0386d6bde9ac01231c01237be2",
-      "byte_size": 7325,
+      "source_sha256": "dfd680f6e3c54f892ca5b0d3c7640543ba2142930b7db935ecb37baa0a957183",
+      "byte_size": 29660,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/resources/stone.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/resources/stone.png": "0c474b0f97987af5f42f1906d8c933dae415ad0386d6bde9ac01231c01237be2"
+        "assets/ui/icons/resources/stone.png": "dfd680f6e3c54f892ca5b0d3c7640543ba2142930b7db935ecb37baa0a957183"
       },
       "type": "image",
       "category": "review",
@@ -15271,8 +15310,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        55,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15285,20 +15324,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 55x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "wood_logs_300a6302",
+      "asset_id": "wood_logs_4407336d",
       "original_path": "assets/ui/icons/resources/wood_logs.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "300a630264a4273f5d73d1cc8f514e2b6fb4be1d5f0d9ef91fcb3b856da06afa",
-      "byte_size": 7257,
+      "source_sha256": "4407336df7c25c221ffef5ea1fbc983f90c72a238345d5d10c859a2d4eccddcd",
+      "byte_size": 30479,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/resources/wood_logs.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/resources/wood_logs.png": "300a630264a4273f5d73d1cc8f514e2b6fb4be1d5f0d9ef91fcb3b856da06afa"
+        "assets/ui/icons/resources/wood_logs.png": "4407336df7c25c221ffef5ea1fbc983f90c72a238345d5d10c859a2d4eccddcd"
       },
       "type": "image",
       "category": "review",
@@ -15309,8 +15348,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        54,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15323,20 +15362,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 54x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "armor_2fb94e03",
+      "asset_id": "armor_5152ca32",
       "original_path": "assets/ui/icons/ui/armor.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "2fb94e0301ce3c462c691cf7592588773e091f64fe25b3952127f68317465aba",
-      "byte_size": 6208,
+      "source_sha256": "5152ca327bd2065453326e908228cae0b45a24becba5b87aa2dbdef3f3dcfef5",
+      "byte_size": 26469,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/armor.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/armor.png": "2fb94e0301ce3c462c691cf7592588773e091f64fe25b3952127f68317465aba"
+        "assets/ui/icons/ui/armor.png": "5152ca327bd2065453326e908228cae0b45a24becba5b87aa2dbdef3f3dcfef5"
       },
       "type": "image",
       "category": "review",
@@ -15347,8 +15386,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        52,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15361,20 +15400,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 52x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "banner_blue_75c6e2fd",
+      "asset_id": "banner_blue_3620c3b2",
       "original_path": "assets/ui/icons/ui/banner_blue.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "75c6e2fdf207f47336b0918bb6350d324981c18eff078f2974a0ae06eddcd136",
-      "byte_size": 10599,
+      "source_sha256": "3620c3b251785c23e1f11f25ecf679cef286708dadd926c0b551bef9f62be7ee",
+      "byte_size": 23550,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/banner_blue.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/banner_blue.png": "75c6e2fdf207f47336b0918bb6350d324981c18eff078f2974a0ae06eddcd136"
+        "assets/ui/icons/ui/banner_blue.png": "3620c3b251785c23e1f11f25ecf679cef286708dadd926c0b551bef9f62be7ee"
       },
       "type": "image",
       "category": "review",
@@ -15385,8 +15424,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        52,
-        86
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15399,20 +15438,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 52x86 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "gear_b289992e",
+      "asset_id": "gear_836e5b0d",
       "original_path": "assets/ui/icons/ui/gear.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "b289992e921900e0768664d2b7a93cf276d9c2ae5f14a5f72aee75c5e1972054",
-      "byte_size": 5725,
+      "source_sha256": "836e5b0d1ee757c078939108daf6abd47f6e2bffb3dbd1ccd460c7bab7219875",
+      "byte_size": 25231,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/gear.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/gear.png": "b289992e921900e0768664d2b7a93cf276d9c2ae5f14a5f72aee75c5e1972054"
+        "assets/ui/icons/ui/gear.png": "836e5b0d1ee757c078939108daf6abd47f6e2bffb3dbd1ccd460c7bab7219875"
       },
       "type": "image",
       "category": "review",
@@ -15423,8 +15462,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        51,
-        49
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15437,20 +15476,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 51x49 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "load_9eedb040",
+      "asset_id": "load_4dd783b8",
       "original_path": "assets/ui/icons/ui/load.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "9eedb040bd6dcead179e98fde43e221f420509095726fddebcf0086b8134148c",
-      "byte_size": 5474,
+      "source_sha256": "4dd783b8da46d38ec4a3c3a86c8f009c4587bc40082c3bb8786d52eea298b4d0",
+      "byte_size": 21281,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/load.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/load.png": "9eedb040bd6dcead179e98fde43e221f420509095726fddebcf0086b8134148c"
+        "assets/ui/icons/ui/load.png": "4dd783b8da46d38ec4a3c3a86c8f009c4587bc40082c3bb8786d52eea298b4d0"
       },
       "type": "image",
       "category": "review",
@@ -15461,8 +15500,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        52,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15475,20 +15514,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 52x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "pause_0438971a",
+      "asset_id": "pause_2cb53411",
       "original_path": "assets/ui/icons/ui/pause.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "0438971aa67d129527da5f5dae3e5078c39608f67a6ca1595facd3151fd9e2b6",
-      "byte_size": 4621,
+      "source_sha256": "2cb5341117c4c371a2652840cddc40a3f3687e17409e3448a112b48d65fbea28",
+      "byte_size": 17208,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/pause.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/pause.png": "0438971aa67d129527da5f5dae3e5078c39608f67a6ca1595facd3151fd9e2b6"
+        "assets/ui/icons/ui/pause.png": "2cb5341117c4c371a2652840cddc40a3f3687e17409e3448a112b48d65fbea28"
       },
       "type": "image",
       "category": "review",
@@ -15499,8 +15538,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        52,
-        49
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15513,20 +15552,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 52x49 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "rally_7ac9eaf3",
+      "asset_id": "rally_9f6bf066",
       "original_path": "assets/ui/icons/ui/rally.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "7ac9eaf3170284311169a477d1b2109a499c54941e2996d2360adacb5cff283f",
-      "byte_size": 5574,
+      "source_sha256": "9f6bf0661fba04b197c6b1cab094c5c11736f0448848628b4462c024daacb4b3",
+      "byte_size": 22967,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/rally.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/rally.png": "7ac9eaf3170284311169a477d1b2109a499c54941e2996d2360adacb5cff283f"
+        "assets/ui/icons/ui/rally.png": "9f6bf0661fba04b197c6b1cab094c5c11736f0448848628b4462c024daacb4b3"
       },
       "type": "image",
       "category": "review",
@@ -15537,8 +15576,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        52,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15551,20 +15590,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 52x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "restart_5f1210e0",
+      "asset_id": "restart_6428aa60",
       "original_path": "assets/ui/icons/ui/restart.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "5f1210e0cda5ee21855dbf9d201e3f527c7a3e579485a61a8f4d9f986a9b6b5e",
-      "byte_size": 5689,
+      "source_sha256": "6428aa601f57cd09e9ef2f982dd65e5db9203451f1eb4c89bf87f3990f10435b",
+      "byte_size": 24527,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/restart.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/restart.png": "5f1210e0cda5ee21855dbf9d201e3f527c7a3e579485a61a8f4d9f986a9b6b5e"
+        "assets/ui/icons/ui/restart.png": "6428aa601f57cd09e9ef2f982dd65e5db9203451f1eb4c89bf87f3990f10435b"
       },
       "type": "image",
       "category": "review",
@@ -15575,8 +15614,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        51,
-        49
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15589,20 +15628,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 51x49 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "save_dfc21974",
+      "asset_id": "save_6423063b",
       "original_path": "assets/ui/icons/ui/save.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "dfc21974b0cbe4ce0b7f529d6e9aaa8581371ccd01f7892957dba853d4b7e14f",
-      "byte_size": 5276,
+      "source_sha256": "6423063b72bdd3c2859829591b0dbe40709c654feb5f5ec8ac8093b03a88a07c",
+      "byte_size": 22301,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/save.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/save.png": "dfc21974b0cbe4ce0b7f529d6e9aaa8581371ccd01f7892957dba853d4b7e14f"
+        "assets/ui/icons/ui/save.png": "6423063b72bdd3c2859829591b0dbe40709c654feb5f5ec8ac8093b03a88a07c"
       },
       "type": "image",
       "category": "review",
@@ -15613,8 +15652,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        51,
-        52
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15627,20 +15666,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 51x52 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "scroll_b580709d",
+      "asset_id": "scroll_0978f1f6",
       "original_path": "assets/ui/icons/ui/scroll.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "b580709dfad7a75bd379be04099fb87f026a2fbe7dc85f73755bad93f9da643f",
-      "byte_size": 7467,
+      "source_sha256": "0978f1f68a6405ed2d7c7df0da057f3bf929f6b9b466e0e995839089846630da",
+      "byte_size": 25919,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/ui/scroll.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/ui/scroll.png": "b580709dfad7a75bd379be04099fb87f026a2fbe7dc85f73755bad93f9da643f"
+        "assets/ui/icons/ui/scroll.png": "0978f1f68a6405ed2d7c7df0da057f3bf929f6b9b466e0e995839089846630da"
       },
       "type": "image",
       "category": "review",
@@ -15651,8 +15690,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        60,
-        56
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15665,20 +15704,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 60x56 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "guard_70739782",
+      "asset_id": "guard_14bbcf81",
       "original_path": "assets/ui/icons/units/guard.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "70739782aee85b933fc7ff12a73b244bf823749bc4dff52e59d5652cc2f13f7f",
-      "byte_size": 12122,
+      "source_sha256": "14bbcf81727abc0f8ef9d9e6a72c12912b6860312cacaf328abdedf3c9c9fae8",
+      "byte_size": 32155,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/units/guard.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/units/guard.png": "70739782aee85b933fc7ff12a73b244bf823749bc4dff52e59d5652cc2f13f7f"
+        "assets/ui/icons/units/guard.png": "14bbcf81727abc0f8ef9d9e6a72c12912b6860312cacaf328abdedf3c9c9fae8"
       },
       "type": "image",
       "category": "review",
@@ -15689,8 +15728,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        65,
-        74
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15703,20 +15742,20 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 65x74 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     },
     {
-      "asset_id": "worker_780174e9",
+      "asset_id": "worker_4c6cbfa6",
       "original_path": "assets/ui/icons/units/worker.png",
       "source_package": "extracted_ui_icons",
-      "source_sha256": "780174e93d4d2f462f166df08859d264bd56ee866e07ba3731a27741b13214f2",
-      "byte_size": 10957,
+      "source_sha256": "4c6cbfa6e1ced77f04e0a96e4791a596ba55a4d4c5566e4626a9570860e86efa",
+      "byte_size": 29089,
       "format": "png",
       "output_paths": [
         "assets/ui/icons/units/worker.png"
       ],
       "output_hashes": {
-        "assets/ui/icons/units/worker.png": "780174e93d4d2f462f166df08859d264bd56ee866e07ba3731a27741b13214f2"
+        "assets/ui/icons/units/worker.png": "4c6cbfa6e1ced77f04e0a96e4791a596ba55a4d4c5566e4626a9570860e86efa"
       },
       "type": "image",
       "category": "review",
@@ -15727,8 +15766,8 @@
       "poly_tier": "unclassified",
       "triangle_count": null,
       "dimensions": [
-        57,
-        74
+        128,
+        128
       ],
       "texture_maps": [],
       "dependencies": [],
@@ -15741,7 +15780,7 @@
       "parent_atlas_id": null,
       "crop_rect": null,
       "processing_version": "1.0.0",
-      "notes": "PNG 57x74 alpha=True"
+      "notes": "PNG 128x128 alpha=True"
     }
   ]
 }

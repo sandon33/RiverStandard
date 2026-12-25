@@ -1,6 +1,6 @@
 # Asset Quality Report
 
-Scan timestamp: `2026-12-25T06:22:37Z`
+Scan timestamp: `2026-12-25T06:42:28Z`
 
 ## Status Breakdown
 
@@ -8,7 +8,7 @@ Scan timestamp: `2026-12-25T06:22:37Z`
 |---|---|
 | `inspected_blender_read_only` | 14 |
 | `inventoried_source_only` | 316 |
-| `runtime_validated` | 124 |
+| `runtime_validated` | 125 |
 
 ## Exact SHA-256 Duplicate Groups
 

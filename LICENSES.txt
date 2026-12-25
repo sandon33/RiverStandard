@@ -22,6 +22,13 @@ Third-Party CC0 Assets
   Used for: Twin Fords trees (tree-01-1, tree-02-1, tree-03-1), berry bush foliage (bush-02), decorative grass & clover tufts.
   Added: 2026-12-25
 
+- Medieval Town Hall / Barracks (`B01_hall_new.glb`)
+  Source: assets/mix/AOE Aseet/Isometric Building Pack.zip -> barracks/barracks.blend
+  License: CC-BY-SA 3.0 Unported (http://creativecommons.org/licenses/by-sa/3.0/legalcode)
+  Authors: Clement Wu, Botanic, P0ss, Clint Bellanger, Daniel Stephens (OpenGameArt.org)
+  Exported to: assets/models/buildings/B01_hall_new.glb (scaled to 8.4 m footprint, Y-up)
+  Added: 2026-12-25
+
 Audio
 -----
 - No bundled third-party audio files. AudioManager routes procedural/licensed cues per docs/audio_vfx.md.

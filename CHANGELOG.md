@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.7 · 2026-12-25 · Town Hall Asset Upgrade, Crisp Icons, No Hotkeys & Placement Ghost
+
+- **New Town Hall 3D asset**: Extracted `barracks/barracks.blend` (CC-BY-SA 3.0, authors credited in `LICENSES.txt`) from `assets/mix/AOE Aseet/Isometric Building Pack.zip`, normalized to `8.4 m` footprint, exported to `assets/models/buildings/B01_hall_new.glb`, and wired PBR materials (terracotta roof, walnut beams, cream plaster, stone courtyard, wooden gates) in `scripts/view/entity_view_manager.gd`.
+- **Sharper HUD icons**: Added `tools/asset_pipeline/polish_hud_icons.gd` to trim border artifacts, center on matching dark walnut background, upscale to crisp `128×128` (Lanczos + subtle sharpen), and re-imported all `19` HUD icons.
+- **No HUD hotkey bindings**: Removed `Q/W/E/R` badge labels from `scenes/Match.tscn` and removed `Q/W/E/R` HUD hotkey handlers from `scripts/view/runtime_hud.gd`.
+- **Interactive building placement**: Updated `scripts/input.gd` with live snapped 3D `PlacementGhost` preview (green valid / red blocked or unaffordable) for **House** and **Yard** — left-click places, right-click or Esc cancels.
+- **Verified every UI button**: Added `tests/hud_buttons_test.gd` — **ALL 11 HUD button checks PASS** with zero script errors. Live D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009` screenshots inspected).
+
 ## 0.2.6 · 2026-12-25 · Medieval Walnut-and-Gold RTS HUD Redesign
 
 - **Icons extracted**: Updated `tools/asset_pipeline/extract_hud_icons.gd` and extracted/verified `15` clean borderless icons (`population`, `worker`, `guard`, `hall`, `house`, `yard`, `save`, `load`, `pause`, `restart`, `gear`, `armor`, `rally`, `banner_blue`, `scroll`) from `assets/mix/AoEicons/Medieval RTS Icon Atlas.png` into `assets/ui/icons/`.

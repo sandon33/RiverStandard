@@ -4,6 +4,8 @@
 
 ## Current handoff
 
+Update `0.2.7` verified on 2026-12-25: upgraded Town Hall 3D asset (`B01_hall_new.glb`, CC-BY-SA 3.0 from `Isometric Building Pack.zip/barracks.blend`), sharpened all HUD icons to `128×128`, removed all HUD hotkey badges/bindings (`Q/W/E/R`), added interactive snapped green/red `PlacementGhost` mode for House/Yard, and verified every HUD button works (`tests/hud_buttons_test.gd`: **PASS 11/11**, zero errors) plus live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009`).
+
 HUD redesign (`0.2.6`) verified on 2026-12-25: medieval walnut-and-gold RTS HUD, extracted atlas icons (`assets/ui/icons/`), collapsible `Advancement` (`I–IV`) panel, unified Command + Selection card with dynamic portrait/HP/armor, and circular double-gold-rimmed Twin Fords minimap with `+`/`−` zoom. Verified live in D3D12 (`1920×1009`) via `tests/e2e_playable_test.gd` (`PASS TEST 01–TEST 12`) and regression `tests/qa13_mvp_test.gd` (`PASS` at `1280×720`). Asset registry rebuilt (`454` files, `0` errors).
 
 Earlier: Phase 24 (`P24-T001`, `P24-T002`, QA-24 exit check) verified on 2026-12-24 — **ALL 25 phases (P00–P24) and 50 of 50 implementation tasks verified.** See `docs/known_issues.md` for remaining non-blocking notes (`R04` GPU trace on full 3D visual build, `R05` scope note, `R06` ongoing replay check, `R09` Godot MCP `update_project_uids` path quirk). Git remote `origin` (`https://github.com/sandon33/RiverStandard.git`) kept up to date after every phase.

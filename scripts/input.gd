@@ -8,6 +8,7 @@ extends Node
 signal selection_changed(selected_ids: Array[int])
 signal order_dispatched(result: Dictionary)
 signal drag_rect_changed(rect: Rect2, active: bool)
+signal status_message(text: String)
 
 const DRAG_THRESHOLD_PX: float = 6.0
 
@@ -22,6 +23,12 @@ var is_dragging: bool = false
 var drag_start_px: Vector2 = Vector2.ZERO
 var drag_current_px: Vector2 = Vector2.ZERO
 var pending_order_mode: StringName = &""
+var pending_build_id: StringName = &""
+
+var _placement_ghost: MeshInstance3D
+var _placement_mat_ok: StandardMaterial3D
+var _placement_mat_bad: StandardMaterial3D
+var _placement_cell: Vector2i = Vector2i(-1, -1)
 
 var _match: MatchController
 var _camera_rig: CameraRig
@@ -35,6 +42,7 @@ func _ready() -> void:
 	_hud_root = get_node_or_null(hud_root_path) as Control
 	if _match != null:
 		_match.match_restarted.connect(_on_match_restarted)
+	_init_placement_ghost()
 
 
 func _process(delta: float) -> void:
@@ -60,6 +68,9 @@ func _process(delta: float) -> void:
 	if rot_dir != 0.0:
 		_camera_rig.rotate_yaw(rot_dir, delta)
 
+	if pending_build_id != &"":
+		_update_placement_ghost()
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -76,6 +87,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			if mb.pressed:
 				if is_pointer_over_ui(mb.position):
 					return
+				if pending_build_id != &"":
+					_try_confirm_placement()
+					get_viewport().set_input_as_handled()
+					return
 				if pending_order_mode != &"":
 					_dispatch_ground_order(mb.position, pending_order_mode)
 					pending_order_mode = &""
@@ -88,6 +103,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 		elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
 			if is_pointer_over_ui(mb.position):
+				return
+			if pending_build_id != &"":
+				cancel_placement()
+				status_message.emit("Placement cancelled.")
+				get_viewport().set_input_as_handled()
 				return
 			_dispatch_ground_order(mb.position, &"move")
 			get_viewport().set_input_as_handled()
@@ -103,6 +123,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			dispatch_order(&"stop", Vector3.ZERO)
 		elif ke.keycode == KEY_ESCAPE:
 			pending_order_mode = &""
+			cancel_placement()
 			if is_dragging:
 				is_dragging = false
 				drag_rect_changed.emit(Rect2(), false)
@@ -307,6 +328,109 @@ func _on_match_restarted(_match_seed: int) -> void:
 	control_groups.clear()
 	is_dragging = false
 	pending_order_mode = &""
+	cancel_placement()
 	_next_sequence = 1
 	selection_changed.emit(selected_ids)
 	drag_rect_changed.emit(Rect2(), false)
+
+
+func _init_placement_ghost() -> void:
+	_placement_mat_ok = StandardMaterial3D.new()
+	_placement_mat_ok.albedo_color = Color(0.28, 0.90, 0.36, 0.50)
+	_placement_mat_ok.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_placement_mat_ok.emission_enabled = true
+	_placement_mat_ok.emission = Color(0.20, 0.78, 0.28, 1.0)
+	_placement_mat_ok.emission_energy_multiplier = 0.6
+
+	_placement_mat_bad = StandardMaterial3D.new()
+	_placement_mat_bad.albedo_color = Color(0.92, 0.26, 0.22, 0.52)
+	_placement_mat_bad.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_placement_mat_bad.emission_enabled = true
+	_placement_mat_bad.emission = Color(0.85, 0.18, 0.14, 1.0)
+	_placement_mat_bad.emission_energy_multiplier = 0.6
+
+	_placement_ghost = MeshInstance3D.new()
+	_placement_ghost.name = "PlacementGhost"
+	_placement_ghost.visible = false
+	var parent_3d := _match if _match != null else get_parent()
+	if parent_3d != null:
+		parent_3d.call_deferred("add_child", _placement_ghost)
+
+
+func enter_placement(building_id: StringName) -> void:
+	if _match == null:
+		return
+	var bdef := _match.definitions.get_building(building_id)
+	if bdef == null:
+		status_message.emit("Unknown building: %s" % String(building_id))
+		return
+	pending_build_id = building_id
+	pending_order_mode = &""
+	var bm := BoxMesh.new()
+	var w := float(bdef.footprint.x) * NavGrid.CELL_SIZE_M
+	var d := float(bdef.footprint.y) * NavGrid.CELL_SIZE_M
+	bm.size = Vector3(w * 0.94, 2.4, d * 0.94)
+	_placement_ghost.mesh = bm
+	_placement_ghost.visible = true
+	_update_placement_ghost()
+	status_message.emit("Left-click to place %s (Right-click/Esc cancels)." % String(building_id).capitalize())
+
+
+func cancel_placement() -> void:
+	pending_build_id = &""
+	_placement_cell = Vector2i(-1, -1)
+	if _placement_ghost != null:
+		_placement_ghost.visible = false
+
+
+func _update_placement_ghost() -> void:
+	if _match == null or _camera_rig == null or _camera_rig.camera == null or _placement_ghost == null:
+		return
+	var bdef := _match.definitions.get_building(pending_build_id)
+	if bdef == null:
+		cancel_placement()
+		return
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var mpos := vp.get_mouse_position()
+	var cam := _camera_rig.camera
+	var origin := cam.project_ray_origin(mpos)
+	var dir := cam.project_ray_normal(mpos)
+	if absf(dir.y) < 0.0001:
+		return
+	var t := -origin.y / dir.y
+	if t < 0.0:
+		return
+	var hit := origin + dir * t
+	var cell := _match.grid.world_to_cell(hit)
+	var site := Vector2i(cell.x - int(bdef.footprint.x / 2), cell.y - int(bdef.footprint.y / 2))
+	_placement_cell = site
+	var center_w := Vector3(
+		(float(site.x) + float(bdef.footprint.x) * 0.5) * NavGrid.CELL_SIZE_M,
+		1.2,
+		(float(site.y) + float(bdef.footprint.y) * 0.5) * NavGrid.CELL_SIZE_M
+	)
+	_placement_ghost.global_position = center_w
+	var can_afford: bool = true
+	for k in bdef.cost.keys():
+		if _match.economy.get_stock(local_player_id, StringName(k)) < int(bdef.cost[k]):
+			can_afford = false
+			break
+	var can_place: bool = bool(_match.grid.can_reserve_footprint(site, bdef.footprint, true))
+	_placement_ghost.material_override = _placement_mat_ok if (can_place and can_afford) else _placement_mat_bad
+
+
+func _try_confirm_placement() -> void:
+	if _match == null or pending_build_id == &"":
+		return
+	var bid := pending_build_id
+	if _placement_cell.x < 0:
+		status_message.emit("Move cursor over valid ground.")
+		return
+	var res := _match.issue_build(local_player_id, bid, _placement_cell)
+	if bool(res.get("placed", false)):
+		cancel_placement()
+		status_message.emit("%s placed!" % String(bid).capitalize())
+	else:
+		status_message.emit("Cannot place %s (%s)." % [String(bid).capitalize(), String(res.get("reason", "blocked"))])

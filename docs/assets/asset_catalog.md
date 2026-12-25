@@ -1,8 +1,8 @@
 # Asset Catalog
 
-Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:22:37Z`).
+Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:42:28Z`).
 
-**Total inventoried files:** `454` · **Exact duplicate SHA-256 groups:** `7` · **Corrupt/empty:** `0` · **Archive warnings:** `0`
+**Total inventoried files:** `455` · **Exact duplicate SHA-256 groups:** `7` · **Corrupt/empty:** `0` · **Archive warnings:** `0`
 
 ## Summary by Package
 
@@ -10,14 +10,14 @@ Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:2
 |---|---|
 | `extracted_ui_icons` | 23 |
 | `local_mix_library` | 330 |
-| `project_blender_exports` | 7 |
+| `project_blender_exports` | 8 |
 | `shapespark_low_poly_exterior_plants` | 94 |
 
 ## Summary by Category
 
 | Category | Files |
 |---|---|
-| `buildings` | 34 |
+| `buildings` | 35 |
 | `characters` | 157 |
 | `documentation` | 2 |
 | `environment` | 122 |
@@ -125,35 +125,36 @@ Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:2
 | `shrubbery_1_01_230baa53` | `addons/shapespark-low-poly-exterior-plants/textures/shrubbery-1-01.png` | `environment/foliage` | `png` | None | [1024, 1024] | [] | `unclassified` |
 | `shrubbery_1_02_9da36fcb` | `addons/shapespark-low-poly-exterior-plants/textures/shrubbery-1-02.png` | `environment/foliage` | `png` | None | [1024, 1024] | [] | `unclassified` |
 | `b01_hall_7bae62fd` | `assets/models/buildings/B01_hall.glb` | `buildings/town_halls` | `glb` | 44 | [8.768, 7.9, 8.768] | [] | `low_poly` |
+| `b01_hall_new_63da7c50` | `assets/models/buildings/B01_hall_new.glb` | `buildings/town_halls` | `glb` | 134950 | [48.603, 27.162, 22.437] | [] | `high_poly` |
 | `b02_house_224583c1` | `assets/models/buildings/B02_house.glb` | `buildings/houses` | `glb` | 24 | [3.889, 3.35, 3.889] | [] | `low_poly` |
 | `b03_depot_e1f82737` | `assets/models/buildings/B03_depot.glb` | `buildings/depots` | `glb` | 92 | [3.8, 2.525, 3.8] | [] | `low_poly` |
 | `b04_yard_a72ddb18` | `assets/models/buildings/B04_yard.glb` | `buildings/barracks` | `glb` | 24 | [6.4, 2.8, 6.4] | [] | `low_poly` |
 | `r01_tree_54bba5ea` | `assets/models/resources/R01_tree.glb` | `environment/trees` | `glb` | 80 | [2.6, 4.4, 2.6] | [] | `low_poly` |
 | `u01_9ad9eb66` | `assets/models/units/U01.glb` | `characters/villagers` | `glb` | 328 | [0.62, 1.75, 0.62] | ['Chop'] | `low_poly` |
 | `u02_guard_bd5bccda` | `assets/models/units/U02_guard.glb` | `characters/military` | `glb` | 168 | [0.666, 1.85, 0.59] | [] | `low_poly` |
-| `hall_3d5bdf71` | `assets/ui/icons/buildings/hall.png` | `buildings/town_halls` | `png` | None | [86, 62] | [] | `unclassified` |
-| `house_d841e052` | `assets/ui/icons/buildings/house.png` | `buildings/houses` | `png` | None | [84, 62] | [] | `unclassified` |
-| `yard_d9dc1d39` | `assets/ui/icons/buildings/yard.png` | `buildings/barracks` | `png` | None | [84, 62] | [] | `unclassified` |
+| `hall_e4880b50` | `assets/ui/icons/buildings/hall.png` | `buildings/town_halls` | `png` | None | [128, 128] | [] | `unclassified` |
+| `house_96b3117f` | `assets/ui/icons/buildings/house.png` | `buildings/houses` | `png` | None | [128, 128] | [] | `unclassified` |
+| `yard_749b86f7` | `assets/ui/icons/buildings/yard.png` | `buildings/barracks` | `png` | None | [128, 128] | [] | `unclassified` |
 | `coins_83ca9dbc` | `assets/ui/icons/resources/coins.png` | `review/unclassified` | `png` | None | [55, 52] | [] | `unclassified` |
-| `food_apple_d3cc48f4` | `assets/ui/icons/resources/food_apple.png` | `review/unclassified` | `png` | None | [44, 52] | [] | `unclassified` |
+| `food_apple_70892a98` | `assets/ui/icons/resources/food_apple.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
 | `food_meat_02d66818` | `assets/ui/icons/resources/food_meat.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
 | `food_wheat_5c5345ad` | `assets/ui/icons/resources/food_wheat.png` | `review/unclassified` | `png` | None | [51, 52] | [] | `unclassified` |
-| `gold_1809f1ae` | `assets/ui/icons/resources/gold.png` | `review/unclassified` | `png` | None | [58, 52] | [] | `unclassified` |
+| `gold_2875e76f` | `assets/ui/icons/resources/gold.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
 | `iron_c4a43981` | `assets/ui/icons/resources/iron.png` | `review/unclassified` | `png` | None | [45, 52] | [] | `unclassified` |
-| `population_f988dce8` | `assets/ui/icons/resources/population.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
-| `stone_0c474b0f` | `assets/ui/icons/resources/stone.png` | `review/unclassified` | `png` | None | [55, 52] | [] | `unclassified` |
-| `wood_logs_300a6302` | `assets/ui/icons/resources/wood_logs.png` | `review/unclassified` | `png` | None | [54, 52] | [] | `unclassified` |
-| `armor_2fb94e03` | `assets/ui/icons/ui/armor.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
-| `banner_blue_75c6e2fd` | `assets/ui/icons/ui/banner_blue.png` | `review/unclassified` | `png` | None | [52, 86] | [] | `unclassified` |
-| `gear_b289992e` | `assets/ui/icons/ui/gear.png` | `review/unclassified` | `png` | None | [51, 49] | [] | `unclassified` |
-| `load_9eedb040` | `assets/ui/icons/ui/load.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
-| `pause_0438971a` | `assets/ui/icons/ui/pause.png` | `review/unclassified` | `png` | None | [52, 49] | [] | `unclassified` |
-| `rally_7ac9eaf3` | `assets/ui/icons/ui/rally.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
-| `restart_5f1210e0` | `assets/ui/icons/ui/restart.png` | `review/unclassified` | `png` | None | [51, 49] | [] | `unclassified` |
-| `save_dfc21974` | `assets/ui/icons/ui/save.png` | `review/unclassified` | `png` | None | [51, 52] | [] | `unclassified` |
-| `scroll_b580709d` | `assets/ui/icons/ui/scroll.png` | `review/unclassified` | `png` | None | [60, 56] | [] | `unclassified` |
-| `guard_70739782` | `assets/ui/icons/units/guard.png` | `review/unclassified` | `png` | None | [65, 74] | [] | `unclassified` |
-| `worker_780174e9` | `assets/ui/icons/units/worker.png` | `review/unclassified` | `png` | None | [57, 74] | [] | `unclassified` |
+| `population_85eb3b9b` | `assets/ui/icons/resources/population.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `stone_dfd680f6` | `assets/ui/icons/resources/stone.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `wood_logs_4407336d` | `assets/ui/icons/resources/wood_logs.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `armor_5152ca32` | `assets/ui/icons/ui/armor.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `banner_blue_3620c3b2` | `assets/ui/icons/ui/banner_blue.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `gear_836e5b0d` | `assets/ui/icons/ui/gear.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `load_4dd783b8` | `assets/ui/icons/ui/load.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `pause_2cb53411` | `assets/ui/icons/ui/pause.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `rally_9f6bf066` | `assets/ui/icons/ui/rally.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `restart_6428aa60` | `assets/ui/icons/ui/restart.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `save_6423063b` | `assets/ui/icons/ui/save.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `scroll_0978f1f6` | `assets/ui/icons/ui/scroll.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `guard_14bbcf81` | `assets/ui/icons/units/guard.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
+| `worker_4c6cbfa6` | `assets/ui/icons/units/worker.png` | `review/unclassified` | `png` | None | [128, 128] | [] | `unclassified` |
 
 ## Inspected Blender Source Models (Read-Only, `--disable-autoexec`)
 

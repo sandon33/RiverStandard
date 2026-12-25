@@ -34,8 +34,9 @@ var _match_input: MatchInput
 var _cam_rig: CameraRig
 var _audio: AudioManager
 var _selected_ids: Array[int] = []
-
 var _portraits: Dictionary = {}
+var _status_toast: String = ""
+var _status_toast_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -55,6 +56,7 @@ func _ready() -> void:
 	if _match_input != null:
 		_match_input.selection_changed.connect(_on_selection_changed)
 		_match_input.drag_rect_changed.connect(_on_drag_rect_changed)
+		_match_input.status_message.connect(_show_status)
 		_on_selection_changed(_match_input.selected_ids)
 	if _match != null:
 		_match.match_ended.connect(_on_match_ended)
@@ -64,16 +66,36 @@ func _ready() -> void:
 		)
 
 	if center_button != null:
-		center_button.pressed.connect(func(): if _match_input: _match_input.center_on_selection())
+		center_button.pressed.connect(func():
+			if _match_input != null and not _match_input.selected_ids.is_empty():
+				_match_input.center_on_selection()
+				_show_status("Centered on selection.")
+			elif _match != null and _match.hall_ids.has(1) and _cam_rig != null:
+				var hpos: Vector3 = _match.state.entities[_match.hall_ids[1]]["position"]
+				_cam_rig.focus_point(hpos)
+				_show_status("Centered on Town Hall.")
+		)
 
-	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/WorkerBtn", func(): if _match: _match.issue_train(1, &"worker"))
-	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/GuardBtn", func(): if _match: _match.issue_train(1, &"guard"))
+	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/WorkerBtn", func():
+		if _match == null: return
+		var res := _match.issue_train(1, &"worker")
+		_show_status("Training Worker..." if bool(res.get("accepted", false)) else "Cannot train Worker (%s)" % String(res.get("reason", "unavailable")))
+	)
+	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/GuardBtn", func():
+		if _match == null: return
+		var res := _match.issue_train(1, &"guard")
+		_show_status("Training Guard..." if bool(res.get("accepted", false)) else "Need Yard / resources to train Guard")
+	)
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/HouseBtn", func(): _enter_build(&"house"))
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/YardBtn", func(): _enter_build(&"yard"))
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/SaveBtn", _on_save_pressed)
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/LoadBtn", _on_load_pressed)
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/PauseBtn", _on_pause_pressed)
-	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/RestartBtn", func(): if _match: _match.restart())
+	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/RestartBtn", func():
+		if _match:
+			_match.restart()
+			_show_status("Match restarted.")
+	)
 
 	# Top-right utility buttons
 	_bind_btn("TopRightBar/Margin/HBox/BannerBtn", _toggle_advancement)
@@ -107,18 +129,13 @@ func _ready() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		var kc := (event as InputEventKey).keycode
-		if kc == KEY_ESCAPE:
-			_on_pause_pressed()
+		if (event as InputEventKey).keycode == KEY_ESCAPE:
+			if _match_input != null and _match_input.pending_build_id != &"":
+				_match_input.cancel_placement()
+				_show_status("Placement cancelled.")
+			else:
+				_on_pause_pressed()
 			get_viewport().set_input_as_handled()
-		elif kc == KEY_Q and _match != null and not _match.paused:
-			_match.issue_train(1, &"worker")
-		elif kc == KEY_W and _match != null and not _match.paused:
-			_match.issue_train(1, &"guard")
-		elif kc == KEY_E and _match != null and not _match.paused:
-			_enter_build(&"house")
-		elif kc == KEY_R and _match != null and not _match.paused:
-			_enter_build(&"yard")
 
 
 func _process(_delta: float) -> void:
@@ -154,8 +171,10 @@ func _process(_delta: float) -> void:
 	if timer_label != null:
 		timer_label.text = "%02d:%02d" % [mm, ss]
 
+	if _status_toast_timer > 0.0:
+		_status_toast_timer -= _delta
 	if objective_label != null:
-		objective_label.text = _match.tutorial.get_prompt()
+		objective_label.text = _status_toast if _status_toast_timer > 0.0 else _match.tutorial.get_prompt()
 
 	_refresh_selection_stats()
 
@@ -227,21 +246,32 @@ func _zoom_camera(delta_y: float) -> void:
 		cam.position = p
 
 
+func _show_status(msg: String, duration_s: float = 3.2) -> void:
+	_status_toast = msg
+	_status_toast_timer = duration_s
+	if objective_label != null:
+		objective_label.text = msg
+
+
 func _enter_build(building_id: StringName) -> void:
 	if _match == null or not _match.hall_ids.has(1):
 		return
-	var bdef := _match.definitions.get_building(building_id)
-	var h_center: Vector2i = _match.state.entities[_match.hall_ids[1]]["cell"]
-	var site := GovernorAI._find_build_site(_match.grid, h_center + Vector2i(4, -2), bdef.footprint)
-	if site.x >= 0:
-		_match.issue_build(1, building_id, site)
+	if _match_input != null:
+		_match_input.enter_placement(building_id)
+	else:
+		var bdef := _match.definitions.get_building(building_id)
+		var h_center: Vector2i = _match.state.entities[_match.hall_ids[1]]["cell"]
+		var site := GovernorAI._find_build_site(_match.grid, h_center + Vector2i(4, -2), bdef.footprint)
+		if site.x >= 0:
+			_match.issue_build(1, building_id, site)
 
 
 func _on_save_pressed() -> void:
 	if _match == null:
 		return
 	var snap := SnapshotStore.capture_snapshot(_match.state, _match.economy, _match.production, _match.research)
-	SaveSystem.save_atomic("quick_save", snap)
+	var res := SaveSystem.save_atomic("quick_save", snap)
+	_show_status("Game saved." if bool(res.get("saved", false)) else "Save failed.")
 
 
 func _on_load_pressed() -> void:
@@ -250,6 +280,9 @@ func _on_load_pressed() -> void:
 	var res := SaveSystem.load_safe("quick_save", {}, true)
 	if bool(res["loaded"]):
 		SnapshotStore.apply_snapshot(res["data"], _match.state, _match.economy, _match.production, _match.research, _match.combat)
+		_show_status("Save loaded.")
+	else:
+		_show_status("No saved game found.")
 
 
 func _on_pause_pressed() -> void:

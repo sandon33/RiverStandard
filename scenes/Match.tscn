@@ -514,82 +514,42 @@ columns = 4
 [node name="WorkerBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
 custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
-tooltip_text = "Train Worker (Q)"
+tooltip_text = "Train Worker (50 Food)"
 theme_override_styles/normal = SubResource("Style_slot")
 theme_override_styles/hover = SubResource("Style_slot_hover")
 icon = ExtResource("15_worker")
 icon_alignment = 1
 expand_icon = true
 
-[node name="KeyQ" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/WorkerBtn"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 2.0
-offset_right = 20.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
-theme_override_font_sizes/font_size = 11
-text = "Q"
-
 [node name="GuardBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
 custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
-tooltip_text = "Train Guard (W)"
+tooltip_text = "Train Guard (Requires Yard)"
 theme_override_styles/normal = SubResource("Style_slot")
 theme_override_styles/hover = SubResource("Style_slot_hover")
 icon = ExtResource("16_guard")
 icon_alignment = 1
 expand_icon = true
 
-[node name="KeyW" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/GuardBtn"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 2.0
-offset_right = 20.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
-theme_override_font_sizes/font_size = 11
-text = "W"
-
 [node name="HouseBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
 custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
-tooltip_text = "Build House (E)"
+tooltip_text = "Place House (+5 Pop, 40 Wood)"
 theme_override_styles/normal = SubResource("Style_slot")
 theme_override_styles/hover = SubResource("Style_slot_hover")
 icon = ExtResource("18_house")
 icon_alignment = 1
 expand_icon = true
 
-[node name="KeyE" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/HouseBtn"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 2.0
-offset_right = 20.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
-theme_override_font_sizes/font_size = 11
-text = "E"
-
 [node name="YardBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
 custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
-tooltip_text = "Build Production Yard (R)"
+tooltip_text = "Place Production Yard (Trains Guards)"
 theme_override_styles/normal = SubResource("Style_slot")
 theme_override_styles/hover = SubResource("Style_slot_hover")
 icon = ExtResource("19_yard")
 icon_alignment = 1
 expand_icon = true
-
-[node name="KeyR" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/YardBtn"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 2.0
-offset_right = 20.0
-offset_bottom = 18.0
-theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
-theme_override_font_sizes/font_size = 11
-text = "R"
 
 [node name="SaveBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
 custom_minimum_size = Vector2(62, 62)

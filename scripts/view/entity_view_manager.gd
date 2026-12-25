@@ -24,7 +24,7 @@ var _mat_ring: StandardMaterial3D
 
 
 func _ready() -> void:
-	_glb_hall = load("res://assets/models/buildings/B01_hall.glb") as PackedScene
+	_glb_hall = load("res://assets/models/buildings/B01_hall_new.glb") as PackedScene
 	_glb_yard = load("res://assets/models/buildings/B04_yard.glb") as PackedScene
 	_glb_house = load("res://assets/models/buildings/B02_house.glb") as PackedScene
 	_glb_depot = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
@@ -133,7 +133,12 @@ func _ensure_entity_view(entity_id: int) -> void:
 	var model: Node3D = _instantiate_model(def_id)
 	root_n.add_child(model)
 	if def_id == &"hall" and _glb_hall != null:
-		_detail_hall(model, _mat_team1 if owner_id == 1 else _mat_team2)
+		# Face courtyard toward south/camera, apply crisp PBR materials, add team flag pole
+		model.rotation_degrees = Vector3(0.0, 0.0, 0.0)
+		_apply_hall_materials(model)
+		var team_mat := _mat_team1 if owner_id == 1 else _mat_team2
+		_hall_piece(root_n, Vector3(0.0, 6.4, 0.0), Vector3(0.14, 2.2, 0.14), team_mat)
+		_hall_piece(root_n, Vector3(0.8, 7.1, 0.0), Vector3(1.5, 0.9, 0.06), team_mat)
 
 	# Cache AnimationPlayer for rigged U01 workers
 	var ap := _find_animation_player(model)
@@ -249,6 +254,57 @@ func _detail_hall(model: Node3D, dye: Material) -> void:
 	_hall_piece(model, Vector3(0,.16,4.55), Vector3(2.7,.32,1.1), stone)
 	_hall_piece(model, Vector3(1,7.18,0), Vector3(2,1.24,.07), dye)
 	_hall_piece(model, Vector3(.55,7.18,0), Vector3(.19,1.25,.09), stone)
+
+
+func _apply_hall_materials(model: Node3D) -> void:
+	var palette := {
+		"rooftile2": Color(0.58, 0.21, 0.10),
+		"main plaster": Color(0.82, 0.76, 0.66),
+		"ground": Color(0.50, 0.41, 0.28),
+		"training_grounds": Color(0.52, 0.43, 0.29),
+		"Stone": Color(0.42, 0.40, 0.37),
+		"wood beams": Color(0.22, 0.13, 0.08),
+		"wood.002": Color(0.18, 0.11, 0.06),
+		"light wood": Color(0.48, 0.35, 0.19),
+		"Barrel Wood": Color(0.42, 0.29, 0.15),
+		"Material.003": Color(0.26, 0.16, 0.08),
+		"Material.004": Color(0.23, 0.40, 0.13),
+		"Material.020": Color(0.48, 0.40, 0.27),
+		"glass": Color(0.18, 0.24, 0.30),
+		"metal": Color(0.36, 0.38, 0.42),
+		"Silver": Color(0.68, 0.70, 0.72),
+		"door metal": Color(0.14, 0.14, 0.16),
+		"Leather": Color(0.19, 0.13, 0.08),
+		"Archery target": Color(0.54, 0.38, 0.21),
+		"Material": Color(0.58, 0.48, 0.36),
+	}
+	var cache: Dictionary = {}
+	for key in palette.keys():
+		var m := StandardMaterial3D.new()
+		m.albedo_color = palette[key]
+		if key in ["metal", "Silver", "door metal"]:
+			m.metallic = 0.7
+			m.roughness = 0.38
+		elif key == "glass":
+			m.roughness = 0.2
+		else:
+			m.roughness = 0.88
+		cache[key] = m
+	var fallback := StandardMaterial3D.new()
+	fallback.albedo_color = Color(0.52, 0.44, 0.34)
+	fallback.roughness = 0.9
+
+	for part in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := part as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for i in range(mi.mesh.get_surface_count()):
+			var orig: Material = mi.mesh.surface_get_material(i)
+			var mname := orig.resource_name if orig != null else ""
+			if cache.has(mname):
+				mi.set_surface_override_material(i, cache[mname])
+			else:
+				mi.set_surface_override_material(i, fallback)
 
 
 func _hall_piece(parent: Node3D, pos: Vector3, size: Vector3, mat: Material) -> void:
