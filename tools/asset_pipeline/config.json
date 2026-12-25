@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "processing_version": "1.0.0",
+  "scan_roots": [
+    {
+      "path": "assets/models",
+      "source_package": "project_blender_exports",
+      "default_license": "Project Original (authored in Blender 5.2.4 LTS)",
+      "default_attribution": "River Standard Project Team",
+      "runtime_ready": true
+    },
+    {
+      "path": "addons/shapespark-low-poly-exterior-plants",
+      "source_package": "shapespark_low_poly_exterior_plants",
+      "default_license": "CC0 1.0 Universal (verified LICENSE.txt)",
+      "default_attribution": "Shapespark / Godot port by Malcolm Nixon",
+      "runtime_ready": true
+    },
+    {
+      "path": "assets/mix",
+      "source_package": "local_mix_library",
+      "default_license": "CC (user-attested; verify exact variant & attribution before release)",
+      "default_attribution": "Review source package metadata",
+      "runtime_ready": false
+    }
+  ],
+  "skip_extensions": [".import", ".uid", ".gdignore", ".tmp"],
+  "dangerous_extensions": [".exe", ".bat", ".cmd", ".ps1", ".sh", ".dll", ".scr", ".vbs", ".msi", ".com"],
+  "max_archive_expansion_ratio": 100,
+  "poly_budgets": {
+    "characters_low": 5000,
+    "characters_mid": 20000,
+    "buildings_low": 10000,
+    "buildings_mid": 40000,
+    "props_low": 2000,
+    "props_mid": 10000
+  }
+}

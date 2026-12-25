@@ -1,3 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Raw unextracted third-party asset library (1.99 GB, kept local only)
+/assets/mix/

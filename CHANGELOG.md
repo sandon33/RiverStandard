@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.4 · 2026-12-25 · Asset Registry & Read-Only Pipeline
+
+- **Added**: `tools/asset_pipeline/config.json` and `tools/asset_pipeline/main.py` (Python stdlib CLI supporting `scan`, `validate`, `catalog`, `search`, `all`).
+- **Generated**: `docs/assets/asset_registry.json`, `asset_catalog.md`, `asset_licenses.md`, `asset_quality_report.md`, and `asset_processing_log.md`.
+- **Safety**: Added `/assets/mix/` to `.gitignore` (raw 1.99 GB library excluded from git) and `assets/mix/.gdignore` (skipped by Godot importer). Zero source files moved, modified, deleted, or executed.
+- **License**: Recorded user attestation (`CC`) for `assets/mix/` while keeping verified `CC0 1.0` for Shapespark and `Project Original` for Blender GLBs.
+- **Verified**: `307` files inventoried, `5` exact SHA-256 duplicate groups, `0` corrupt/empty, `14` `.7z` header-only notes, `0` validation errors, idempotent repeat run, and working `search` CLI.
+
 ## 0.2.3 · 2026-12-25 · CC0 Shapespark Plants Integration
 
 - **Added**: Downloaded and installed free CC0 1.0 Public Domain **Shapespark Low-Poly Exterior Plants** (`addons/shapespark-low-poly-exterior-plants/`, Godot port by Malcolm Nixon) — trees, bushes, grass, and clover tufts.
