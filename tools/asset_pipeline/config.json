@@ -10,6 +10,13 @@
       "runtime_ready": true
     },
     {
+      "path": "assets/ui/icons",
+      "source_package": "extracted_ui_icons",
+      "default_license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "default_attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "runtime_ready": true
+    },
+    {
       "path": "addons/shapespark-low-poly-exterior-plants",
       "source_package": "shapespark_low_poly_exterior_plants",
       "default_license": "CC0 1.0 Universal (verified LICENSE.txt)",

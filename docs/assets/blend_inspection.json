@@ -1,0 +1,439 @@
+{
+  "assets/mix/animal/boar.blend": {
+    "rel_path": "assets/mix/animal/boar.blend",
+    "blender_file_version": [
+      2,
+      74,
+      0
+    ],
+    "mesh_objects": 1,
+    "triangles": 1144,
+    "dimensions_xyz": [
+      1.291,
+      3.417,
+      2.12
+    ],
+    "materials": [
+      "Material"
+    ],
+    "meshes_with_uv": 1,
+    "armatures": [
+      "boar_armature"
+    ],
+    "actions": [
+      "attack",
+      "default",
+      "walk"
+    ]
+  },
+  "assets/mix/animal/deer/doe.blend": {
+    "rel_path": "assets/mix/animal/deer/doe.blend",
+    "blender_file_version": [
+      2,
+      76,
+      0
+    ],
+    "mesh_objects": 4,
+    "triangles": 4786,
+    "dimensions_xyz": [
+      2.745,
+      5.504,
+      5.545
+    ],
+    "materials": [
+      "Eye",
+      "Material",
+      "body",
+      "head"
+    ],
+    "meshes_with_uv": 3,
+    "armatures": [
+      "Armature"
+    ],
+    "actions": [
+      "Die.000",
+      "Die.001",
+      "Die.002",
+      "Eat.001",
+      "Idle",
+      "Idle.000",
+      "Idle.001",
+      "LookAround.000",
+      "LookAround.001",
+      "Run",
+      "Stand"
+    ]
+  },
+  "assets/mix/animal/deer2/deer1.blend": {
+    "rel_path": "assets/mix/animal/deer2/deer1.blend",
+    "blender_file_version": [
+      2,
+      76,
+      0
+    ],
+    "mesh_objects": 5,
+    "triangles": 4926,
+    "dimensions_xyz": [
+      3.269,
+      6.042,
+      6.962
+    ],
+    "materials": [
+      "Antlers",
+      "Body",
+      "Eye",
+      "Head",
+      "Material.001"
+    ],
+    "meshes_with_uv": 4,
+    "armatures": [
+      "Armature"
+    ],
+    "actions": [
+      "Die.000",
+      "Die.001",
+      "Eat.001",
+      "Idle",
+      "Idle.000",
+      "Idle.001",
+      "LookAround.000",
+      "LookAround.001",
+      "Run",
+      "Stand"
+    ]
+  },
+  "assets/mix/animal/rabbit/rabbit.blend": {
+    "rel_path": "assets/mix/animal/rabbit/rabbit.blend",
+    "blender_file_version": [
+      2,
+      76,
+      0
+    ],
+    "mesh_objects": 3,
+    "triangles": 2642,
+    "dimensions_xyz": [
+      10.127,
+      16.054,
+      15.178
+    ],
+    "materials": [
+      "Fur",
+      "Fur.001"
+    ],
+    "meshes_with_uv": 2,
+    "armatures": [
+      "Armature"
+    ],
+    "actions": [
+      "Basic",
+      "Dead",
+      "Dying.000",
+      "Dying.001",
+      "Guard",
+      "Guarding",
+      "Jump",
+      "Running",
+      "Sitting.000",
+      "Sitting.001"
+    ]
+  },
+  "assets/mix/animal/LD_HorseRtime02.blend": {
+    "rel_path": "assets/mix/animal/LD_HorseRtime02.blend",
+    "blender_file_version": [
+      2,
+      61,
+      0
+    ],
+    "mesh_objects": 5,
+    "triangles": 14986,
+    "dimensions_xyz": [
+      3.877,
+      14.47,
+      9.59
+    ],
+    "materials": [
+      "Eye_brown",
+      "Material",
+      "Material.003"
+    ],
+    "meshes_with_uv": 3,
+    "armatures": [],
+    "actions": []
+  },
+  "assets/mix/charactor/31/archer_version_3.blend": {
+    "rel_path": "assets/mix/charactor/31/archer_version_3.blend",
+    "blender_file_version": [
+      2,
+      56,
+      0
+    ],
+    "mesh_objects": 1,
+    "triangles": 621,
+    "dimensions_xyz": [
+      5.121,
+      8.6,
+      17.762
+    ],
+    "materials": [
+      "Material.001"
+    ],
+    "meshes_with_uv": 1,
+    "armatures": [
+      "Armature"
+    ],
+    "actions": [
+      "Action",
+      "Attack",
+      "Die",
+      "Hit",
+      "Idle",
+      "Pose",
+      "Walk"
+    ]
+  },
+  "assets/mix/charactor/knight.blend": {
+    "rel_path": "assets/mix/charactor/knight.blend",
+    "blender_file_version": [
+      2,
+      56,
+      2
+    ],
+    "mesh_objects": 1,
+    "triangles": 646,
+    "dimensions_xyz": [
+      8.078,
+      8.2,
+      17.365
+    ],
+    "materials": [
+      "knight"
+    ],
+    "meshes_with_uv": 1,
+    "armatures": [
+      "Armature"
+    ],
+    "actions": [
+      "Attack",
+      "Damaged",
+      "Die",
+      "Idle",
+      "Walk"
+    ]
+  },
+  "assets/mix/charactor/male.blend": {
+    "rel_path": "assets/mix/charactor/male.blend",
+    "blender_file_version": [
+      2,
+      63,
+      0
+    ],
+    "mesh_objects": 4,
+    "triangles": 2196,
+    "dimensions_xyz": [
+      6.993,
+      3.02,
+      16.687
+    ],
+    "materials": [
+      "eyeball",
+      "jaw",
+      "male"
+    ],
+    "meshes_with_uv": 4,
+    "armatures": [
+      "pc_rig"
+    ],
+    "actions": []
+  },
+  "assets/mix/charactor/female.blend": {
+    "rel_path": "assets/mix/charactor/female.blend",
+    "blender_file_version": [
+      2,
+      63,
+      0
+    ],
+    "mesh_objects": 4,
+    "triangles": 2224,
+    "dimensions_xyz": [
+      6.539,
+      3.203,
+      15.357
+    ],
+    "materials": [
+      "eyeball",
+      "fem",
+      "jaw"
+    ],
+    "meshes_with_uv": 4,
+    "armatures": [
+      "rig"
+    ],
+    "actions": []
+  },
+  "assets/mix/charactor/MONK.blend": {
+    "rel_path": "assets/mix/charactor/MONK.blend",
+    "blender_file_version": [
+      2,
+      76,
+      0
+    ],
+    "mesh_objects": 3,
+    "triangles": 3942,
+    "dimensions_xyz": [
+      0.743,
+      0.594,
+      1.781
+    ],
+    "materials": [
+      "Hair",
+      "Monk-Body",
+      "Monk-Head"
+    ],
+    "meshes_with_uv": 3,
+    "armatures": [
+      "Armature"
+    ],
+    "actions": [
+      "Idle.000",
+      "Idle.001",
+      "Stand"
+    ]
+  },
+  "assets/mix/AOE Aseet/rts_props.blend": {
+    "rel_path": "assets/mix/AOE Aseet/rts_props.blend",
+    "blender_file_version": [
+      2,
+      49,
+      2
+    ],
+    "mesh_objects": 19,
+    "triangles": 1560,
+    "dimensions_xyz": [
+      41.118,
+      9.996,
+      7.429
+    ],
+    "materials": [
+      "Stone",
+      "Wood",
+      "maLampPost",
+      "maWell"
+    ],
+    "meshes_with_uv": 18,
+    "armatures": [],
+    "actions": []
+  },
+  "assets/mix/AOE Aseet/tree_stump.blend": {
+    "rel_path": "assets/mix/AOE Aseet/tree_stump.blend",
+    "blender_file_version": [
+      2,
+      49,
+      2
+    ],
+    "mesh_objects": 2,
+    "triangles": 200,
+    "dimensions_xyz": [
+      1.522,
+      1.349,
+      1.267
+    ],
+    "materials": [
+      "Dull",
+      "Shiny",
+      "Stump"
+    ],
+    "meshes_with_uv": 2,
+    "armatures": [],
+    "actions": []
+  },
+  "assets/mix/AOE Aseet/windmill1.blend": {
+    "rel_path": "assets/mix/AOE Aseet/windmill1.blend",
+    "blender_file_version": [
+      2,
+      57,
+      1
+    ],
+    "mesh_objects": 37,
+    "triangles": 7078,
+    "dimensions_xyz": [
+      18.161,
+      14.185,
+      4.575
+    ],
+    "materials": [
+      "base",
+      "body",
+      "cloth",
+      "door",
+      "ground",
+      "handle metal",
+      "top",
+      "window",
+      "window glass",
+      "wing"
+    ],
+    "meshes_with_uv": 4,
+    "armatures": [],
+    "actions": []
+  },
+  "assets/mix/AOE Aseet/plants.blend": {
+    "rel_path": "assets/mix/AOE Aseet/plants.blend",
+    "blender_file_version": [
+      2,
+      55,
+      0
+    ],
+    "mesh_objects": 14,
+    "triangles": 20471,
+    "dimensions_xyz": [
+      5.307,
+      5.511,
+      4.108
+    ],
+    "materials": [
+      "furn_001",
+      "grass_006",
+      "plants2.001",
+      "wheat"
+    ],
+    "meshes_with_uv": 13,
+    "armatures": [],
+    "actions": [
+      "ConvData_Action"
+    ]
+  },
+  "assets/mix/AOE Aseet/sheepies.blend": {
+    "rel_path": "assets/mix/AOE Aseet/sheepies.blend",
+    "blender_file_version": [
+      2,
+      56,
+      0
+    ],
+    "mesh_objects": 4,
+    "triangles": 11760,
+    "dimensions_xyz": [
+      4.524,
+      2.74,
+      1.84
+    ],
+    "materials": [
+      "Material.000",
+      "Material.001",
+      "Material.002",
+      "Material.003"
+    ],
+    "meshes_with_uv": 4,
+    "armatures": [
+      "sheep skeleton"
+    ],
+    "actions": [
+      "begin eating",
+      "begin walking",
+      "eating",
+      "idle",
+      "stop eating",
+      "stop walk",
+      "walking"
+    ]
+  }
+}

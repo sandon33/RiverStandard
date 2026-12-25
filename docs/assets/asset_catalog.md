@@ -1,14 +1,15 @@
 # Asset Catalog
 
-Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:06:54Z`).
+Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:12:36Z`).
 
-**Total inventoried files:** `307` · **Exact duplicate SHA-256 groups:** `5` · **Corrupt/empty:** `0` · **Archive warnings:** `14`
+**Total inventoried files:** `439` · **Exact duplicate SHA-256 groups:** `7` · **Corrupt/empty:** `0` · **Archive warnings:** `0`
 
 ## Summary by Package
 
 | Package | Files |
 |---|---|
-| `local_mix_library` | 206 |
+| `extracted_ui_icons` | 8 |
+| `local_mix_library` | 330 |
 | `project_blender_exports` | 7 |
 | `shapespark_low_poly_exterior_plants` | 94 |
 
@@ -16,11 +17,12 @@ Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:0
 
 | Category | Files |
 |---|---|
-| `buildings` | 30 |
-| `characters` | 66 |
+| `buildings` | 31 |
+| `characters` | 157 |
 | `documentation` | 2 |
-| `environment` | 116 |
-| `props` | 55 |
+| `environment` | 122 |
+| `props` | 81 |
+| `review` | 8 |
 | `textures` | 12 |
 | `ui` | 26 |
 
@@ -129,3 +131,30 @@ Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:0
 | `r01_tree_54bba5ea` | `assets/models/resources/R01_tree.glb` | `environment/trees` | `glb` | 80 | [2.6, 4.4, 2.6] | [] | `low_poly` |
 | `u01_9ad9eb66` | `assets/models/units/U01.glb` | `characters/villagers` | `glb` | 328 | [0.62, 1.75, 0.62] | ['Chop'] | `low_poly` |
 | `u02_guard_bd5bccda` | `assets/models/units/U02_guard.glb` | `characters/military` | `glb` | 168 | [0.666, 1.85, 0.59] | [] | `low_poly` |
+| `coins_83ca9dbc` | `assets/ui/icons/resources/coins.png` | `review/unclassified` | `png` | None | [55, 52] | [] | `unclassified` |
+| `food_apple_d3cc48f4` | `assets/ui/icons/resources/food_apple.png` | `review/unclassified` | `png` | None | [44, 52] | [] | `unclassified` |
+| `food_meat_02d66818` | `assets/ui/icons/resources/food_meat.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
+| `food_wheat_5c5345ad` | `assets/ui/icons/resources/food_wheat.png` | `review/unclassified` | `png` | None | [51, 52] | [] | `unclassified` |
+| `gold_1809f1ae` | `assets/ui/icons/resources/gold.png` | `review/unclassified` | `png` | None | [58, 52] | [] | `unclassified` |
+| `iron_c4a43981` | `assets/ui/icons/resources/iron.png` | `review/unclassified` | `png` | None | [45, 52] | [] | `unclassified` |
+| `stone_0c474b0f` | `assets/ui/icons/resources/stone.png` | `review/unclassified` | `png` | None | [55, 52] | [] | `unclassified` |
+| `wood_logs_300a6302` | `assets/ui/icons/resources/wood_logs.png` | `review/unclassified` | `png` | None | [54, 52] | [] | `unclassified` |
+
+## Inspected Blender Source Models (Read-Only, `--disable-autoexec`)
+
+| Asset ID | Path | Category | Tris | Dims | Anims | Tier |
+|---|---|---|---|---|---|---|
+| `plants_6314759e` | `assets/mix/AOE Aseet/plants.blend` | `environment/rts_props` | 20471 | [5.307, 5.511, 4.108] | 1 | `high_poly` |
+| `rts_props_613ac8d5` | `assets/mix/AOE Aseet/rts_props.blend` | `props/rts_props` | 1560 | [41.118, 9.996, 7.429] | 0 | `low_poly` |
+| `sheepies_bd4cf09e` | `assets/mix/AOE Aseet/sheepies.blend` | `props/rts_props` | 11760 | [4.524, 2.74, 1.84] | 7 | `high_poly` |
+| `tree_stump_7ae6aa02` | `assets/mix/AOE Aseet/tree_stump.blend` | `environment/trees` | 200 | [1.522, 1.349, 1.267] | 0 | `low_poly` |
+| `windmill1_072b3900` | `assets/mix/AOE Aseet/windmill1.blend` | `buildings/mills` | 7078 | [18.161, 14.185, 4.575] | 0 | `low_poly` |
+| `ld_horsertime02_f9c94501` | `assets/mix/animal/LD_HorseRtime02.blend` | `characters/animals` | 14986 | [3.877, 14.47, 9.59] | 0 | `mid_poly` |
+| `boar_c1662568` | `assets/mix/animal/boar.blend` | `characters/animals` | 1144 | [1.291, 3.417, 2.12] | 3 | `low_poly` |
+| `doe_577b9e48` | `assets/mix/animal/deer/doe.blend` | `characters/animals` | 4786 | [2.745, 5.504, 5.545] | 11 | `low_poly` |
+| `deer1_729f47b1` | `assets/mix/animal/deer2/deer1.blend` | `characters/animals` | 4926 | [3.269, 6.042, 6.962] | 10 | `low_poly` |
+| `rabbit_bb6deef1` | `assets/mix/animal/rabbit/rabbit.blend` | `characters/animals` | 2642 | [10.127, 16.054, 15.178] | 10 | `low_poly` |
+| `archer_version_3_3492a538` | `assets/mix/charactor/31/archer_version_3.blend` | `characters/military` | 621 | [5.121, 8.6, 17.762] | 7 | `low_poly` |
+| `female_6d1a9975` | `assets/mix/charactor/female.blend` | `characters/characters_misc` | 2224 | [6.539, 3.203, 15.357] | 0 | `low_poly` |
+| `knight_2c83c18d` | `assets/mix/charactor/knight.blend` | `characters/military` | 646 | [8.078, 8.2, 17.365] | 5 | `low_poly` |
+| `male_6610d97a` | `assets/mix/charactor/male.blend` | `characters/characters_misc` | 2196 | [6.993, 3.02, 16.687] | 0 | `low_poly` |

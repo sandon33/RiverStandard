@@ -1,0 +1,154 @@
+{
+	"atlas_size": [
+		2172,
+		724
+	],
+	"extracted_count": 8,
+	"icons": [
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				29,
+				51,
+				44,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "food_apple",
+			"native_size": [
+				44,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/food_apple.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		},
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				91,
+				51,
+				52,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "food_meat",
+			"native_size": [
+				52,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/food_meat.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		},
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				156,
+				51,
+				51,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "food_wheat",
+			"native_size": [
+				51,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/food_wheat.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		},
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				221,
+				51,
+				54,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "wood_logs",
+			"native_size": [
+				54,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/wood_logs.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		},
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				286,
+				51,
+				55,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "stone",
+			"native_size": [
+				55,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/stone.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		},
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				351,
+				51,
+				58,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "gold",
+			"native_size": [
+				58,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/gold.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		},
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				421,
+				51,
+				45,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "iron",
+			"native_size": [
+				45,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/iron.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		},
+		{
+			"category": "resources",
+			"confidence": "high",
+			"crop_rect": [
+				490,
+				51,
+				55,
+				52
+			],
+			"has_alpha": true,
+			"icon_id": "coins",
+			"native_size": [
+				55,
+				52
+			],
+			"output_path": "assets/ui/icons/resources/coins.png",
+			"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+		}
+	],
+	"parent_atlas": "assets/mix/AoEicons/Medieval RTS Icon Atlas.png"
+}

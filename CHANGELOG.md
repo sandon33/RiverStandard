@@ -2,6 +2,13 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.5 · 2026-12-25 · Full Asset Inspection, 7-Zip & Icon Extraction
+
+- **Installed**: `7-Zip 26.06` (`winget install --id 7zip.7zip`) so all `14` `.7z` archives are safely inspected read-only (`0` archive warnings).
+- **Inspected (read-only `--disable-autoexec`)**: Added `tools/asset_pipeline/inspect_blends.py` and generated `docs/assets/blend_inspection.json` covering priority `.blend` models (`boar.blend` 1,144 tris / 3 anims, `doe.blend` 4,786 / 11 anims, `deer1.blend` 4,926 / 10 anims, `archer_version_3.blend` 621 / 7 anims, `knight.blend` 646 / 5 anims, `MONK.blend` 3,942 / 3 anims, `tree_stump.blend` 200, `rts_props.blend` 1,560, `windmill1.blend` 7,078, etc.).
+- **Extracted**: Added `tools/asset_pipeline/extract_icons.gd` and extracted `8` Godot-imported resource PNG icons from `Medieval RTS Icon Atlas.png` into `assets/ui/icons/resources/` with `docs/assets/icon_manifest.json`.
+- **Registry updated**: `439` total files, `7` exact SHA-256 duplicate groups, `0` corrupt/empty, `0` archive warnings, `valid=True (0 errors)`.
+
 ## 0.2.4 · 2026-12-25 · Asset Registry & Read-Only Pipeline
 
 - **Added**: `tools/asset_pipeline/config.json` and `tools/asset_pipeline/main.py` (Python stdlib CLI supporting `scan`, `validate`, `catalog`, `search`, `all`).

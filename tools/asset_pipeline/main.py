@@ -15,7 +15,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -226,8 +228,34 @@ def inspect_archive_safe(path: Path, fmt: str, cfg: dict[str, Any]) -> dict[str,
                     check_member(m.name, m.issym() or m.islnk())
                 report["uncompressed_bytes"] = total
         elif fmt == "7z":
-            report["warnings"].append("7z_inspection_tool_not_installed_read_only_header_only")
-            return report
+            sz_bin = shutil.which("7z") or shutil.which("7za")
+            if not sz_bin:
+                for cand in (r"C:\Program Files\7-Zip\7z.exe", r"C:\Program Files (x86)\7-Zip\7z.exe"):
+                    if Path(cand).exists():
+                        sz_bin = cand
+                        break
+            if not sz_bin:
+                report["warnings"].append("7z_inspection_tool_not_installed_read_only_header_only")
+                return report
+            proc = subprocess.run([sz_bin, "l", "-slt", str(path)], capture_output=True, text=True, timeout=20)
+            if proc.returncode != 0:
+                report["warnings"].append(f"7z_list_failed:{proc.returncode}")
+                report["safe"] = False
+                return report
+            cur_name = ""
+            total = 0
+            for line in proc.stdout.splitlines():
+                if line.startswith("Path = "):
+                    cur_name = line[7:].strip()
+                    if cur_name and cur_name != str(path):
+                        report["member_count"] += 1
+                        check_member(cur_name, False)
+                elif line.startswith("Size = "):
+                    try:
+                        total += int(line[7:].strip())
+                    except ValueError:
+                        pass
+            report["uncompressed_bytes"] = total
         else:
             return report
 
@@ -380,6 +408,13 @@ def make_stable_id(rel_path: str, file_sha: str) -> str:
 
 def run_scan(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
     skip_exts = set(cfg.get("skip_extensions", []))
+    blend_cache_path = root / "docs" / "assets" / "blend_inspection.json"
+    blend_cache: dict[str, Any] = {}
+    if blend_cache_path.exists():
+        try:
+            blend_cache = json.loads(blend_cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            blend_cache = {}
     assets: list[dict[str, Any]] = []
     sha_to_ids: dict[str, list[str]] = defaultdict(list)
     errors: list[str] = []
@@ -404,12 +439,17 @@ def run_scan(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
                 corrupt_or_empty.append(rel)
 
             glb_info = inspect_glb(p) if fmt == "glb" else None
+            b_info = blend_cache.get(rel) if fmt == "blend" else None
+            model_info = glb_info if glb_info is not None else (
+                {"triangles": b_info["triangles"], "dimensions": b_info["dimensions_xyz"], "animations": b_info["actions"]}
+                if b_info else None
+            )
             png_info = inspect_png(p) if fmt == "png" else None
             arc_info = inspect_archive_safe(p, fmt, cfg) if fmt in ("zip", "7z", "gzip", "bzip2") else None
             if arc_info and arc_info.get("warnings"):
                 archive_warnings.append(f"{rel}: {', '.join(arc_info['warnings'])}")
 
-            cls = classify_asset(rel, fmt, glb_info, cfg)
+            cls = classify_asset(rel, fmt, model_info, cfg)
             aid = make_stable_id(rel, file_sha)
 
             # Determine validation status
@@ -419,6 +459,8 @@ def run_scan(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
                 val_status = "quarantine_review"
             elif src["runtime_ready"]:
                 val_status = "runtime_validated"
+            elif b_info is not None:
+                val_status = "inspected_blender_read_only"
             else:
                 val_status = "inventoried_source_only"
 
@@ -448,13 +490,13 @@ def run_scan(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
                 "civilization": cls["civilization"],
                 "style": "matte_low_poly" if src["runtime_ready"] else "mixed_unverified",
                 "poly_tier": cls["poly_tier"],
-                "triangle_count": glb_info["triangles"] if glb_info else None,
-                "dimensions": glb_info["dimensions"] if glb_info else (
+                "triangle_count": model_info["triangles"] if model_info else None,
+                "dimensions": model_info["dimensions"] if model_info else (
                     [png_info["width"], png_info["height"]] if png_info else None
                 ),
                 "texture_maps": [],
                 "dependencies": [],
-                "animations": glb_info["animations"] if glb_info else [],
+                "animations": model_info["animations"] if model_info else [],
                 "preview_path": rel if fmt == "png" else None,
                 "license": src["default_license"],
                 "attribution": src["default_attribution"],
@@ -554,6 +596,13 @@ def run_catalog(root: Path, scan_meta: dict[str, Any] | None = None) -> None:
         if a["validation_status"] == "runtime_validated":
             lines.append(
                 f"| `{a['asset_id']}` | `{a['original_path']}` | `{a['category']}/{a['subcategory']}` | `{a['format']}` | {a['triangle_count']} | {a['dimensions']} | {a['animations']} | `{a['poly_tier']}` |"
+            )
+
+    lines.extend(["", "## Inspected Blender Source Models (Read-Only, `--disable-autoexec`)", "", "| Asset ID | Path | Category | Tris | Dims | Anims | Tier |", "|---|---|---|---|---|---|---|"])
+    for a in assets:
+        if a["validation_status"] == "inspected_blender_read_only":
+            lines.append(
+                f"| `{a['asset_id']}` | `{a['original_path']}` | `{a['category']}/{a['subcategory']}` | {a['triangle_count']} | {a['dimensions']} | {len(a['animations'])} | `{a['poly_tier']}` |"
             )
 
     atomic_write_text(out_dir / "asset_catalog.md", "\n".join(lines) + "\n")
