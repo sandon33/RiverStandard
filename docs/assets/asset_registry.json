@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "processing_version": "1.0.0",
-  "last_scan_utc": "2026-12-25T06:12:36Z",
-  "total_assets": 439,
+  "last_scan_utc": "2026-12-25T06:22:37Z",
+  "total_assets": 454,
   "exact_duplicate_groups": 7,
   "corrupt_or_empty_count": 0,
   "quarantine_or_warning_count": 0,
@@ -14870,6 +14870,120 @@
       "notes": null
     },
     {
+      "asset_id": "hall_3d5bdf71",
+      "original_path": "assets/ui/icons/buildings/hall.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "3d5bdf71ccba1bf3f16baaa6de5b7550f72b72c47785865513defe0f4d0620da",
+      "byte_size": 13390,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/buildings/hall.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/buildings/hall.png": "3d5bdf71ccba1bf3f16baaa6de5b7550f72b72c47785865513defe0f4d0620da"
+      },
+      "type": "image",
+      "category": "buildings",
+      "subcategory": "town_halls",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        86,
+        62
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/buildings/hall.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "medium",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 86x62 alpha=True"
+    },
+    {
+      "asset_id": "house_d841e052",
+      "original_path": "assets/ui/icons/buildings/house.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "d841e0525981925e3a852228c7bc99ecd430d9f9c8c121a68b61661a9ee2090f",
+      "byte_size": 12950,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/buildings/house.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/buildings/house.png": "d841e0525981925e3a852228c7bc99ecd430d9f9c8c121a68b61661a9ee2090f"
+      },
+      "type": "image",
+      "category": "buildings",
+      "subcategory": "houses",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        84,
+        62
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/buildings/house.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "medium",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 84x62 alpha=True"
+    },
+    {
+      "asset_id": "yard_d9dc1d39",
+      "original_path": "assets/ui/icons/buildings/yard.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "d9dc1d391a19ac7f869f8412191c91dfcd286e70952adf380fbb843a2667b6ef",
+      "byte_size": 13102,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/buildings/yard.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/buildings/yard.png": "d9dc1d391a19ac7f869f8412191c91dfcd286e70952adf380fbb843a2667b6ef"
+      },
+      "type": "image",
+      "category": "buildings",
+      "subcategory": "barracks",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        84,
+        62
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/buildings/yard.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "medium",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 84x62 alpha=True"
+    },
+    {
       "asset_id": "coins_83ca9dbc",
       "original_path": "assets/ui/icons/resources/coins.png",
       "source_package": "extracted_ui_icons",
@@ -15098,6 +15212,44 @@
       "notes": "PNG 45x52 alpha=True"
     },
     {
+      "asset_id": "population_f988dce8",
+      "original_path": "assets/ui/icons/resources/population.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "f988dce89c8ba6a49e08ba486bbc16d753690ce50ca988d7dcf5a1ca9258efe2",
+      "byte_size": 6617,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/resources/population.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/resources/population.png": "f988dce89c8ba6a49e08ba486bbc16d753690ce50ca988d7dcf5a1ca9258efe2"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        52,
+        52
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/resources/population.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 52x52 alpha=True"
+    },
+    {
       "asset_id": "stone_0c474b0f",
       "original_path": "assets/ui/icons/resources/stone.png",
       "source_package": "extracted_ui_icons",
@@ -15172,6 +15324,424 @@
       "crop_rect": null,
       "processing_version": "1.0.0",
       "notes": "PNG 54x52 alpha=True"
+    },
+    {
+      "asset_id": "armor_2fb94e03",
+      "original_path": "assets/ui/icons/ui/armor.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "2fb94e0301ce3c462c691cf7592588773e091f64fe25b3952127f68317465aba",
+      "byte_size": 6208,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/armor.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/armor.png": "2fb94e0301ce3c462c691cf7592588773e091f64fe25b3952127f68317465aba"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        52,
+        52
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/armor.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 52x52 alpha=True"
+    },
+    {
+      "asset_id": "banner_blue_75c6e2fd",
+      "original_path": "assets/ui/icons/ui/banner_blue.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "75c6e2fdf207f47336b0918bb6350d324981c18eff078f2974a0ae06eddcd136",
+      "byte_size": 10599,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/banner_blue.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/banner_blue.png": "75c6e2fdf207f47336b0918bb6350d324981c18eff078f2974a0ae06eddcd136"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        52,
+        86
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/banner_blue.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 52x86 alpha=True"
+    },
+    {
+      "asset_id": "gear_b289992e",
+      "original_path": "assets/ui/icons/ui/gear.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "b289992e921900e0768664d2b7a93cf276d9c2ae5f14a5f72aee75c5e1972054",
+      "byte_size": 5725,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/gear.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/gear.png": "b289992e921900e0768664d2b7a93cf276d9c2ae5f14a5f72aee75c5e1972054"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        51,
+        49
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/gear.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 51x49 alpha=True"
+    },
+    {
+      "asset_id": "load_9eedb040",
+      "original_path": "assets/ui/icons/ui/load.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "9eedb040bd6dcead179e98fde43e221f420509095726fddebcf0086b8134148c",
+      "byte_size": 5474,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/load.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/load.png": "9eedb040bd6dcead179e98fde43e221f420509095726fddebcf0086b8134148c"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        52,
+        52
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/load.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 52x52 alpha=True"
+    },
+    {
+      "asset_id": "pause_0438971a",
+      "original_path": "assets/ui/icons/ui/pause.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "0438971aa67d129527da5f5dae3e5078c39608f67a6ca1595facd3151fd9e2b6",
+      "byte_size": 4621,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/pause.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/pause.png": "0438971aa67d129527da5f5dae3e5078c39608f67a6ca1595facd3151fd9e2b6"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        52,
+        49
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/pause.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 52x49 alpha=True"
+    },
+    {
+      "asset_id": "rally_7ac9eaf3",
+      "original_path": "assets/ui/icons/ui/rally.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "7ac9eaf3170284311169a477d1b2109a499c54941e2996d2360adacb5cff283f",
+      "byte_size": 5574,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/rally.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/rally.png": "7ac9eaf3170284311169a477d1b2109a499c54941e2996d2360adacb5cff283f"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        52,
+        52
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/rally.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 52x52 alpha=True"
+    },
+    {
+      "asset_id": "restart_5f1210e0",
+      "original_path": "assets/ui/icons/ui/restart.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "5f1210e0cda5ee21855dbf9d201e3f527c7a3e579485a61a8f4d9f986a9b6b5e",
+      "byte_size": 5689,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/restart.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/restart.png": "5f1210e0cda5ee21855dbf9d201e3f527c7a3e579485a61a8f4d9f986a9b6b5e"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        51,
+        49
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/restart.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 51x49 alpha=True"
+    },
+    {
+      "asset_id": "save_dfc21974",
+      "original_path": "assets/ui/icons/ui/save.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "dfc21974b0cbe4ce0b7f529d6e9aaa8581371ccd01f7892957dba853d4b7e14f",
+      "byte_size": 5276,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/save.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/save.png": "dfc21974b0cbe4ce0b7f529d6e9aaa8581371ccd01f7892957dba853d4b7e14f"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        51,
+        52
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/save.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 51x52 alpha=True"
+    },
+    {
+      "asset_id": "scroll_b580709d",
+      "original_path": "assets/ui/icons/ui/scroll.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "b580709dfad7a75bd379be04099fb87f026a2fbe7dc85f73755bad93f9da643f",
+      "byte_size": 7467,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/ui/scroll.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/ui/scroll.png": "b580709dfad7a75bd379be04099fb87f026a2fbe7dc85f73755bad93f9da643f"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        60,
+        56
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/ui/scroll.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 60x56 alpha=True"
+    },
+    {
+      "asset_id": "guard_70739782",
+      "original_path": "assets/ui/icons/units/guard.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "70739782aee85b933fc7ff12a73b244bf823749bc4dff52e59d5652cc2f13f7f",
+      "byte_size": 12122,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/units/guard.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/units/guard.png": "70739782aee85b933fc7ff12a73b244bf823749bc4dff52e59d5652cc2f13f7f"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        65,
+        74
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/units/guard.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 65x74 alpha=True"
+    },
+    {
+      "asset_id": "worker_780174e9",
+      "original_path": "assets/ui/icons/units/worker.png",
+      "source_package": "extracted_ui_icons",
+      "source_sha256": "780174e93d4d2f462f166df08859d264bd56ee866e07ba3731a27741b13214f2",
+      "byte_size": 10957,
+      "format": "png",
+      "output_paths": [
+        "assets/ui/icons/units/worker.png"
+      ],
+      "output_hashes": {
+        "assets/ui/icons/units/worker.png": "780174e93d4d2f462f166df08859d264bd56ee866e07ba3731a27741b13214f2"
+      },
+      "type": "image",
+      "category": "review",
+      "subcategory": "unclassified",
+      "tags": [],
+      "civilization": "unknown",
+      "style": "matte_low_poly",
+      "poly_tier": "unclassified",
+      "triangle_count": null,
+      "dimensions": [
+        57,
+        74
+      ],
+      "texture_maps": [],
+      "dependencies": [],
+      "animations": [],
+      "preview_path": "assets/ui/icons/units/worker.png",
+      "license": "CC (user-attested; extracted from Medieval RTS Icon Atlas.png)",
+      "attribution": "Medieval RTS Icon Atlas.png (local_mix_library)",
+      "confidence": "low",
+      "validation_status": "runtime_validated",
+      "parent_atlas_id": null,
+      "crop_rect": null,
+      "processing_version": "1.0.0",
+      "notes": "PNG 57x74 alpha=True"
     }
   ]
 }

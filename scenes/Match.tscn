@@ -9,6 +9,24 @@
 [ext_resource type="Script" path="res://scripts/view/minimap_view.gd" id="7_mini"]
 [ext_resource type="Script" path="res://scripts/view/fog_overlay.gd" id="8_fog"]
 [ext_resource type="PackedScene" path="res://scenes/Audio.tscn" id="9_audio"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/resources/food_apple.png" id="10_food"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/resources/wood_logs.png" id="11_wood"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/resources/stone.png" id="12_stone"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/resources/gold.png" id="13_gold"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/resources/population.png" id="14_pop"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/units/worker.png" id="15_worker"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/units/guard.png" id="16_guard"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/buildings/hall.png" id="17_hall"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/buildings/house.png" id="18_house"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/buildings/yard.png" id="19_yard"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/save.png" id="20_save"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/load.png" id="21_load"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/pause.png" id="22_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/restart.png" id="23_restart"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/gear.png" id="24_gear"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/banner_blue.png" id="25_banner"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/scroll.png" id="26_scroll"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui/armor.png" id="27_armor"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_basin"]
 sky_top_color = Color(0.46, 0.62, 0.78, 1)
@@ -30,16 +48,75 @@ fog_light_color = Color(0.82, 0.79, 0.68, 1)
 fog_density = 0.0008
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
-bg_color = Color(0.18, 0.14, 0.11, 0.94)
+bg_color = Color(0.14, 0.10, 0.07, 0.94)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.62, 0.51, 0.31, 1)
+border_color = Color(0.76, 0.62, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_slot"]
+bg_color = Color(0.09, 0.07, 0.05, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.54, 0.28, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_slot_hover"]
+bg_color = Color(0.22, 0.16, 0.10, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.76, 0.42, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Style_round_btn"]
+bg_color = Color(0.14, 0.10, 0.07, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.64, 0.34, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="Style_hp_bg"]
+bg_color = Color(0.10, 0.08, 0.06, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.55, 0.30, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="Style_hp_fill"]
+bg_color = Color(0.24, 0.62, 0.18, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="Style_empty"]
 
 [node name="Match" type="Node3D"]
 script = ExtResource("1_match")
@@ -93,181 +170,622 @@ script = ExtResource("4_hud")
 [node name="StocksPanel" type="PanelContainer" parent="HUD/HUDRoot"]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 12.0
-offset_right = 396.0
-offset_bottom = 56.0
+offset_top = 10.0
+offset_right = 820.0
+offset_bottom = 52.0
 mouse_filter = 0
 theme_override_styles/panel = SubResource("Style_panel")
 
 [node name="StocksLabel" type="Label" parent="HUD/HUDRoot/StocksPanel"]
+visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
-theme_override_font_sizes/font_size = 14
 text = "Food 200   Wood 180   Stone 50   Gold 0   Pop 6/10"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="AgePanel" type="PanelContainer" parent="HUD/HUDRoot"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -130.0
-offset_top = 12.0
-offset_right = 130.0
-offset_bottom = 56.0
-grow_horizontal = 2
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/StocksPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 4
+
+[node name="HBox" type="HBoxContainer" parent="HUD/HUDRoot/StocksPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="FoodIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("10_food")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FoodVal" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "200"
+
+[node name="Sep1" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="WoodIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("11_wood")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WoodVal" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "180"
+
+[node name="Sep2" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="StoneIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("12_stone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StoneVal" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "50"
+
+[node name="Sep3" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="GoldIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("13_gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldVal" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+
+[node name="Sep4" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="PopIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+texture = ExtResource("14_pop")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PopVal" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "6/10"
+
+[node name="Sep5" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="WorkerIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(24, 28)
+layout_mode = 2
+texture = ExtResource("15_worker")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WorkerVal" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "6"
+
+[node name="Sep6" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="AgeLabel" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(142, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.66, 1)
+theme_override_font_sizes/font_size = 16
+text = "I · Settlement"
+horizontal_alignment = 1
+
+[node name="Sep7" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="TimerLabel" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="ObjectivesPanel" type="PanelContainer" parent="HUD/HUDRoot"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 60.0
+offset_right = 336.0
+offset_bottom = 96.0
 mouse_filter = 0
 theme_override_styles/panel = SubResource("Style_panel")
 
-[node name="AgeLabel" type="Label" parent="HUD/HUDRoot/AgePanel"]
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/ObjectivesPanel"]
 layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="HBox" type="HBoxContainer" parent="HUD/HUDRoot/ObjectivesPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Diamond" type="Label" parent="HUD/HUDRoot/ObjectivesPanel/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.90, 0.74, 0.40, 1)
+theme_override_font_sizes/font_size = 15
+text = "◇"
+
+[node name="ObjectiveLabel" type="Label" parent="HUD/HUDRoot/ObjectivesPanel/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
-theme_override_font_sizes/font_size = 17
-text = "Settlement · 00:00"
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+text = "Select an idle worker near your hall."
 vertical_alignment = 1
 
-[node name="ObjectivesPanel" type="PanelContainer" parent="HUD/HUDRoot"]
+[node name="TopRightBar" type="PanelContainer" parent="HUD/HUDRoot"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -312.0
-offset_top = 12.0
+offset_left = -224.0
+offset_top = 10.0
 offset_right = -12.0
-offset_bottom = 78.0
+offset_bottom = 58.0
 grow_horizontal = 0
 mouse_filter = 0
 theme_override_styles/panel = SubResource("Style_panel")
 
-[node name="ObjectiveLabel" type="Label" parent="HUD/HUDRoot/ObjectivesPanel"]
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/TopRightBar"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
-theme_override_font_sizes/font_size = 15
-text = "Select an idle worker near your hall."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
 
-[node name="MinimapPanel" type="PanelContainer" parent="HUD/HUDRoot"]
+[node name="HBox" type="HBoxContainer" parent="HUD/HUDRoot/TopRightBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BannerBtn" type="Button" parent="HUD/HUDRoot/TopRightBar/Margin/HBox"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+tooltip_text = "Toggle Advancement Panel"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("25_banner")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ScrollBtn" type="Button" parent="HUD/HUDRoot/TopRightBar/Margin/HBox"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+tooltip_text = "Advancement Ages"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("26_scroll")
+icon_alignment = 1
+expand_icon = true
+
+[node name="TopPauseBtn" type="Button" parent="HUD/HUDRoot/TopRightBar/Margin/HBox"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+tooltip_text = "Pause (Esc)"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("22_pause")
+icon_alignment = 1
+expand_icon = true
+
+[node name="GearBtn" type="Button" parent="HUD/HUDRoot/TopRightBar/Margin/HBox"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+tooltip_text = "Settings / Pause"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("24_gear")
+icon_alignment = 1
+expand_icon = true
+
+[node name="AdvancementPanel" type="PanelContainer" parent="HUD/HUDRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 66.0
+offset_right = -12.0
+offset_bottom = 266.0
+grow_horizontal = 0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/AdvancementPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HUDRoot/AdvancementPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HUD/HUDRoot/AdvancementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.62, 1)
+theme_override_font_sizes/font_size = 16
+text = "Advancement"
+
+[node name="Sep" type="HSeparator" parent="HUD/HUDRoot/AdvancementPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Age1" type="Label" parent="HUD/HUDRoot/AdvancementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "I    Settlement  —  Active"
+
+[node name="Age2" type="Label" parent="HUD/HUDRoot/AdvancementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.52, 1)
+theme_override_font_sizes/font_size = 14
+text = "II   Township  —  Requires Yard"
+
+[node name="Age3" type="Label" parent="HUD/HUDRoot/AdvancementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.52, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "III  Stronghold  —  Locked"
+
+[node name="Age4" type="Label" parent="HUD/HUDRoot/AdvancementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.50, 0.44, 0.36, 1)
+theme_override_font_sizes/font_size = 14
+text = "IV   River Standard  —  Locked"
+
+[node name="CommandCard" type="PanelContainer" parent="HUD/HUDRoot"]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 12.0
 offset_top = -172.0
-offset_right = 172.0
+offset_right = 568.0
 offset_bottom = -12.0
 grow_vertical = 0
 mouse_filter = 0
 theme_override_styles/panel = SubResource("Style_panel")
 
-[node name="MinimapView" type="Control" parent="HUD/HUDRoot/MinimapPanel"]
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/CommandCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="HBox" type="HBoxContainer" parent="HUD/HUDRoot/CommandCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CommandsPanel" type="Control" parent="HUD/HUDRoot/CommandCard/Margin/HBox"]
+custom_minimum_size = Vector2(268, 136)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("7_mini")
 
-[node name="SelectionPanel" type="PanelContainer" parent="HUD/HUDRoot"]
+[node name="Grid" type="GridContainer" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel"]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -160.0
-offset_top = -72.0
-offset_right = 160.0
-offset_bottom = -16.0
 grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 0
-theme_override_styles/panel = SubResource("Style_panel")
+grow_vertical = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
 
-[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/SelectionPanel"]
+[node name="WorkerBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 8
+tooltip_text = "Train Worker (Q)"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("15_worker")
+icon_alignment = 1
+expand_icon = true
 
-[node name="HBox" type="HBoxContainer" parent="HUD/HUDRoot/SelectionPanel/Margin"]
+[node name="KeyQ" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/WorkerBtn"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 11
+text = "Q"
+
+[node name="GuardBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
 layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
+tooltip_text = "Train Guard (W)"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("16_guard")
+icon_alignment = 1
+expand_icon = true
 
-[node name="SelectionLabel" type="Label" parent="HUD/HUDRoot/SelectionPanel/Margin/HBox"]
+[node name="KeyW" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/GuardBtn"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 11
+text = "W"
+
+[node name="HouseBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+tooltip_text = "Build House (E)"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("18_house")
+icon_alignment = 1
+expand_icon = true
+
+[node name="KeyE" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/HouseBtn"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 11
+text = "E"
+
+[node name="YardBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+tooltip_text = "Build Production Yard (R)"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("19_yard")
+icon_alignment = 1
+expand_icon = true
+
+[node name="KeyR" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid/YardBtn"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 11
+text = "R"
+
+[node name="SaveBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+tooltip_text = "Quick Save"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("20_save")
+icon_alignment = 1
+expand_icon = true
+
+[node name="LoadBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+tooltip_text = "Quick Load"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("21_load")
+icon_alignment = 1
+expand_icon = true
+
+[node name="PauseBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+tooltip_text = "Pause (Esc)"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("22_pause")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RestartBtn" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/CommandsPanel/Grid"]
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+tooltip_text = "Restart Match"
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+icon = ExtResource("23_restart")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Divider" type="VSeparator" parent="HUD/HUDRoot/CommandCard/Margin/HBox"]
+layout_mode = 2
+
+[node name="SelectionSide" type="VBoxContainer" parent="HUD/HUDRoot/CommandCard/Margin/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
-theme_override_font_sizes/font_size = 18
-text = "Selected: 0"
+theme_override_constants/separation = 8
 
-[node name="CenterButton" type="Button" parent="HUD/HUDRoot/SelectionPanel/Margin/HBox"]
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide"]
 layout_mode = 2
-mouse_filter = 0
+theme_override_constants/separation = 8
+
+[node name="FactionMini" type="TextureRect" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/HeaderRow"]
+custom_minimum_size = Vector2(22, 30)
+layout_mode = 2
+texture = ExtResource("25_banner")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SelectionLabel" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.90, 0.72, 1)
+theme_override_font_sizes/font_size = 18
+text = "Town Hall"
+vertical_alignment = 1
+
+[node name="CenterButton" type="Button" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/HeaderRow"]
+custom_minimum_size = Vector2(66, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.90, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Style_slot")
+theme_override_styles/hover = SubResource("Style_slot_hover")
 text = "Center"
 
-[node name="CommandsPanel" type="PanelContainer" parent="HUD/HUDRoot"]
+[node name="InfoRow" type="HBoxContainer" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="PortraitFrame" type="PanelContainer" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow"]
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_slot")
+
+[node name="Portrait" type="TextureRect" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow/PortraitFrame"]
+layout_mode = 2
+texture = ExtResource("17_hall")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatsVBox" type="VBoxContainer" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HPBar" type="ProgressBar" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow/StatsVBox"]
+custom_minimum_size = Vector2(120, 26)
+layout_mode = 2
+theme_override_styles/background = SubResource("Style_hp_bg")
+theme_override_styles/fill = SubResource("Style_hp_fill")
+max_value = 1500.0
+value = 1500.0
+show_percentage = false
+
+[node name="HPText" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow/StatsVBox/HPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.90, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "1500 / 1500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArmorRow" type="HBoxContainer" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow/StatsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ArmorIcon" type="TextureRect" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow/StatsVBox/ArmorRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("27_armor")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArmorLabel" type="Label" parent="HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/InfoRow/StatsVBox/ArmorRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.90, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+text = "Armor 5"
+vertical_alignment = 1
+
+[node name="MinimapPanel" type="PanelContainer" parent="HUD/HUDRoot"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -324.0
-offset_top = -120.0
-offset_right = -12.0
+offset_left = -268.0
+offset_top = -224.0
+offset_right = -56.0
 offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 0
-theme_override_styles/panel = SubResource("Style_panel")
+theme_override_styles/panel = SubResource("Style_empty")
 
-[node name="Grid" type="GridContainer" parent="HUD/HUDRoot/CommandsPanel"]
+[node name="MinimapView" type="Control" parent="HUD/HUDRoot/MinimapPanel"]
 layout_mode = 2
-columns = 4
+mouse_filter = 2
+script = ExtResource("7_mini")
 
-[node name="WorkerBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
-layout_mode = 2
-text = "Worker"
+[node name="MinimapZoom" type="VBoxContainer" parent="HUD/HUDRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -124.0
+offset_right = -14.0
+offset_bottom = -38.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="GuardBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
+[node name="ZoomInBtn" type="Button" parent="HUD/HUDRoot/MinimapZoom"]
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
-text = "Guard"
+tooltip_text = "Zoom In"
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Style_round_btn")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+text = "+"
 
-[node name="HouseBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
+[node name="ZoomOutBtn" type="Button" parent="HUD/HUDRoot/MinimapZoom"]
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
-text = "House"
-
-[node name="YardBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
-layout_mode = 2
-text = "Yard"
-
-[node name="SaveBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
-layout_mode = 2
-text = "Save"
-
-[node name="LoadBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
-layout_mode = 2
-text = "Load"
-
-[node name="PauseBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
-layout_mode = 2
-text = "Pause"
-
-[node name="RestartBtn" type="Button" parent="HUD/HUDRoot/CommandsPanel/Grid"]
-custom_minimum_size = Vector2(72, 46)
-layout_mode = 2
-text = "Restart"
+tooltip_text = "Zoom Out"
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Style_round_btn")
+theme_override_styles/hover = SubResource("Style_slot_hover")
+text = "−"
 
 [node name="SelectionBox" type="ColorRect" parent="HUD/HUDRoot"]
 visible = false

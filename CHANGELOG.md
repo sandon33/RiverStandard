@@ -2,6 +2,18 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.6 · 2026-12-25 · Medieval Walnut-and-Gold RTS HUD Redesign
+
+- **Icons extracted**: Updated `tools/asset_pipeline/extract_hud_icons.gd` and extracted/verified `15` clean borderless icons (`population`, `worker`, `guard`, `hall`, `house`, `yard`, `save`, `load`, `pause`, `restart`, `gear`, `armor`, `rally`, `banner_blue`, `scroll`) from `assets/mix/AoEicons/Medieval RTS Icon Atlas.png` into `assets/ui/icons/`.
+- **HUD redesigned**: Rebuilt `scenes/Match.tscn` and `scripts/view/runtime_hud.gd` with espresso walnut + antique gold panels:
+  - Top-left horizontal resource bar with icons (Food, Wood, Stone, Gold, Pop, Worker count, `I · Settlement`, match timer).
+  - Compact objective pill underneath (`◇ Select an idle worker near your hall.`).
+  - Top-right utility bar (faction banner, scroll, pause, gear) with collapsible `Advancement` (`I–IV`) panel.
+  - Bottom-left unified Command + Selection card (`4×2` icon buttons with `Q/W/E/R` hotkey badges + dynamic portrait, green HP `ProgressBar`, armor badge, and `Center` button).
+- **Circular minimap**: Rebuilt `scripts/view/minimap_view.gd` as a circular double-gold-rimmed Twin Fords minimap with forest canopy, meandering river, two sandy fords, fog-filtered player/enemy blips, camera viewport box, and `+`/`−` zoom buttons.
+- **Registry updated**: `454` total files, `7` exact SHA-256 duplicate groups, `0` corrupt/empty, `0` warnings, `valid=True (0 errors)`.
+- **Verification**: Real D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009` rendered screenshots inspected in `docs/evidence/phase_29/`, `phase_30/`, `phase_33/`, `phase_41/`). Regression `tests/qa13_mvp_test.gd` **PASS** at `1280×720`.
+
 ## 0.2.5 · 2026-12-25 · Full Asset Inspection, 7-Zip & Icon Extraction
 
 - **Installed**: `7-Zip 26.06` (`winget install --id 7zip.7zip`) so all `14` `.7z` archives are safely inspected read-only (`0` archive warnings).

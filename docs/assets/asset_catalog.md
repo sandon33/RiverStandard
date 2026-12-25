@@ -1,14 +1,14 @@
 # Asset Catalog
 
-Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:12:36Z`).
+Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:22:37Z`).
 
-**Total inventoried files:** `439` · **Exact duplicate SHA-256 groups:** `7` · **Corrupt/empty:** `0` · **Archive warnings:** `0`
+**Total inventoried files:** `454` · **Exact duplicate SHA-256 groups:** `7` · **Corrupt/empty:** `0` · **Archive warnings:** `0`
 
 ## Summary by Package
 
 | Package | Files |
 |---|---|
-| `extracted_ui_icons` | 8 |
+| `extracted_ui_icons` | 23 |
 | `local_mix_library` | 330 |
 | `project_blender_exports` | 7 |
 | `shapespark_low_poly_exterior_plants` | 94 |
@@ -17,12 +17,12 @@ Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:1
 
 | Category | Files |
 |---|---|
-| `buildings` | 31 |
+| `buildings` | 34 |
 | `characters` | 157 |
 | `documentation` | 2 |
 | `environment` | 122 |
 | `props` | 81 |
-| `review` | 8 |
+| `review` | 20 |
 | `textures` | 12 |
 | `ui` | 26 |
 
@@ -131,14 +131,29 @@ Generated from `asset_registry.json` (`v1`, processing `1.0.0`, `2026-12-25T06:1
 | `r01_tree_54bba5ea` | `assets/models/resources/R01_tree.glb` | `environment/trees` | `glb` | 80 | [2.6, 4.4, 2.6] | [] | `low_poly` |
 | `u01_9ad9eb66` | `assets/models/units/U01.glb` | `characters/villagers` | `glb` | 328 | [0.62, 1.75, 0.62] | ['Chop'] | `low_poly` |
 | `u02_guard_bd5bccda` | `assets/models/units/U02_guard.glb` | `characters/military` | `glb` | 168 | [0.666, 1.85, 0.59] | [] | `low_poly` |
+| `hall_3d5bdf71` | `assets/ui/icons/buildings/hall.png` | `buildings/town_halls` | `png` | None | [86, 62] | [] | `unclassified` |
+| `house_d841e052` | `assets/ui/icons/buildings/house.png` | `buildings/houses` | `png` | None | [84, 62] | [] | `unclassified` |
+| `yard_d9dc1d39` | `assets/ui/icons/buildings/yard.png` | `buildings/barracks` | `png` | None | [84, 62] | [] | `unclassified` |
 | `coins_83ca9dbc` | `assets/ui/icons/resources/coins.png` | `review/unclassified` | `png` | None | [55, 52] | [] | `unclassified` |
 | `food_apple_d3cc48f4` | `assets/ui/icons/resources/food_apple.png` | `review/unclassified` | `png` | None | [44, 52] | [] | `unclassified` |
 | `food_meat_02d66818` | `assets/ui/icons/resources/food_meat.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
 | `food_wheat_5c5345ad` | `assets/ui/icons/resources/food_wheat.png` | `review/unclassified` | `png` | None | [51, 52] | [] | `unclassified` |
 | `gold_1809f1ae` | `assets/ui/icons/resources/gold.png` | `review/unclassified` | `png` | None | [58, 52] | [] | `unclassified` |
 | `iron_c4a43981` | `assets/ui/icons/resources/iron.png` | `review/unclassified` | `png` | None | [45, 52] | [] | `unclassified` |
+| `population_f988dce8` | `assets/ui/icons/resources/population.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
 | `stone_0c474b0f` | `assets/ui/icons/resources/stone.png` | `review/unclassified` | `png` | None | [55, 52] | [] | `unclassified` |
 | `wood_logs_300a6302` | `assets/ui/icons/resources/wood_logs.png` | `review/unclassified` | `png` | None | [54, 52] | [] | `unclassified` |
+| `armor_2fb94e03` | `assets/ui/icons/ui/armor.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
+| `banner_blue_75c6e2fd` | `assets/ui/icons/ui/banner_blue.png` | `review/unclassified` | `png` | None | [52, 86] | [] | `unclassified` |
+| `gear_b289992e` | `assets/ui/icons/ui/gear.png` | `review/unclassified` | `png` | None | [51, 49] | [] | `unclassified` |
+| `load_9eedb040` | `assets/ui/icons/ui/load.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
+| `pause_0438971a` | `assets/ui/icons/ui/pause.png` | `review/unclassified` | `png` | None | [52, 49] | [] | `unclassified` |
+| `rally_7ac9eaf3` | `assets/ui/icons/ui/rally.png` | `review/unclassified` | `png` | None | [52, 52] | [] | `unclassified` |
+| `restart_5f1210e0` | `assets/ui/icons/ui/restart.png` | `review/unclassified` | `png` | None | [51, 49] | [] | `unclassified` |
+| `save_dfc21974` | `assets/ui/icons/ui/save.png` | `review/unclassified` | `png` | None | [51, 52] | [] | `unclassified` |
+| `scroll_b580709d` | `assets/ui/icons/ui/scroll.png` | `review/unclassified` | `png` | None | [60, 56] | [] | `unclassified` |
+| `guard_70739782` | `assets/ui/icons/units/guard.png` | `review/unclassified` | `png` | None | [65, 74] | [] | `unclassified` |
+| `worker_780174e9` | `assets/ui/icons/units/worker.png` | `review/unclassified` | `png` | None | [57, 74] | [] | `unclassified` |
 
 ## Inspected Blender Source Models (Read-Only, `--disable-autoexec`)
 

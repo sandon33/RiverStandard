@@ -1,7 +1,8 @@
 extends Control
 
-## Live Twin Fords minimap: draws land, river, both fords, player entities,
-## permitted visible enemies, and camera position marker.
+## Circular ornate gold-rimmed Twin Fords minimap matching the RTS HUD layout.
+## Draws clipped terrain, meandering river, both fords, forest blobs,
+## fog-filtered player/enemy blips, white camera viewport box, and double gold bezel.
 
 var _match: MatchController
 var _cam_rig: CameraRig
@@ -16,42 +17,91 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
+func _map_to_circle(wx: float, wz: float, map_w: float, map_h: float, center: Vector2, radius: float) -> Vector2:
+	var u := (wx / map_w) * 2.0 - 1.0
+	var v := (wz / map_h) * 2.0 - 1.0
+	return center + Vector2(u * radius, v * radius)
+
+
 func _draw() -> void:
 	var s := size
-	# Base grass background
-	draw_rect(Rect2(Vector2.ZERO, s), Color(0.42, 0.49, 0.32, 1.0))
-
-	if _match == null or _match.grid == null:
+	var center := s * 0.5
+	var radius := minf(s.x, s.y) * 0.5 - 5.0
+	if radius <= 8.0:
 		return
-	var map_w := float(_match.grid.width) * NavGrid.CELL_SIZE_M
-	var map_h := float(_match.grid.height) * NavGrid.CELL_SIZE_M
 
-	# River strip (cols 45..50 -> X 90..102 m)
-	var rx0 := (90.0 / map_w) * s.x
-	var rw := (12.0 / map_w) * s.x
-	draw_rect(Rect2(Vector2(rx0, 0), Vector2(rw, s.y)), Color(0.27, 0.43, 0.45, 1.0))
+	# Outer dark espresso bezel + soft shadow rim
+	draw_circle(center, radius + 5.0, Color(0.10, 0.07, 0.04, 0.96))
+	# Base rich forest-olive terrain disc
+	draw_circle(center, radius, Color(0.24, 0.32, 0.16, 1.0))
+	# Inner sunlit meadow clearing
+	draw_circle(center, radius * 0.72, Color(0.41, 0.49, 0.25, 1.0))
 
-	# Ford crossings
-	var fy_n0 := (48.0 / map_h) * s.y
-	var fh := (12.0 / map_h) * s.y
-	var fy_s0 := (132.0 / map_h) * s.y
-	draw_rect(Rect2(Vector2(rx0 - 1, fy_n0), Vector2(rw + 2, fh)), Color(0.76, 0.66, 0.46, 1.0))
-	draw_rect(Rect2(Vector2(rx0 - 1, fy_s0), Vector2(rw + 2, fh)), Color(0.76, 0.66, 0.46, 1.0))
+	if _match != null and _match.grid != null:
+		var map_w := float(_match.grid.width) * NavGrid.CELL_SIZE_M
+		var map_h := float(_match.grid.height) * NavGrid.CELL_SIZE_M
 
-	# Permitted entities only (fog-filtered via VisionSystem)
-	var perm := _match.vision.get_permitted_view(1, _match.state.entities, _match.state.tick)
-	for blip in perm["minimap_blips"]:
-		var cell: Vector2i = blip["cell"]
-		var px := (float(cell.x) / float(_match.grid.width)) * s.x
-		var py := (float(cell.y) / float(_match.grid.height)) * s.y
-		var oid := int(blip["owner_id"])
-		var col := Color(0.32, 0.56, 0.90) if oid == 1 else Color(0.82, 0.32, 0.25)
-		if bool(blip.get("stale", false)):
-			col.a = 0.55
-		draw_circle(Vector2(px, py), 3.0, col)
+		# Draw slight radial forest canopy texture clipped inside disc
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 2026
+		for _i in range(44):
+			var ang := rng.randf() * TAU
+			var dist := rng.randf_range(radius * 0.52, radius * 0.90)
+			var tp := center + Vector2(cos(ang), sin(ang)) * dist
+			draw_circle(tp, rng.randf_range(5.0, 9.5), Color(0.17, 0.25, 0.11, 0.72))
 
-	# Camera focus indicator
-	if _cam_rig != null:
-		var cx := clampf(_cam_rig.global_position.x / map_w, 0.0, 1.0) * s.x
-		var cy := clampf(_cam_rig.global_position.z / map_h, 0.0, 1.0) * s.y
-		draw_rect(Rect2(Vector2(cx - 10, cy - 8), Vector2(20, 16)), Color(0.95, 0.91, 0.82, 0.9), false, 1.5)
+		# River strip (cols 45..50 -> X 90..102 m) clipped cleanly to circle
+		var rx_norm := (96.0 / map_w) * 2.0 - 1.0
+		var rx := center.x + rx_norm * radius
+		var half_rw := (6.5 / map_w) * 2.0 * radius
+		var river_pts := PackedVector2Array()
+		var steps := 24
+		for i in range(steps + 1):
+			var t := float(i) / float(steps)
+			var y := lerpf(center.y - radius + 2.0, center.y + radius - 2.0, t)
+			var dy := y - center.y
+			var max_dx := sqrt(maxf(0.0, radius * radius - dy * dy))
+			var x_off := sin(t * PI * 2.0) * 4.0
+			river_pts.append(Vector2(clampf(rx + x_off - half_rw, center.x - max_dx, center.x + max_dx), y))
+		for i in range(steps, -1, -1):
+			var t := float(i) / float(steps)
+			var y := lerpf(center.y - radius + 2.0, center.y + radius - 2.0, t)
+			var dy := y - center.y
+			var max_dx := sqrt(maxf(0.0, radius * radius - dy * dy))
+			var x_off := sin(t * PI * 2.0) * 4.0
+			river_pts.append(Vector2(clampf(rx + x_off + half_rw, center.x - max_dx, center.x + max_dx), y))
+		draw_colored_polygon(river_pts, Color(0.24, 0.44, 0.56, 1.0))
+
+		# Two sandy ford crossings
+		for fz in [54.0, 138.0]:
+			var fp := _map_to_circle(96.0, fz, map_w, map_h, center, radius)
+			draw_rect(Rect2(fp - Vector2(half_rw + 3.0, 5.0), Vector2((half_rw + 3.0) * 2.0, 10.0)), Color(0.76, 0.65, 0.42, 1.0))
+
+		# Permitted entities only (fog-filtered via VisionSystem)
+		var perm := _match.vision.get_permitted_view(1, _match.state.entities, _match.state.tick)
+		for blip in perm["minimap_blips"]:
+			var cell: Vector2i = blip["cell"]
+			var bp := _map_to_circle(float(cell.x) * NavGrid.CELL_SIZE_M, float(cell.y) * NavGrid.CELL_SIZE_M, map_w, map_h, center, radius)
+			if bp.distance_to(center) > radius - 4.0:
+				continue
+			var oid := int(blip["owner_id"])
+			var col := Color(0.27, 0.56, 0.94) if oid == 1 else Color(0.86, 0.29, 0.22)
+			if bool(blip.get("stale", false)):
+				col.a = 0.55
+			var eid := int(blip.get("entity_id", -1))
+			var rec: Dictionary = _match.state.entities.get(eid, {})
+			if rec.get("def_id") == &"hall":
+				draw_rect(Rect2(bp - Vector2(4.5, 4.5), Vector2(9, 9)), col)
+				draw_rect(Rect2(bp - Vector2(4.5, 4.5), Vector2(9, 9)), Color(0.95, 0.90, 0.72), false, 1.0)
+			else:
+				draw_circle(bp, 2.8, col)
+
+		# Camera viewport indicator box
+		if _cam_rig != null:
+			var cp := _map_to_circle(_cam_rig.global_position.x, _cam_rig.global_position.z, map_w, map_h, center, radius)
+			var box_sz := Vector2(26.0, 20.0)
+			draw_rect(Rect2(cp - box_sz * 0.5, box_sz), Color(0.96, 0.93, 0.84, 0.92), false, 1.5)
+
+	# Double ornate antique gold rim
+	draw_arc(center, radius, 0.0, TAU, 96, Color(0.82, 0.68, 0.36, 1.0), 2.8, true)
+	draw_arc(center, radius + 3.2, 0.0, TAU, 96, Color(0.46, 0.36, 0.18, 0.95), 1.4, true)
