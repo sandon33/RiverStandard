@@ -2,6 +2,13 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.3 · 2026-12-25 · CC0 Shapespark Plants Integration
+
+- **Added**: Downloaded and installed free CC0 1.0 Public Domain **Shapespark Low-Poly Exterior Plants** (`addons/shapespark-low-poly-exterior-plants/`, Godot port by Malcolm Nixon) — trees, bushes, grass, and clover tufts.
+- **Updated**: Wired `tree-01-1`/`tree-02-1`/`tree-03-1`, `bush-02`, and decorative `grass-01`/`clover-01` tufts into `scripts/view/terrain_renderer.gd` (with fallback to `R01_tree.glb`).
+- **License**: Recorded full CC0 provenance, source URL, and path in `LICENSES.txt`.
+- **Verification**: Real D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** and refreshed screenshots visually inspected in `docs/evidence/phase_29/` and `phase_33/`.
+
 ## 0.2.2 · 2026-12-24 · Pause Menu, Settings & Recovery Roadmap Complete (P41–P48)
 
 - **Build**: Godot `4.8.stable.official.6b1d9928d` (D3D12 Forward+, RTX 3060 Ti).
@@ -264,3 +271,7 @@
 - Recorded the distinction between workspace version checks and local project verification.
 
 No game implementation, skill installation or production art is included. For future entries record build, affected task IDs, player-visible changes, migration notes and evidence.
+
+## 2026-12-24 - Opening scene pass
+
+Added meadow and courtyard shading, hall details, varied trees, softened fog, hidden enemy views, clearer stock and selection labels and stricter worker tutorial checks. Added opening and restore tests. Reopened incomplete save and release checks.

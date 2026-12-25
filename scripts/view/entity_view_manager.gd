@@ -67,6 +67,7 @@ func _process(_delta: float) -> void:
 		var rec: Dictionary = _match.state.entities[eid]
 		var view: Node3D = _views[eid]
 		view.position = rec.get("position", Vector3.ZERO)
+		view.visible = _visible_to_player(rec)
 		# Drive U01 Chop animation while gathering
 		if _anims.has(eid):
 			var ap: AnimationPlayer = _anims[eid]
@@ -76,6 +77,10 @@ func _process(_delta: float) -> void:
 					ap.play("Chop")
 			elif ap.is_playing():
 				ap.stop()
+
+
+func _visible_to_player(rec: Dictionary) -> bool:
+	return rec.get("owner_id") == 1 or _match.vision.is_cell_visible(1, rec["cell"])
 
 
 func _on_match_reset(_data) -> void:
@@ -123,9 +128,12 @@ func _ensure_entity_view(entity_id: int) -> void:
 	var root_n := Node3D.new()
 	root_n.name = "Entity_%d_%s" % [entity_id, String(def_id)]
 	root_n.position = rec.get("position", Vector3.ZERO)
+	root_n.visible = _visible_to_player(rec)
 
 	var model: Node3D = _instantiate_model(def_id)
 	root_n.add_child(model)
+	if def_id == &"hall" and _glb_hall != null:
+		_detail_hall(model, _mat_team1 if owner_id == 1 else _mat_team2)
 
 	# Cache AnimationPlayer for rigged U01 workers
 	var ap := _find_animation_player(model)
@@ -214,6 +222,43 @@ func _instantiate_model(def_id: StringName) -> Node3D:
 	ph.mesh = bm
 	ph.material_override = mat
 	return ph
+
+
+func _detail_hall(model: Node3D, dye: Material) -> void:
+	var roof := ShaderMaterial.new()
+	roof.shader = preload("res://shaders/hall_roof.gdshader")
+	for part in model.find_children("*", "MeshInstance3D", true, false):
+		for i in part.mesh.get_surface_count():
+			var mat: Material = part.mesh.surface_get_material(i)
+			if mat and mat.resource_name == "M_Reed":
+				part.set_surface_override_material(i, roof)
+	var timber := StandardMaterial3D.new()
+	timber.albedo_color = Color("#593b2a")
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color("#998269")
+	_hall_piece(model, Vector3(0, .23, 0), Vector3(8.2,.46,8.2), stone)
+	_hall_piece(model, Vector3(0, 3.08, 0), Vector3(8.7,.24,8.7), timber)
+	for x in [-3.9, -1.1, 1.1, 3.9]:
+		_hall_piece(model, Vector3(x,1.6,4), Vector3(.24,3.2,.28), timber)
+	for x in [-2.5, 2.5]:
+		_hall_piece(model, Vector3(x,1.87,4.04), Vector3(1.3,1.42,.14), timber)
+		_hall_piece(model, Vector3(x,1.87,4.13), Vector3(.2,1.42,.1), stone)
+		_hall_piece(model, Vector3(x,1.1,4.1), Vector3(1.6,.14,.35), stone)
+	_hall_piece(model, Vector3(0,1.3,4.1), Vector3(2,2.6,.28), timber)
+	_hall_piece(model, Vector3(0,2.65,4.5), Vector3(2.7,.22,1.3), dye)
+	_hall_piece(model, Vector3(0,.16,4.55), Vector3(2.7,.32,1.1), stone)
+	_hall_piece(model, Vector3(1,7.18,0), Vector3(2,1.24,.07), dye)
+	_hall_piece(model, Vector3(.55,7.18,0), Vector3(.19,1.25,.09), stone)
+
+
+func _hall_piece(parent: Node3D, pos: Vector3, size: Vector3, mat: Material) -> void:
+	var piece := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	piece.mesh = box
+	piece.material_override = mat
+	piece.position = pos
+	parent.add_child(piece)
 
 
 func _find_animation_player(node: Node) -> AnimationPlayer:

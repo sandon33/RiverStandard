@@ -23,3 +23,7 @@ These are open risks and decisions. No game defects have been reproduced.
 - **Note · No Godot-specific Agent Marketplace skills found** (2026-12-24): Marketplace search for `godot`/`blender` returned official `blender` plugin (MCP already live) and CAD/robotics plugins, with no dedicated Godot skill package. Existing local `blender-*` (5.2+/5.3) skills are already installed.
 
 Record severity, build, operating system, map seed, reproduction steps, expected behavior, observed behavior, frequency, attachment, owner and retest build. Treat data loss, repeatable crashes and unwinnable required missions as release blockers.
+
+## R10 - Release blocker, incomplete restore
+
+Windows Godot 4.8.stable.official.6b1d9928d seed 41. Run --headless --script tests/world_restore_test.gd. Capture starting state, train a worker, advance 600 ticks, apply snapshot. Expected 14 entities and views. Observed success with 16 of each (1/1). Avoid relying on quick load. P50 retest pending. See docs/quality_audit.md.

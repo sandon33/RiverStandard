@@ -25,3 +25,7 @@
 | P44 — Campaign & tutorial | **Complete (core)** | Live `TutorialTracker` prompts advance from real gameplay events (`01`→`02`→`03` screenshots) |
 | P45 — Multiplayer | **Verified (pilot)** | `ServerHost` pilot passes `qa20_network_test.gd` (full live lobby UI deferred) |
 | P46–P48 — Optimization, E2E QA & Release | **Complete** | `E2E TEST 01–TEST 12` passed on real D3D12 RTX 3060 Ti render; `QA-01/02/23/24` regressions passed |
+
+## 24 December 2026 correction
+
+P49 opening pass verified. P42 failed restore. P45 to P48 remain open pending independent acceptance evidence. See [audit](quality_audit.md).

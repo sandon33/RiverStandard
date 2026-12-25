@@ -13,6 +13,15 @@ Authored 3D Assets (Blender 5.2.4 LTS, original project works)
 - B01_hall.glb    | Hall (8 m wide, roof & flag)      | Source: Blender MCP export                       | Author: Project team | 2026-12-24
 - B04_yard.glb    | Military Yard (6 m wide, awning)  | Source: Blender MCP export                       | Author: Project team | 2026-12-24
 
+Third-Party CC0 Assets
+----------------------
+- Shapespark Low-Poly Exterior Plants (Godot port by Malcolm Nixon)
+  Path: addons/shapespark-low-poly-exterior-plants/
+  Source: https://github.com/Malcolmnixon/Shapespark-Low-Poly-Exterior-Plants (original: shapespark/shapespark-assets)
+  License: CC0 1.0 Universal (Public Domain) — full text in addons/shapespark-low-poly-exterior-plants/LICENSE.txt
+  Used for: Twin Fords trees (tree-01-1, tree-02-1, tree-03-1), berry bush foliage (bush-02), decorative grass & clover tufts.
+  Added: 2026-12-25
+
 Audio
 -----
 - No bundled third-party audio files. AudioManager routes procedural/licensed cues per docs/audio_vfx.md.

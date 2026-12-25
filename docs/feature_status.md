@@ -18,5 +18,5 @@
 | HUD & minimap | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
 | 3D GLB assets (`U01`/`U02`/`B01`/`B02`/`B03`/`B04`/`R01`) | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
 | Audio & adaptive music | Yes | Yes | Yes | **Yes** | N/A (mute UI verified) | **Yes** | **Yes** | Core Verified |
-| Save / load / replay | Yes | Yes | Yes | **Yes** | N/A | **Yes** | **Yes** | **Yes** |
+| Save / load / replay | Yes | Partial | Partial | Partial | Pending | Failed | Failed | No |
 | Victory / defeat result | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |

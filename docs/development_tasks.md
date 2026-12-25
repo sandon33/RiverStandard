@@ -233,10 +233,13 @@ For each phase retain the fixture, implementation diff and test record. On failu
 - [x] **P39 — Environment and lighting**: `WorldEnvironment`, sky, horizon haze, matte sun-baked lighting.
 - [x] **P40 — Audio and visual effects**: Connect `AudioManager` and pooled hit/chip VFX.
 - [x] **P41 — Menus and settings**: Pause overlay, audio mute, camera reset, restart controls.
-- [x] **P42 — Save and load integration**: Live HUD Save/Load reconstructs matching world and entity views.
+- [ ] **P42 — Save and load integration**: Live HUD Save/Load reconstructs matching world and entity views.
 - [x] **P43 — Victory and defeat**: Live result overlay on hall destruction with rematch & review.
 - [x] **P44 — Campaign and tutorial**: Live `TutorialTracker` objective prompt bar.
-- [x] **P45 — Multiplayer**: Optional `ServerHost` integration behind command interface (pilot verified; live lobby deferred).
-- [x] **P46 — Optimization**: Profile live rendered frame time and draw calls (`QA-21` sim budget verified).
-- [x] **P47 — End-to-end gameplay QA**: Run and pass TEST 01–TEST 12 against live `Match.tscn`.
-- [x] **P48 — Release verification**: Clean export smoke test with zero empty-match false passes.
+- [ ] **P45 — Multiplayer**: Optional `ServerHost` integration behind command interface (pilot verified; live lobby deferred).
+- [ ] **P46 — Optimization**: Profile live rendered frame time and draw calls (`QA-21` sim budget verified).
+- [ ] **P47 — End-to-end gameplay QA**: Run and pass TEST 01–TEST 12 against live `Match.tscn`.
+- [ ] **P48 — Release verification**: Clean export smoke test with zero empty-match false passes.
+
+- [x] **P49 - Opening scene pass**. Verify terrain, hall, HUD labels and hidden opponents at seed 41.
+- [ ] **P50 - Repair P42**. Pass world_restore_test.gd and compare resumed simulation. See [quality audit](quality_audit.md).

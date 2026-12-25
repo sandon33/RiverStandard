@@ -83,7 +83,7 @@ func _process(_delta: float) -> void:
 	var pop_u := _match.production.get_pop_used(1)
 	var pop_c := _match.production.get_pop_cap(1)
 	if stocks_label != null:
-		stocks_label.text = "F %d   W %d   S %d   G %d   Pop %d/%d" % [f, w, s, g, pop_u, pop_c]
+		stocks_label.text = "Food %d   Wood %d   Stone %d   Gold %d   Pop %d/%d" % [f, w, s, g, pop_u, pop_c]
 
 	if age_label != null:
 		var total_s := int(_match.state.sim_time_s)
@@ -133,9 +133,20 @@ func _on_pause_pressed() -> void:
 
 func _on_selection_changed(ids: Array[int]) -> void:
 	if selection_label != null:
-		selection_label.text = "Selected: %d" % ids.size()
+		selection_label.text = "No selection" if ids.is_empty() else "Selected: %d" % ids.size()
+		if ids.size() == 1 and _match != null:
+			var entity: Dictionary = _match.state.entities.get(ids[0], {})
+			selection_label.text = String(entity.get("def_id", "Unit")).capitalize()
 	if not ids.is_empty() and _match != null:
-		_match.tutorial.record_event(&"idle_worker_selected")
+		for id in ids:
+			var rec: Dictionary = _match.state.entities.get(id, {})
+			if rec.get("def_id") != &"worker" or rec.get("owner_id") != 1:
+				continue
+			var worker: Dictionary = _match.economy.workers.get(id, {})
+			var stationary := bool(_match.movement.get_unit_state(id).get("arrived", true))
+			if stationary and worker.get("state") == EconomySystem.WorkerState.IDLE:
+				_match.tutorial.record_event(&"idle_worker_selected")
+				break
 
 
 func _on_drag_rect_changed(rect: Rect2, active: bool) -> void:

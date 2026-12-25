@@ -43,9 +43,11 @@ func rebuild(data: Dictionary) -> void:
 	pmesh.size = Vector2(map_w, map_h)
 	ground.mesh = pmesh
 	ground.position = Vector3(map_w * 0.5, -0.02, map_h * 0.5)
-	var gmat := StandardMaterial3D.new()
-	gmat.albedo_color = Color(0.45, 0.52, 0.34, 1.0)
-	gmat.roughness = 0.96
+	var gmat := ShaderMaterial.new()
+	gmat.shader = preload("res://shaders/meadow.gdshader")
+	for side in ["west", "east"]:
+		var center := grid.cell_to_world(data["hall_" + side])
+		gmat.set_shader_parameter(side, Vector2(center.x, center.z))
 	ground.material_override = gmat
 	_built_root.add_child(ground)
 
@@ -108,7 +110,19 @@ func rebuild(data: Dictionary) -> void:
 	_built_root.add_child(res_container)
 
 	var idx := 0
+	var tree_variants: Array[PackedScene] = []
+	for tp in [
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-01-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-02-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-03-1-mesh.tscn",
+	]:
+		var s := load(tp) as PackedScene
+		if s != null:
+			tree_variants.append(s)
 	var tree_glb := load("res://assets/models/resources/R01_tree.glb") as PackedScene
+	var bush_scene := load("res://addons/shapespark-low-poly-exterior-plants/meshes/bush-02-mesh.tscn") as PackedScene
+	var grass_scene := load("res://addons/shapespark-low-poly-exterior-plants/meshes/grass-01-mesh.tscn") as PackedScene
+	var clover_scene := load("res://addons/shapespark-low-poly-exterior-plants/meshes/clover-01-mesh.tscn") as PackedScene
 	for r in data.get("resources", []):
 		var kind: StringName = r["kind"]
 		var cell: Vector2i = r["cell"]
@@ -116,10 +130,16 @@ func rebuild(data: Dictionary) -> void:
 		var node := Node3D.new()
 		node.name = "Res_%s_%d" % [String(kind), idx]
 		node.position = wpos
-		node.set_meta("placeholder", kind != &"wood" or tree_glb == null)
+		node.set_meta("placeholder", kind == &"stone" or kind == &"gold")
 
 		if kind == &"wood":
-			if tree_glb != null:
+			node.rotation.y = float(idx) * 2.4
+			node.scale = Vector3.ONE * (0.89 + 0.07 * (idx % 6))
+			if not tree_variants.is_empty():
+				var tv := tree_variants[idx % tree_variants.size()].instantiate() as Node3D
+				tv.scale = Vector3(0.65, 0.65, 0.65)
+				node.add_child(tv)
+			elif tree_glb != null:
 				node.add_child(tree_glb.instantiate())
 			else:
 				var trunk := MeshInstance3D.new()
@@ -131,10 +151,16 @@ func rebuild(data: Dictionary) -> void:
 				crown.mesh = cm; crown.position = Vector3(0, 2.7, 0); crown.material_override = mat_leaf
 				node.add_child(crown)
 		elif kind == &"food":
-			var bush := MeshInstance3D.new()
-			var bm := SphereMesh.new(); bm.radius = 0.72; bm.height = 1.0
-			bush.mesh = bm; bush.position = Vector3(0, 0.45, 0); bush.material_override = mat_bush
-			node.add_child(bush)
+			if bush_scene != null:
+				var bv := bush_scene.instantiate() as Node3D
+				bv.scale = Vector3(0.9, 0.9, 0.9)
+				bv.rotation_degrees = Vector3(0, float((idx * 41) % 360), 0)
+				node.add_child(bv)
+			else:
+				var bush := MeshInstance3D.new()
+				var bm := SphereMesh.new(); bm.radius = 0.72; bm.height = 1.0
+				bush.mesh = bm; bush.position = Vector3(0, 0.45, 0); bush.material_override = mat_bush
+				node.add_child(bush)
 			for off in [Vector3(0.32, 0.75, 0.22), Vector3(-0.28, 0.68, -0.25), Vector3(0.05, 0.85, -0.18)]:
 				var dot := MeshInstance3D.new()
 				var dm := SphereMesh.new(); dm.radius = 0.13; dm.height = 0.26
@@ -153,3 +179,27 @@ func rebuild(data: Dictionary) -> void:
 
 		res_container.add_child(node)
 		idx += 1
+
+	# 6. Scatter subtle non-blocking grass & clover tufts around home clearings (CC0 Shapespark)
+	if grass_scene != null or clover_scene != null:
+		var flora_rng := RandomNumberGenerator.new()
+		flora_rng.seed = int(data.get("seed", 41)) + 901
+		var flora_root := Node3D.new()
+		flora_root.name = "DecorativeFlora"
+		_built_root.add_child(flora_root)
+		var bank_centers: Array[Vector3] = [Vector3(33.0, 0.0, 97.0), Vector3(161.0, 0.0, 97.0)]
+		for bank_center in bank_centers:
+			for fi in range(28):
+				var fx: float = bank_center.x + flora_rng.randf_range(-18.0, 18.0)
+				var fz: float = bank_center.z + flora_rng.randf_range(-18.0, 18.0)
+				if absf(fx - bank_center.x) < 6.0 and absf(fz - bank_center.z) < 6.0:
+					continue
+				var pick := grass_scene if (fi % 2 == 0 and grass_scene != null) else clover_scene
+				if pick == null:
+					continue
+				var tuft := pick.instantiate() as Node3D
+				tuft.position = Vector3(fx, 0.0, fz)
+				tuft.rotation_degrees = Vector3(0, flora_rng.randf_range(0.0, 360.0), 0)
+				var sc := flora_rng.randf_range(0.55, 0.95)
+				tuft.scale = Vector3(sc, sc, sc)
+				flora_root.add_child(tuft)
