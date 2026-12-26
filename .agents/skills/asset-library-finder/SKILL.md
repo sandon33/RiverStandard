@@ -1,13 +1,13 @@
 ---
 name: asset-library-finder
-description: Find, sort/ingest, audit, and source free online 3D game assets, textures, icons, and engine packages in the 3D Asset Library (`e:\WORK\GAME\3d Asset Library`). Supports Mode A (Find Asset via catalog), Mode B (Sort & Ingest new files including .zip/.7z extraction and icon PNG processing), Mode C (Audit & Sync Catalog ONLY without moving or modifying any asset files), and Mode D (Search Online for Free Licensed Assets, download, sort into the right folder, and update the catalog).
+description: Find, sort/ingest, audit, and source free online 3D game assets, textures, icons, and engine packages in the project root (`e:\WORK\GAME\Vasu\vasu`). Supports Mode A (Find Asset via catalog), Mode B (Sort & Ingest new files including .zip/.7z extraction and icon PNG processing), Mode C (Audit & Sync Catalog ONLY without moving or modifying any asset files), and Mode D (Search Online for Free Licensed Assets, download, sort into the right folder, and update the catalog).
 ---
 
 # Asset Library Finder, Sorter & Auditor
 
 Always read `references/taxonomy_and_rules.md` before sorting or auditing.
 
-**Default library root:** `e:\WORK\GAME\3d Asset Library`
+**Default library root:** `e:\WORK\GAME\Vasu\vasu`
 
 ## Mode A — Find Asset (Read-Only Search)
 
@@ -42,7 +42,7 @@ Use when the user manually added, moved, renamed, or deleted assets and asks to 
 
 1. Run:
    ```powershell
-   python ".agents/skills/asset-library-finder/scripts/audit_catalog.py" --root "e:\WORK\GAME\3d Asset Library"
+   python ".agents/skills/asset-library-finder/scripts/audit_catalog.py" --root "e:\WORK\GAME\Vasu\vasu"
    ```
 2. This ONLY updates:
    - `_catalog/assets_catalog.json`
