@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.4.6 · 2026-12-26 · Continuous Village Settler Migration Up to Max Pop Cap
+
+- **Continuous settler migration (`scripts/sim/match.gd`)**: Once a House is placed, `_settler_migration_active` triggers `_step_settler_migration()` every `4.0 s` to queue settlers one by one from the Town Hall (each taking `1.5 s` and walking straight to the gather-point flag) until population reaches the full housing cap (e.g. `15/15`, or higher as more houses are built). Resets cleanly on restart so matches still start calmly at `6/10`.
+- **Live HUD migration banner (`scripts/view/runtime_hud.gd`)**: Connected `_match.hud_message` to `_show_status` so players see `"Settler moving to the village... (X/15)"` as each settler arrives.
+- **Verified**: `tests/hud_buttons_test.gd` (**PASS**) and live D3D12 `tests/e2e_playable_test.gd` (**PASS: E2E TEST 01–TEST 12**, `1920×1009`); visually inspected `docs/evidence/phase_33/03_house_and_new_worker.png` (`"Settler moving to the village... (15/15)"`, `11/15` climbing toward `15/15`, settlers gathering at the flag).
+
 ## 0.4.5 · 2026-12-26 · AoE-Style Gather Point (Rally Flag) & House Settler Auto-Spawn
 
 - **Gather point system & 3D waving flag (`scripts/sim/match.gd`)**:

@@ -46,6 +46,10 @@ var _scout_targets: Array[Vector2i] = []
 var _rally_flags: Dictionary = {} # owner_id -> Node3D
 var _rally_pennants: Dictionary = {} # owner_id -> Node3D
 var _rally_anim_t: float = 0.0
+var _settler_migration_active: bool = false
+var _settler_migration_timer_s: float = 0.0
+
+const SETTLER_MIGRATION_INTERVAL_S: float = 4.0
 
 
 func _ready() -> void:
@@ -84,6 +88,8 @@ func start_match(match_seed: int = DEFAULT_SEED) -> void:
 	paused = false
 	_next_group_id = 1
 	_next_building_id = 9000
+	_settler_migration_active = false
+	_settler_migration_timer_s = 0.0
 	commands.clear()
 	movement.clear()
 	territory.clear()
@@ -381,6 +387,10 @@ func step_tick() -> void:
 			if bool(upd["finished"]):
 				_on_building_finished(bid, upd)
 
+	# 4b. Continuous village settler migration after a house is placed (fills up to pop_cap one by one)
+	if _settler_migration_active:
+		_step_settler_migration(1, FIXED_DT_S)
+
 	# 5. Step unit production queues
 	var spawned := production.step(FIXED_DT_S, grid, state)
 	for ev in spawned:
@@ -469,10 +479,31 @@ func issue_build(owner_id: int, building_id: StringName, origin_cell: Vector2i) 
 	vision.register_observer(bid, owner_id, center_cell, _building_sight_m(building_id))
 	if owner_id == 1 and building_id == &"house":
 		tutorial.record_event(&"house_placed")
+		_settler_migration_active = true
+		_settler_migration_timer_s = SETTLER_MIGRATION_INTERVAL_S
 		_enqueue_house_settler(owner_id)
 	hud_message.emit("Placed %s foundation" % String(building_id))
 	entity_spawned.emit(bid)
 	return {"placed": true, "building_id": bid, "cell": origin_cell}
+
+
+func _step_settler_migration(owner_id: int, dt_s: float) -> void:
+	if not hall_ids.has(owner_id):
+		return
+	var hid: int = int(hall_ids[owner_id])
+	if not production.producers.has(hid):
+		return
+	var cur_used := production.get_pop_used(owner_id)
+	var cur_res := production.get_pop_reserved(owner_id)
+	var cur_cap := production.get_pop_cap(owner_id)
+	if cur_used + cur_res >= cur_cap:
+		return
+	_settler_migration_timer_s -= dt_s
+	if _settler_migration_timer_s <= 0.0:
+		var q: Array = production.producers[hid]["queue"]
+		if q.size() < ProductionSystem.MAX_QUEUE_SLOTS:
+			_enqueue_house_settler(owner_id)
+		_settler_migration_timer_s = SETTLER_MIGRATION_INTERVAL_S
 
 
 func _enqueue_house_settler(owner_id: int) -> void:
@@ -486,12 +517,11 @@ func _enqueue_house_settler(owner_id: int) -> void:
 	if q.size() >= ProductionSystem.MAX_QUEUE_SLOTS:
 		return
 	var worker_def := definitions.get_unit(&"worker")
-	# Ensure a free pop slot is available for the house's incoming settler
 	var cur_used := production.get_pop_used(owner_id)
 	var cur_res := production.get_pop_reserved(owner_id)
 	var cur_cap := production.get_pop_cap(owner_id)
 	if cur_used + cur_res >= cur_cap:
-		production.set_player_pop(owner_id, cur_used, cur_cap + worker_def.pop_cost)
+		return
 	production.pop_reserved[owner_id] = cur_res + worker_def.pop_cost
 	q.append({
 		"unit_id": &"worker",
@@ -502,7 +532,7 @@ func _enqueue_house_settler(owner_id: int) -> void:
 		"ready_to_spawn": false,
 		"speed_mps": worker_def.speed_mps,
 	})
-	hud_message.emit("House placed — settler spawning from Town Hall!")
+	hud_message.emit("Settler moving to the village... (%d/%d)" % [cur_used + cur_res + 1, cur_cap])
 
 
 func _send_unit_to_rally(entity_id: int, owner_id: int, def_id: StringName) -> void:

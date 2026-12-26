@@ -4,6 +4,8 @@
 
 ## Current handoff
 
+Update `0.4.6` verified on 2026-12-26: after placing a House, settlers now migrate continuously from the Town Hall one by one every `4.0 s` (`_step_settler_migration()` in `scripts/sim/match.gd`) until population hits max housing cap (`15/15`, or higher with more houses), walking straight to the gather-point flag. Connected `hud_message` in `scripts/view/runtime_hud.gd` to show `"Settler moving to the village... (X/15)"`. Visually verified in live D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`, `docs/evidence/phase_33/03_house_and_new_worker.png`) and `tests/hud_buttons_test.gd` (**PASS**).
+
 Update `0.4.5` verified on 2026-12-26: added AoE-style **gather point (rally flag)** system (`RallyFlag_1` 3D waving blue flag, `RallyBtn` HUD flag icon in `scenes/Match.tscn`, `pending_rally_mode` + Hall right-click shortcut in `scripts/input.gd`), defaulted the gather point to the campfire on **start and restart**, and auto-queued a settler from the Town Hall whenever a **House** is placed (`_enqueue_house_settler()`). Verified via `tests/hud_buttons_test.gd` (**PASS**) and live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009`, `docs/evidence/phase_33/03_house_and_new_worker.png`).
 
 Update `0.4.4` verified on 2026-12-26: enlarged illuminated/vision radius across all buildings (`hall` `30 m`, `tower` `26 m`, `yard`/`stable`/`workshop`/`depot` `22 m`, `house`/`plot` `18 m`) and units (`worker` `14 m`, `guard` `16 m`, `bow`/`rider` `20 m`, `ram` `12 m`). Visually verified in live D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`, `docs/evidence/phase_33/03_house_and_new_worker.png`).

@@ -60,6 +60,7 @@ func _ready() -> void:
 		_on_selection_changed(_match_input.selected_ids)
 	if _match != null:
 		_match.match_ended.connect(_on_match_ended)
+		_match.hud_message.connect(_show_status)
 		_match.match_restarted.connect(func(_s):
 			if result_banner: result_banner.visible = false
 			if pause_overlay: pause_overlay.visible = false
