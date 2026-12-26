@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.7 · 2026-12-26 · Calm Standing Idle Pose (Narrow Stance & Arms at Sides)
+
+- **Root cause fixed**: Measured `AnimationLibrary_Godot_Standard.glb`'s raw Idle clips (`Idle`, `Idle_Talking`, `Idle_Torch`, `Sword_Idle`) — all had a wide `0.532 m` foot spread (vs `0.178 m` neutral `A_TPose`) and lifted arms (`0.668 m` hand spread).
+- **Fix**: Updated `tools/retarget_ual.gd` specifically for the `Idle` clip (leaving `Walk`, `Jog_Fwd`, `Sprint`, `Jump`, `Interact`, `Sword_Attack`, `Hit_Chest`, and `Death01` untouched):
+  - Calmed legs (`DEF-thigh/shin/foot`) to natural shoulder-width stance (`slerp 0.14`).
+  - Dropped horizontal upper arms straight down toward `-Y` (`Quaternion(from_dir, want_down)` with subtle breathing) and kept forearms/hands straight at rest relative to upper arm (zero lifted hands, zero bent elbows).
+- **Visually verified close-up in D3D12**: All 5 villager rigs stand straight, calm, feet shoulder-width together, arms relaxed right beside thighs.
+- **Verified**: `tests/anim_verify_test.gd` (**46/46 PASS**) and live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009`).
+
 ## 0.3.6 · 2026-12-26 · Smooth 20 Hz→60+ FPS Worker Interpolation & Calibrated Walk Speed
 
 - **Root cause fixed**: On 60+ FPS frames where a 20 Hz simulation tick fired, instantaneous speed spiked (`0.15 m / 0.016 s = 9.4 m/s`), falsely triggering `Jog_Fwd` (Run) instead of `Walk`, while `view.position = next_pos` snapped directly with zero interpolation.

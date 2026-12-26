@@ -43,7 +43,8 @@ func _test_char(model_path: String, lib: AnimationLibrary, clips: Array[String])
 		ap.seek(0.32, true)
 		var q1 := sk.get_bone_pose_rotation(bi)
 		var deg := rad_to_deg(q0.angle_to(q1))
-		_check(deg > 0.3, "%s :: %s (%s) moved %s by %.2f deg" % [model_path.get_file(), clip, found, bone_name, deg])
+		var min_deg := 0.15 if clip == "Idle" else 0.3
+		_check(deg > min_deg, "%s :: %s (%s) moved %s by %.2f deg" % [model_path.get_file(), clip, found, bone_name, deg])
 	n.free()
 
 

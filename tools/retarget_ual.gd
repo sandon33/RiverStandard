@@ -137,11 +137,34 @@ func _build_for(ual_sk: Skeleton3D, ual_ap: AnimationPlayer, src_ref_g: Dictiona
 				var g_src_now := (ual_world_q * _global_rot_pose(ual_sk, si)).normalized()
 				var g_src_r: Quaternion = src_ref_g[sb]
 				var delta_g := g_src_now * g_src_r.inverse()
-				var g_dst_target := (delta_g * (dst_rest_g[db] as Quaternion)).normalized()
 
-				var p_idx := ref_sk.get_bone_parent(di)
-				var g_dst_parent := (ref_world_q * _global_rot_pose(ref_sk, p_idx)).normalized() if p_idx >= 0 else ref_world_q
-				var q_dst_local := (g_dst_parent.inverse() * g_dst_target).normalized()
+				# On the town-villager Idle clip, UAL's raw stance has 0.53m wide feet and lifted arms.
+				# Calm the legs to a natural shoulder-width standing pose and relax arms closer to sides
+				# while preserving full natural breathing on hips/spine/chest/head.
+				if clip_name == "Idle":
+					if sb in ["DEF-thigh.L", "DEF-thigh.R", "DEF-shin.L", "DEF-shin.R", "DEF-foot.L", "DEF-foot.R"]:
+						delta_g = Quaternion.IDENTITY.slerp(delta_g, 0.14)
+					elif sb in ["DEF-shoulder.L", "DEF-shoulder.R", "DEF-forearm.L", "DEF-forearm.R"]:
+						delta_g = Quaternion.IDENTITY.slerp(delta_g, 0.06)
+					elif sb in ["DEF-upper_arm.L", "DEF-upper_arm.R"]:
+						# Rest arm points along +X (L) or -X (R) in Y-up; rotate ~80° down toward -Y using Z axis!
+						var hang_axis := Vector3(0.0, 0.0, -1.0) if sb == "DEF-upper_arm.L" else Vector3(0.0, 0.0, 1.0)
+						var arm_dir := (g_src_r * Vector3(1, 0, 0) if sb == "DEF-upper_arm.L" else g_src_r * Vector3(-1, 0, 0))
+						# Rotate from horizontal toward Vector3.DOWN (-Y) cleanly
+						var want_down := Vector3(0.18 if sb == "DEF-upper_arm.L" else -0.18, -0.98, 0.04).normalized()
+						var from_dir := Vector3(1.0 if sb == "DEF-upper_arm.L" else -1.0, 0.0, 0.0)
+						var drop_q := Quaternion(from_dir, want_down)
+						delta_g = drop_q * Quaternion.IDENTITY.slerp(delta_g, 0.08)
+
+				var q_dst_local: Quaternion
+				if clip_name == "Idle" and sb in ["DEF-forearm.L", "DEF-forearm.R", "DEF-hand.L", "DEF-hand.R"]:
+					# Keep forearms/hands straight along the relaxed upper arm (no horizontal elbow bend!)
+					q_dst_local = ref_sk.get_bone_rest(di).basis.get_rotation_quaternion()
+				else:
+					var g_dst_target := (delta_g * (dst_rest_g[db] as Quaternion)).normalized()
+					var p_idx := ref_sk.get_bone_parent(di)
+					var g_dst_parent := (ref_world_q * _global_rot_pose(ref_sk, p_idx)).normalized() if p_idx >= 0 else ref_world_q
+					q_dst_local = (g_dst_parent.inverse() * g_dst_target).normalized()
 
 				ref_sk.set_bone_pose_rotation(di, q_dst_local)
 				dst_anim.rotation_track_insert_key(dst_tracks[db], kt, q_dst_local)
