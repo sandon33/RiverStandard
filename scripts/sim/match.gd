@@ -353,13 +353,13 @@ func issue_build(owner_id: int, building_id: StringName, origin_cell: Vector2i) 
 static func _building_sight_m(building_id: StringName) -> float:
 	match building_id:
 		&"hall":
-			return 16.0
+			return 30.0
 		&"tower":
-			return 16.0
+			return 26.0
 		&"yard", &"stable", &"workshop", &"depot":
-			return 12.0
+			return 22.0
 		_:
-			return 10.0
+			return 18.0
 
 
 func find_source_near(world_pos: Vector3, radius_m: float = 2.6) -> int:

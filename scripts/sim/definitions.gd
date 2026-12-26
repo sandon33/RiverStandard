@@ -14,11 +14,11 @@ func load_defaults() -> void:
 	_buildings = {}
 	_locked = false
 
-	_register_unit(_make_unit(&"worker", 40, 0, 3, 2.0, 1.0, 2.2, 8.0, 20.0, 1, {"food": 50}, {}))
-	_register_unit(_make_unit(&"guard", 90, 2, 9, 1.5, 1.8, 3.0, 10.0, 24.0, 1, {"food": 60, "wood": 20}, {"rider": 8}))
-	_register_unit(_make_unit(&"bow", 50, 0, 7, 2.0, 12.0, 3.2, 14.0, 28.0, 1, {"food": 40, "wood": 40}, {"guard": 3}))
-	_register_unit(_make_unit(&"rider", 115, 2, 12, 1.5, 1.5, 5.0, 14.0, 35.0, 1, {"food": 90, "gold": 30}, {"bow": 5}))
-	_register_unit(_make_unit(&"ram", 220, 5, 8, 3.0, 2.0, 1.6, 8.0, 50.0, 3, {"wood": 140, "gold": 60}, {"structure": 42}))
+	_register_unit(_make_unit(&"worker", 40, 0, 3, 2.0, 1.0, 2.2, 14.0, 20.0, 1, {"food": 50}, {}))
+	_register_unit(_make_unit(&"guard", 90, 2, 9, 1.5, 1.8, 3.0, 16.0, 24.0, 1, {"food": 60, "wood": 20}, {"rider": 8}))
+	_register_unit(_make_unit(&"bow", 50, 0, 7, 2.0, 12.0, 3.2, 20.0, 28.0, 1, {"food": 40, "wood": 40}, {"guard": 3}))
+	_register_unit(_make_unit(&"rider", 115, 2, 12, 1.5, 1.5, 5.0, 20.0, 35.0, 1, {"food": 90, "gold": 30}, {"bow": 5}))
+	_register_unit(_make_unit(&"ram", 220, 5, 8, 3.0, 2.0, 1.6, 12.0, 50.0, 3, {"wood": 140, "gold": 60}, {"structure": 42}))
 
 	_register_building(_make_building(&"hall", Vector2i(4, 4), 1200, 3, 0.0, {}, 10, [&"worker"], &"", true))
 	_register_building(_make_building(&"house", Vector2i(2, 2), 250, 1, 20.0, {"wood": 40}, 5, [], &"hall", false))

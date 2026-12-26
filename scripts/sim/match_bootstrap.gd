@@ -69,7 +69,7 @@ static func setup_mirrored_match(
 		eco.register_depot(hid, oid, exit_world)
 		prod.register_producer(hid, oid, h_origin, hall_def.footprint, [&"worker"], exit_cell)
 		combat.register_structure(hid, oid, hall_def, hall_world, true)
-		vis.register_observer(hid, oid, h_center, 16.0)
+		vis.register_observer(hid, oid, h_center, 30.0)
 
 		# Spawn all starting workers right outside the City Hall gate (they gather around campfire on start)
 		var gate_dir := 1.0 if oid == 1 else -1.0

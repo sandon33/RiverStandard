@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.4.4 · 2026-12-26 · Enlarged Vision / Illuminated Radius
+
+- **Larger building vision radii (`scripts/sim/match_bootstrap.gd`, `scripts/sim/match.gd`)**: Increased Town Hall sight from `16 m` → `30 m`, Watch Tower `16 m` → `26 m`, Yard/Stable/Workshop/Depot `12 m` → `22 m`, and House/Plot `10 m` → `18 m`.
+- **Larger unit vision radii (`scripts/sim/definitions.gd`)**: Increased Worker `8 m` → `14 m`, Guard `10 m` → `16 m`, Bow/Rider `14 m` → `20 m`, Ram `8 m` → `12 m`.
+- **Verified**: Live D3D12 `tests/e2e_playable_test.gd` (**PASS: E2E TEST 01–TEST 12**, `1920×1009`); visually inspected `docs/evidence/phase_33/03_house_and_new_worker.png` — wide, bright illuminated area across the settlement and placed House.
+
 ## 0.4.3 · 2026-12-26 · Reveal Fog of War Around Newly Placed Buildings
 
 - **Vision registration on build (`scripts/sim/match.gd`)**: `issue_build()` now calls `vision.register_observer(bid, owner_id, center_cell, _building_sight_m(building_id))` (`16 m` hall/tower, `12 m` yard/stable/workshop/depot, `10 m` house/plot) so newly placed buildings immediately clear the dark fog-of-war around them. Destroyed buildings already clear their observer in `_remove_entity()`.
