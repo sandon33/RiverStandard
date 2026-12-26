@@ -29,6 +29,22 @@ Third-Party CC0 Assets
   Exported to: assets/models/buildings/B01_hall_new.glb (scaled to 8.4 m footprint, Y-up)
   Added: 2026-12-25
 
+- KayKit Medieval Hexagon Pack 1.0 (Buildings, Environment, Resources & Tiles)
+  Paths: assets/models/buildings/kaykit_medieval/, assets/models/resources/kaykit_medieval_env/
+  Author: Kay Lousberg
+  Source: https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0
+  License: CC0 1.0 Universal (Public Domain) — no attribution required
+  Count: 93 buildings (4 team colors + neutral) + 128 environment/decoration/tile glTF assets
+  Added: 2026-12-26
+
+- KayKit Character Pack: Adventurers 1.0 (Weapons, Shields & Props)
+  Path: assets/models/units/kaykit_adventurers/
+  Author: Kay Lousberg
+  Source: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0
+  License: CC0 1.0 Universal (Public Domain) — no attribution required
+  Count: 32 glTF weapon/shield/prop assets
+  Added: 2026-12-26
+
 Audio
 -----
 - No bundled third-party audio files. AudioManager routes procedural/licensed cues per docs/audio_vfx.md.

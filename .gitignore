@@ -4,3 +4,8 @@
 
 # Raw unextracted third-party asset library (1.99 GB, kept local only)
 /assets/mix/
+
+# Local asset ingestion workspace (archives & staging kept on disk, not in git)
+/_inbox/
+/_staging/
+/_review/

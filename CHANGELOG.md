@@ -2,6 +2,16 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.8 · 2026-12-26 · Fresh CC0 Medieval RTS Asset Packs (KayKit)
+
+- **Installed skill**: Added `asset-library-finder` under `.agents/skills/asset-library-finder/` with root set to `e:\WORK\GAME\Vasu\vasu` and all 7 reusable agent actions/prompts.
+- **Downloaded & sorted (Mode D, CC0 1.0 Public Domain, zero attribution required)**:
+  - `assets/models/buildings/kaykit_medieval/` — **93** glTF medieval buildings (blue, red, green, yellow, neutral: Castle/Hall, Houses, Barracks/Yard, Archery Range, Blacksmith, Lumbermill, Market, Mine, Tavern, Church, Watermill, Windmill, Well, Towers, Walls, Scaffolding/Stages).
+  - `assets/models/resources/kaykit_medieval_env/` — **128** glTF environment/resource/tile props (trees, hills, rocks, bridges, roads, fences, clouds).
+  - `assets/models/units/kaykit_adventurers/` — **32** glTF medieval weapons, shields, and props (`source_info.json` + `LICENSE.txt` preserved in each bundle).
+- **Local ingestion hygiene**: Original archives archived safely to `_review/archive_originals/`; `_inbox/`, `_staging/`, `_review/` added to `.gitignore` with `.gdignore` files.
+- **License & import**: Updated `LICENSES.txt`, verified Godot 4.8 headless `--import` (274 steps, exit code `0`, 0 errors), and rebuilt `docs/assets/asset_registry.json`.
+
 ## 0.2.7 · 2026-12-25 · Town Hall Asset Upgrade, Crisp Icons, No Hotkeys & Placement Ghost
 
 - **New Town Hall 3D asset**: Extracted `barracks/barracks.blend` (CC-BY-SA 3.0, authors credited in `LICENSES.txt`) from `assets/mix/AOE Aseet/Isometric Building Pack.zip`, normalized to `8.4 m` footprint, exported to `assets/models/buildings/B01_hall_new.glb`, and wired PBR materials (terracotta roof, walnut beams, cream plaster, stone courtyard, wooden gates) in `scripts/view/entity_view_manager.gd`.

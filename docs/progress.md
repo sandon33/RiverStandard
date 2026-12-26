@@ -4,6 +4,8 @@
 
 ## Current handoff
 
+Fresh CC0 asset packs (`0.2.8`) verified on 2026-12-26: downloaded, safely extracted, sorted, and Godot-imported **253 fresh CC0 1.0 `.gltf` assets** via `asset-library-finder` Mode D — `assets/models/buildings/kaykit_medieval/` (93 buildings, 4 team colors + neutral), `assets/models/resources/kaykit_medieval_env/` (128 environment/resource/tile props), and `assets/models/units/kaykit_adventurers/` (32 weapons/shields/props). Registry rebuilt (`assets=988`, `0` corrupt, `0` warnings, `valid=True`). Note: Kenney direct ZIP URLs redirected to HTML and were discarded; KayKit official GitHub CC0 packs installed cleanly with `source_info.json` + `LICENSE.txt`.
+
 Update `0.2.7` verified on 2026-12-25: upgraded Town Hall 3D asset (`B01_hall_new.glb`, CC-BY-SA 3.0 from `Isometric Building Pack.zip/barracks.blend`), sharpened all HUD icons to `128×128`, removed all HUD hotkey badges/bindings (`Q/W/E/R`), added interactive snapped green/red `PlacementGhost` mode for House/Yard, and verified every HUD button works (`tests/hud_buttons_test.gd`: **PASS 11/11**, zero errors) plus live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009`).
 
 HUD redesign (`0.2.6`) verified on 2026-12-25: medieval walnut-and-gold RTS HUD, extracted atlas icons (`assets/ui/icons/`), collapsible `Advancement` (`I–IV`) panel, unified Command + Selection card with dynamic portrait/HP/armor, and circular double-gold-rimmed Twin Fords minimap with `+`/`−` zoom. Verified live in D3D12 (`1920×1009`) via `tests/e2e_playable_test.gd` (`PASS TEST 01–TEST 12`) and regression `tests/qa13_mvp_test.gd` (`PASS` at `1280×720`). Asset registry rebuilt (`454` files, `0` errors).
