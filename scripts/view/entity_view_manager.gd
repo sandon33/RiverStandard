@@ -15,6 +15,7 @@ var _last_pos: Dictionary = {} # entity_id -> Vector3
 
 var _buildings_blue: Dictionary = {}
 var _buildings_red: Dictionary = {}
+var _glb_workers: Array[PackedScene] = []
 var _glb_worker: PackedScene
 var _glb_guard: PackedScene
 var _glb_hall_fallback: PackedScene
@@ -46,12 +47,19 @@ func _ready() -> void:
 	_glb_house_fallback = load("res://assets/models/buildings/B02_house.glb") as PackedScene
 	_glb_depot_fallback = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
 
-	_glb_worker = load("res://assets/models/units/U01_worker_rigged.glb") as PackedScene
-	if _glb_worker == null:
-		_glb_worker = load("res://assets/models/units/U01.glb") as PackedScene
-	_glb_guard = load("res://assets/models/units/U02_guard_rigged.glb") as PackedScene
+	_glb_workers.clear()
+	for wp in [
+		"res://assets/models/units/quaternius_cc0/farmer_male.glb",
+		"res://assets/models/units/quaternius_cc0/worker_male.glb",
+		"res://assets/models/units/quaternius_cc0/worker_female.glb",
+	]:
+		var ps := load(wp) as PackedScene
+		if ps != null:
+			_glb_workers.append(ps)
+	_glb_worker = _glb_workers[0] if not _glb_workers.is_empty() else (load("res://assets/models/units/U01.glb") as PackedScene)
+	_glb_guard = load("res://assets/models/units/quaternius_cc0/knight_guard.glb") as PackedScene
 	if _glb_guard == null:
-		_glb_guard = load("res://assets/models/units/U02_guard.glb") as PackedScene
+		_glb_guard = load("res://assets/models/units/U02_guard_rigged.glb") as PackedScene
 
 	_mat_team1 = StandardMaterial3D.new()
 	_mat_team1.albedo_color = Color(0.22, 0.42, 0.72, 1.0)
@@ -118,9 +126,14 @@ func _process(delta: float) -> void:
 
 
 func _pick_anim(ap: AnimationPlayer, candidates: Array[String]) -> String:
+	var list := ap.get_animation_list()
 	for c in candidates:
 		if ap.has_animation(c):
 			return c
+		var cl := c.to_lower()
+		for anim_name in list:
+			if String(anim_name).to_lower().find(cl) >= 0:
+				return String(anim_name)
 	return ""
 
 
@@ -178,7 +191,7 @@ func _ensure_entity_view(entity_id: int) -> void:
 	_last_pos[entity_id] = start_pos
 	root_n.visible = _visible_to_player(rec)
 
-	var model: Node3D = _instantiate_model(def_id, owner_id)
+	var model: Node3D = _instantiate_model(def_id, owner_id, entity_id)
 	root_n.add_child(model)
 
 	# Normalize KayKit building & rigged unit scale/grounding automatically
@@ -187,10 +200,9 @@ func _ensure_entity_view(entity_id: int) -> void:
 		_fit_to_footprint(model, target_w)
 		model.rotation_degrees.y = 180.0 if owner_id == 2 else 0.0
 	else:
-		var target_h := 1.95 if def_id == &"guard" else 1.85
-		_fit_to_height(model, target_h)
-		# Add subtle team tint override if material is untextured grey/beige
-		_tint_unit_team(model, owner_id)
+		# Quaternius GLBs are already authored in real-world meters (Y-up, grounded at y=0)
+		model.scale = Vector3.ONE
+		model.position = Vector3.ZERO
 
 	# Cache AnimationPlayer for rigged units
 	var ap := _find_animation_player(model)
@@ -247,7 +259,7 @@ func _on_selection_changed(selected_ids: Array[int]) -> void:
 			ring.visible = selected_ids.has(int(eid))
 
 
-func _instantiate_model(def_id: StringName, owner_id: int) -> Node3D:
+func _instantiate_model(def_id: StringName, owner_id: int, entity_id: int = 0) -> Node3D:
 	var bmap := _buildings_blue if owner_id == 1 else _buildings_red
 	if bmap.has(def_id) and bmap[def_id] != null:
 		return (bmap[def_id] as PackedScene).instantiate() as Node3D
@@ -260,8 +272,11 @@ func _instantiate_model(def_id: StringName, owner_id: int) -> Node3D:
 		return _glb_house_fallback.instantiate() as Node3D
 	if def_id == &"depot" and _glb_depot_fallback != null:
 		return _glb_depot_fallback.instantiate() as Node3D
-	if def_id == &"worker" and _glb_worker != null:
-		return _glb_worker.instantiate() as Node3D
+	if def_id == &"worker":
+		if not _glb_workers.is_empty():
+			return _glb_workers[abs(entity_id) % _glb_workers.size()].instantiate() as Node3D
+		if _glb_worker != null:
+			return _glb_worker.instantiate() as Node3D
 	if def_id == &"guard" and _glb_guard != null:
 		return _glb_guard.instantiate() as Node3D
 

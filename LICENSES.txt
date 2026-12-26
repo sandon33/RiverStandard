@@ -45,6 +45,13 @@ Third-Party CC0 Assets
   Count: 32 glTF weapon/shield/prop assets
   Added: 2026-12-26
 
+- Quaternius CC0 Modular Characters & Knight (Workers, Farmers & Guard)
+  Path: assets/models/units/quaternius_cc0/
+  Author: Quaternius (via https://github.com/trebeljahr/quaternius-showcase)
+  License: CC0 1.0 Universal (Public Domain) — no attribution required
+  Files: worker_male.glb, farmer_male.glb, worker_female.glb, knight_guard.glb (12 animations)
+  Added: 2026-12-26
+
 Audio
 -----
 - No bundled third-party audio files. AudioManager routes procedural/licensed cues per docs/audio_vfx.md.

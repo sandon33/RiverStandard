@@ -2,6 +2,16 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.0 · 2026-12-26 · Quaternius CC0 Default Town Workers & Animated Knight Guard
+
+- **Downloaded & installed (Mode D, CC0 1.0 Public Domain, zero attribution required)**:
+  - `assets/models/units/quaternius_cc0/farmer_male.glb` (683 KB)
+  - `assets/models/units/quaternius_cc0/worker_male.glb` (658 KB)
+  - `assets/models/units/quaternius_cc0/worker_female.glb` (754 KB)
+  - `assets/models/units/quaternius_cc0/knight_guard.glb` (384 KB, 12 embedded animations: `Idle`, `Walking`, `Run`, `Run_swordAttack`, `Death`, etc.)
+- **Wired into town spawn**: Updated `scripts/view/entity_view_manager.gd` so the **6 default starting workers** around the Town Hall render as real textured Quaternius CC0 farmers & workers at exact human scale (`Vector3.ONE`, grounded at `y = 0`), while Guards render as `knight_guard.glb`. Fixed `_pick_anim()` substring matching for `HumanArmature|*` animation clip names.
+- **Verification**: Live D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009` screenshots visually inspected). Updated `LICENSES.txt`, `source_info.json`, and rebuilt `docs/assets/asset_registry.json`.
+
 ## 0.2.9 · 2026-12-26 · KayKit Team Buildings & Rigged Animated Characters Live In-Game
 
 - **Rigged & animated characters exported**: Exported `assets/mix/charactor/knight.blend` → `assets/models/units/U02_guard_rigged.glb` (actions: `Attack`, `Damaged`, `Die`, `Idle`, `Walk`) and `assets/mix/charactor/31/archer_version_3.blend` → `assets/models/units/U01_worker_rigged.glb` (actions: `Action`, `Attack`, `Die`, `Hit`, `Idle`, `Pose`, `Walk`) with normalized scales, armatures, skin weights, and NLA animation strips.
