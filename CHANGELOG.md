@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.8 · 2026-12-26 · Constant Walk Speed (Eliminated Gradual Speed Ramp-Up)
+
+- **Root cause fixed**: `EntityViewManager._process()` previously computed `inst_speed = move_vec.length() / delta`, which spiked to `6.8 m/s` on 20 Hz tick frames, causing `_smooth_speed` EMA to gradually climb past `3.8` and switch mid-walk from `Walk` → `Jog_Fwd` (Run) while ramping `speed_scale` up to `1.35×`.
+- **Fix**: Replaced frame-delta speed estimation in `scripts/view/entity_view_manager.gd` with the unit's true constant `Definitions.get_unit(def_id).speed_mps` (`2.2 m/s` worker, `3.0 m/s` guard). Workers now play steady `Walk` at constant `speed_scale = 1.0` from start to arrival (Run/Jog only for units with `speed_mps >= 3.6`). Kept smooth `lerp` position and `lerp_angle` yaw turning.
+- **Verified**: Live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009`, 0 errors).
+
 ## 0.3.7 · 2026-12-26 · Calm Standing Idle Pose (Narrow Stance & Arms at Sides)
 
 - **Root cause fixed**: Measured `AnimationLibrary_Godot_Standard.glb`'s raw Idle clips (`Idle`, `Idle_Talking`, `Idle_Torch`, `Sword_Idle`) — all had a wide `0.532 m` foot spread (vs `0.178 m` neutral `A_TPose`) and lifted arms (`0.668 m` hand spread).
