@@ -42,6 +42,8 @@ func _ready() -> void:
 
 	if _match != null:
 		_match.match_initialized.connect(func(_d): _refresh_now())
+		_match.entity_spawned.connect(func(_id): _refresh_now())
+		_match.entity_removed.connect(func(_id): _refresh_now())
 		_refresh_now()
 
 

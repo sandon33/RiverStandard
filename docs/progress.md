@@ -4,6 +4,8 @@
 
 ## Current handoff
 
+Update `0.4.3` verified on 2026-12-26: fixed dark fog-of-war around newly placed buildings by registering a `VisionSystem` observer in `MatchController.issue_build()` (`16 m` hall/tower, `12 m` yard/stable/workshop/depot, `10 m` house/plot) and refreshing `FogOverlay` immediately on `entity_spawned`/`entity_removed`. Visually verified in live D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`, `docs/evidence/phase_33/03_house_and_new_worker.png`).
+
 Update `0.4.2` verified on 2026-12-26: disabled black smoke on the Pyrolux campfire instance (`smoke = 0`, `smoke_opacity = 0.0` in `scripts/sim/match.gd`, plugin untouched) and moved the campfire farther from City Hall (`7.6 m` → `10.2 m` in `scripts/sim/match_bootstrap.gd`). Visually verified in live D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`, `docs/evidence/phase_33/03_house_and_new_worker.png`).
 
 Update `0.4.1` verified on 2026-12-26: scaled campfire smaller (`0.62×` bonfire, `0.55×` Pyrolux fire, `1.7` warm light), arranged starting workers in an evenly spaced **round circle (`r = 2.7 m`)** around the campfire, and rotated idle workers smoothly to **face inward toward the fire**. Visually verified in live D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**) and `tests/move_speed_regression_test.gd` (**PASS**).

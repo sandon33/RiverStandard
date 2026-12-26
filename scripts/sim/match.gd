@@ -342,11 +342,24 @@ func issue_build(owner_id: int, building_id: StringName, origin_cell: Vector2i) 
 		"build_progress": 0.0,
 	}
 	combat.register_structure(bid, owner_id, bdef, wpos, false)
+	vision.register_observer(bid, owner_id, center_cell, _building_sight_m(building_id))
 	if owner_id == 1 and building_id == &"house":
 		tutorial.record_event(&"house_placed")
 	hud_message.emit("Placed %s foundation" % String(building_id))
 	entity_spawned.emit(bid)
 	return {"placed": true, "building_id": bid, "cell": origin_cell}
+
+
+static func _building_sight_m(building_id: StringName) -> float:
+	match building_id:
+		&"hall":
+			return 16.0
+		&"tower":
+			return 16.0
+		&"yard", &"stable", &"workshop", &"depot":
+			return 12.0
+		_:
+			return 10.0
 
 
 func find_source_near(world_pos: Vector3, radius_m: float = 2.6) -> int:

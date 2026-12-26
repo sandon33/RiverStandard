@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.4.3 · 2026-12-26 · Reveal Fog of War Around Newly Placed Buildings
+
+- **Vision registration on build (`scripts/sim/match.gd`)**: `issue_build()` now calls `vision.register_observer(bid, owner_id, center_cell, _building_sight_m(building_id))` (`16 m` hall/tower, `12 m` yard/stable/workshop/depot, `10 m` house/plot) so newly placed buildings immediately clear the dark fog-of-war around them. Destroyed buildings already clear their observer in `_remove_entity()`.
+- **Instant fog overlay refresh (`scripts/view/fog_overlay.gd`)**: Connected `entity_spawned` and `entity_removed` to `_refresh_now()` so the fog texture updates immediately upon placement or removal without waiting for the 4-tick interval.
+- **Verified**: Live D3D12 `tests/e2e_playable_test.gd` (**PASS: E2E TEST 01–TEST 12**, `1920×1009`); visually inspected `docs/evidence/phase_33/03_house_and_new_worker.png` — placed House and surrounding terrain/trees are fully lit with no darkness around them.
+
 ## 0.4.2 · 2026-12-26 · Campfire Black Smoke Removed & Repositioned Away from City Hall
 
 - **Black smoke disabled (`scripts/sim/match.gd`)**: Set `smoke = 0` and `smoke_opacity = 0.0` on the spawned Pyrolux `fire_campfire.tscn` instance so flames emit clean warm glow without dark smoke plumes (leaving `addons/pyrolux_fx/` plugin files untouched).
