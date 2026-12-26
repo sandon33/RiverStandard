@@ -129,7 +129,8 @@ func _build_terrain_mesh(mine_positions: Array[Vector2]) -> void:
 					if md < 12.0:
 						b_mine = maxf(b_mine, 1.0 - smoothstep(3.5, 11.5, md))
 
-				var a_moss := smoothstep(-0.08, 0.35, splat_noise.get_noise_2d(wx, wz))
+				var vivi_m := WorldMacroAdapter.get_vivi_moisture(wx, wz)
+				var a_moss := clampf(smoothstep(-0.08, 0.35, splat_noise.get_noise_2d(wx, wz)) * 0.65 + vivi_m * 0.45, 0.0, 1.0)
 				if r_road > 0.3 or g_sand > 0.5:
 					a_moss *= 0.2
 
@@ -208,10 +209,6 @@ func _build_resources_and_mines(grid: NavGrid, resources: Array) -> void:
 	_built_root.add_child(res_container)
 
 	var q_root := "res://assets/models/resources/quaternius_map_v1/"
-	var pine_scene := load(q_root + "Resource_PineTree.glb") as PackedScene
-	var pine_grp := load(q_root + "Resource_PineTree_Group.glb") as PackedScene
-	var tree1 := load(q_root + "Resource_Tree1.glb") as PackedScene
-	var tree2 := load(q_root + "Resource_Tree2.glb") as PackedScene
 	var mine_scene := load(q_root + "Mine.glb") as PackedScene
 	var gold1 := load(q_root + "Resource_Gold_1.glb") as PackedScene
 	var gold2 := load(q_root + "Resource_Gold_2.glb") as PackedScene
@@ -219,8 +216,22 @@ func _build_resources_and_mines(grid: NavGrid, resources: Array) -> void:
 	var rock2 := load(q_root + "Resource_Rock_2.glb") as PackedScene
 	var rock_grp := load(q_root + "Rock_Group.glb") as PackedScene
 	var bush_scene := load("res://addons/shapespark-low-poly-exterior-plants/meshes/bush-02-mesh.tscn") as PackedScene
-	var ss_tree_1 := load("res://addons/shapespark-low-poly-exterior-plants/meshes/tree-01-1-mesh.tscn") as PackedScene
-	var ss_tree_2 := load("res://addons/shapespark-low-poly-exterior-plants/meshes/tree-02-1-mesh.tscn") as PackedScene
+	# Detailed realistic leafy multi-branch trees ONLY (zero low-poly cone/sphere trees!)
+	var detailed_trees: Array[PackedScene] = []
+	for tp in [
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-01-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-01-2-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-01-3-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-02-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-02-2-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-02-3-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-03-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-03-2-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-03-3-mesh.tscn",
+	]:
+		var s := load(tp) as PackedScene
+		if s != null:
+			detailed_trees.append(s)
 
 	var mat_copper := _make_ore_mat(Color(0.76, 0.42, 0.24), Color(0.24, 0.62, 0.48), 0.45, 0.35)
 	var mat_iron := _make_ore_mat(Color(0.32, 0.33, 0.36), Color(0.58, 0.26, 0.14), 0.62, 0.25)
@@ -240,25 +251,12 @@ func _build_resources_and_mines(grid: NavGrid, resources: Array) -> void:
 		node.rotation.y = float((idx * 53) % 360) * PI / 180.0
 
 		if kind == &"wood":
-			# Mix of tall majestic "long" pines & lush broadleaf trees
-			var pick := idx % 5
-			var ts: PackedScene = pine_scene
-			var sc := 9.2 + 1.2 * float(idx % 3)
-			if pick == 0 and pine_scene != null:
-				ts = pine_scene; sc = 10.5 + 1.4 * float(idx % 3)
-			elif pick == 1 and pine_grp != null:
-				ts = pine_grp; sc = 6.2
-			elif pick == 2 and tree1 != null:
-				ts = tree1; sc = 8.4
-			elif pick == 3 and ss_tree_1 != null:
-				ts = ss_tree_1; sc = 1.05
-			elif pick == 4 and ss_tree_2 != null:
-				ts = ss_tree_2; sc = 1.08
-			elif tree2 != null:
-				ts = tree2; sc = 8.2
-			if ts != null:
+			# Tall realistic leafy multi-branch trees ONLY (no low-poly cone/sphere trees)
+			if not detailed_trees.is_empty():
+				var ts := detailed_trees[idx % detailed_trees.size()]
 				var inst := ts.instantiate() as Node3D
-				inst.scale = Vector3(sc * 0.9, sc * 1.15, sc * 0.9) if ts == pine_scene else Vector3.ONE * sc
+				var sc := 0.92 + 0.14 * float(idx % 4)
+				inst.scale = Vector3(sc, sc * 1.18, sc) # tall sunlit canopy
 				node.add_child(inst)
 		elif kind == &"food":
 			if bush_scene != null:
@@ -341,11 +339,22 @@ func _build_scenic_vista(grid: NavGrid, data: Dictionary) -> void:
 	var mtn_lg := load(q_root + "MountainLarge_Single.glb") as PackedScene
 	var mtn_g1 := load(q_root + "Mountain_Group_1.glb") as PackedScene
 	var mtn_g2 := load(q_root + "Mountain_Group_2.glb") as PackedScene
-	var pine := load(q_root + "Resource_PineTree.glb") as PackedScene
 	var rock_grp := load(q_root + "Rock_Group.glb") as PackedScene
 	var dock_scene := load(q_root + "Dock_FirstAge.glb") as PackedScene
 	var ship_scene := load(q_root + "Sail_ship.glb") as PackedScene
 	var viking_scene := load(q_root + "Viking_boat.glb") as PackedScene
+	var vista_trees: Array[PackedScene] = []
+	for tp in [
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-01-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-02-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-03-1-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-01-4-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-02-4-mesh.tscn",
+		"res://addons/shapespark-low-poly-exterior-plants/meshes/tree-03-4-mesh.tscn",
+	]:
+		var s := load(tp) as PackedScene
+		if s != null:
+			vista_trees.append(s)
 
 	# 1. Dramatic jagged mountain peaks along the northern & far-eastern rim
 	var peak_specs := [
@@ -390,7 +399,7 @@ func _build_scenic_vista(grid: NavGrid, data: Dictionary) -> void:
 	var hall_w := grid.cell_to_world(data["hall_west"])
 	var hall_e := grid.cell_to_world(data["hall_east"])
 
-	if pine != null:
+	if not vista_trees.is_empty():
 		var placed_trees := 0
 		for _attempt in range(520):
 			if placed_trees >= 170:
@@ -409,11 +418,11 @@ func _build_scenic_vista(grid: NavGrid, data: Dictionary) -> void:
 			var wy := WorldMacroAdapter.get_terrain_height(wx, wz)
 			if wy < 0.05 or wy > 14.0:
 				continue
-			var t := pine.instantiate() as Node3D
+			var t := vista_trees[placed_trees % vista_trees.size()].instantiate() as Node3D
 			t.position = Vector3(wx, wy - 0.15, wz)
 			t.rotation.y = rng.randf() * TAU
-			var s := rng.randf_range(8.5, 13.5) # tall majestic "long" pines matching screenshots!
-			t.scale = Vector3(s * 0.85, s * 1.18, s * 0.85)
+			var s := rng.randf_range(0.85, 1.38)
+			t.scale = Vector3(s, s * 1.22, s)
 			vista.add_child(t)
 			placed_trees += 1
 

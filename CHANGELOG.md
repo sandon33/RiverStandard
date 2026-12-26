@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.5.1 · 2026-12-26 · Real ViviWorldGen Pipeline & Realistic Leafy Trees Only
+
+- **Genuine `ViviWorldGen` generation (`scripts/sim/world_macro_adapter.gd`)**: Replaced stub metadata with real `vWorldGenerator.generate(match_seed)` (`1600` Voronoi cells, `1024×1024` world, continents, rivers, precipitation, biomes) rasterized into fast `64×64` O(1) height & moisture lookup tables driving the 4× (`384 × 384 m`) terrain relief and forest moss PBR blend.
+- **Removed all low-poly cone/sphere trees (`scripts/view/terrain_renderer.gd`)**: Replaced every Quaternius low-poly tree (`Resource_PineTree`, `Resource_PineTree_Group`, `Resource_Tree1`, `Resource_Tree2`) across both gatherable forests (124 trees) and scenic vista forests (170+ trees) with tall realistic leafy multi-branch trees (`tree-01..03` variants).
+- **Verified**: Live D3D12 `tests/e2e_playable_test.gd` (**PASS: E2E TEST 01–TEST 12**, `1920×1009`) and all 5 refreshed D3D12 showcase captures inspected under `docs/evidence/map_update_v1/` (zero low-poly cone/sphere trees, real ViviWorldGen relief/moisture blending, 5 mines, winding river, ships).
+
 ## 0.5.0 · 2026-12-26 · MapUpdateV1: 4× Coastal Valley, Multi-Layer PBR Terrain, 5 Mine Sites & Tall Forests
 
 - **Plugins enabled (`project.godot`)**: Enabled `lowland_forge`, `simplegrasstextured`, `terrain_texture_browser`, and `viviWorldGen`.
