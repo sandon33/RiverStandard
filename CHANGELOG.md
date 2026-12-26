@@ -2,6 +2,15 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.2 · 2026-12-26 · Medieval Villagers (Male & Female) Added In-Game
+
+- **Downloaded & imported (CC0 1.0 Public Domain, zero attribution required)**:
+  - `assets/models/units/quaternius_cc0/villager_female_medieval.glb` (793 KB — medieval dress/apron)
+  - `assets/models/units/quaternius_cc0/villager_male_adventurer.glb` (1.24 MB — medieval tunic/boots)
+- **Wired into town spawn**: Updated `scripts/view/entity_view_manager.gd` so the 6 starting villagers cycle across `farmer_male`, `villager_female_medieval`, `villager_male_adventurer`, `worker_female`, and `worker_male`, all using our relaxed-arm `Skeleton3D` Idle / Walk / Chop animation driver.
+- **Note on Universal Animation Library**: `AnimationLibrary_Godot_Standard.glb` is still not present locally (`assets/animations/universal/`, `_inbox/`, or `Downloads`); it remains behind itch.io's click-through download page (`https://quaternius.itch.io/universal-animation-library`). Once placed in `assets/animations/universal/`, clips can be retargeted onto all humanoid characters.
+- **Verification**: Live D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009` screenshots visually verified).
+
 ## 0.3.1 · 2026-12-26 · Relaxed Worker Idle/Walk/Chop Pose Driver & UAL Drop-In
 
 - **Added**: Procedural `Skeleton3D` animation driver (`_capture_skeleton_rig`, `_drive_procedural_pose`) in `scripts/view/entity_view_manager.gd` for `farmer_male.glb`, `worker_male.glb`, and `worker_female.glb` — relaxes T-pose arms naturally down along the torso (`relax_z = -1.18`), adds subtle Idle breathing, crisp Walk arm/leg swing, and Gathering chop swing.

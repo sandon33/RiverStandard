@@ -52,8 +52,10 @@ func _ready() -> void:
 	_glb_workers.clear()
 	for wp in [
 		"res://assets/models/units/quaternius_cc0/farmer_male.glb",
-		"res://assets/models/units/quaternius_cc0/worker_male.glb",
+		"res://assets/models/units/quaternius_cc0/villager_female_medieval.glb",
+		"res://assets/models/units/quaternius_cc0/villager_male_adventurer.glb",
 		"res://assets/models/units/quaternius_cc0/worker_female.glb",
+		"res://assets/models/units/quaternius_cc0/worker_male.glb",
 	]:
 		var ps := load(wp) as PackedScene
 		if ps != null:
@@ -218,7 +220,7 @@ func _ensure_entity_view(entity_id: int) -> void:
 		if idle_name != "":
 			ap.play(idle_name)
 	elif not is_struct:
-		var sk_info := _capture_skeleton_rig(model)
+		var sk_info := _capture_skeleton_rig(model, def_id)
 		if not sk_info.is_empty():
 			_skels[entity_id] = sk_info
 			_drive_procedural_pose(sk_info, float(entity_id) * 0.73, false, false)
@@ -354,7 +356,7 @@ func _tint_unit_team(model: Node3D, owner_id: int) -> void:
 				mi.set_surface_override_material(i, mat)
 
 
-func _capture_skeleton_rig(node: Node) -> Dictionary:
+func _capture_skeleton_rig(node: Node, def_id: StringName = &"worker") -> Dictionary:
 	var sks := node.find_children("*", "Skeleton3D", true, false)
 	if sks.is_empty():
 		return {}
@@ -368,7 +370,7 @@ func _capture_skeleton_rig(node: Node) -> Dictionary:
 			rest[bname] = sk.get_bone_rest(idx).basis.get_rotation_quaternion()
 	if bones.is_empty():
 		return {}
-	return {"skel": sk, "bones": bones, "rest": rest}
+	return {"skel": sk, "bones": bones, "rest": rest, "def_id": def_id}
 
 
 func _drive_procedural_pose(info: Dictionary, phase_off: float, is_moving: bool, is_gathering: bool) -> void:
