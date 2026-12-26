@@ -13,6 +13,8 @@ var _rings: Dictionary = {} # entity_id -> MeshInstance3D
 var _anims: Dictionary = {} # entity_id -> AnimationPlayer
 var _skels: Dictionary = {} # entity_id -> Dictionary {skel, rest, bones}
 var _last_pos: Dictionary = {} # entity_id -> Vector3
+var _smooth_speed: Dictionary = {} # entity_id -> float (EMA m/s across 20 Hz ticks)
+var _target_yaw: Dictionary = {} # entity_id -> float
 var _move_hold: Dictionary = {} # entity_id -> float seconds remaining
 var _oneshot_hold: Dictionary = {} # entity_id -> float seconds remaining
 var _anim_phase: float = 0.0
@@ -112,29 +114,47 @@ func _process(delta: float) -> void:
 		var view: Node3D = _views[eid]
 		var next_pos: Vector3 = rec.get("position", Vector3.ZERO)
 		var prev_pos: Vector3 = _last_pos.get(eid, next_pos)
+		var is_struct: bool = bool(rec.get("is_structure", false))
 		var move_vec := next_pos - prev_pos
 		move_vec.y = 0.0
 		var moved_now := move_vec.length() > 0.002
-		var speed := move_vec.length() / maxf(delta, 0.001)
+		var inst_speed := move_vec.length() / maxf(delta, 0.001)
+		# Smooth speed EMA so 20 Hz simulation ticks don't spike inst_speed to 9+ m/s
+		var prev_spd: float = float(_smooth_speed.get(eid, 0.0))
+		var alpha_s := clampf(delta * 6.0, 0.0, 1.0)
+		var target_spd := 0.0
+		if moved_now:
+			target_spd = clampf(inst_speed, 0.0, 5.0)
+		var ema_speed := lerpf(prev_spd, target_spd, alpha_s)
+		_smooth_speed[eid] = ema_speed
+
 		if moved_now:
 			_move_hold[eid] = 0.28
 		elif _move_hold.has(eid):
 			_move_hold[eid] = maxf(0.0, float(_move_hold[eid]) - delta)
+
 		var sim_moving := false
-		if not bool(rec.get("is_structure", false)) and _match.movement != null:
+		if not is_struct and _match.movement != null:
 			var mst: Dictionary = _match.movement.get_unit_state(eid)
 			if not mst.is_empty():
 				sim_moving = not bool(mst.get("arrived", true))
 		var is_moving := moved_now or sim_moving or float(_move_hold.get(eid, 0.0)) > 0.0
-		var is_running := is_moving and speed > 4.2
-		view.position = next_pos
+		# Use Walk for normal 3.0 m/s villagers; only Run/Jog_Fwd for fast > 3.8 m/s sprint
+		var is_running := is_moving and ema_speed > 3.8
+
+		# Smoothly interpolate world position (eliminates 20 Hz tick snapping)
+		if is_struct or view.position.distance_to(next_pos) > 4.0:
+			view.position = next_pos
+		else:
+			view.position = view.position.lerp(next_pos, clampf(delta * 10.0, 0.0, 1.0))
 		_last_pos[eid] = next_pos
 		view.visible = _visible_to_player(rec)
 
-		# Face movement direction smoothly for units
-		if moved_now and not bool(rec.get("is_structure", false)):
-			var yaw := atan2(move_vec.x, move_vec.z)
-			view.rotation.y = yaw
+		# Smoothly interpolate facing yaw toward movement direction
+		if moved_now and not is_struct:
+			_target_yaw[eid] = atan2(move_vec.x, move_vec.z)
+		if _target_yaw.has(eid) and not is_struct:
+			view.rotation.y = lerp_angle(view.rotation.y, float(_target_yaw[eid]), clampf(delta * 10.0, 0.0, 1.0))
 
 		# Let one-shot animations (Jump / Attack / Hit / Death) finish before switching back
 		if _oneshot_hold.has(eid) and float(_oneshot_hold[eid]) > 0.0:
@@ -142,22 +162,28 @@ func _process(delta: float) -> void:
 			continue
 
 		var is_gathering := bool(rec.get("gathering", false))
-		# Drive rigged unit animations (Interact / Walk / Jog_Fwd / Sprint / Jump / Idle)
+		# Drive rigged unit animations with velocity-matched speed_scale (no sliding!)
 		if _anims.has(eid):
 			var ap: AnimationPlayer = _anims[eid]
 			var is_guard: bool = rec.get("def_id") == &"guard"
 			var want := ""
+			var want_speed := 1.0
 			if is_gathering:
 				want = _pick_anim(ap, ["Interact", "Fixing_Kneeling", "Chop", "Attack"])
+				want_speed = 1.0
 			elif is_running:
 				want = _pick_anim(ap, ["Jog_Fwd", "Sprint", "Run", "Walk"])
+				want_speed = clampf(ema_speed / 4.2, 0.80, 1.35)
 			elif is_moving:
 				want = _pick_anim(ap, ["Walk", "Walking", "Jog_Fwd", "Run"])
+				want_speed = 1.0
 			else:
 				var idle_cands: Array[String] = ["Idle"]
 				if is_guard:
 					idle_cands = ["Sword_Idle", "Idle"]
 				want = _pick_anim(ap, idle_cands)
+				want_speed = 0.85
+			ap.speed_scale = want_speed
 			if want != "" and (not ap.is_playing() or ap.current_animation != want):
 				ap.play(want)
 		elif _skels.has(eid):
@@ -195,6 +221,8 @@ func clear_all() -> void:
 	_anims.clear()
 	_skels.clear()
 	_last_pos.clear()
+	_smooth_speed.clear()
+	_target_yaw.clear()
 	_move_hold.clear()
 	_oneshot_hold.clear()
 
@@ -317,6 +345,8 @@ func _remove_entity_view(entity_id: int) -> void:
 	_anims.erase(entity_id)
 	_skels.erase(entity_id)
 	_last_pos.erase(entity_id)
+	_smooth_speed.erase(entity_id)
+	_target_yaw.erase(entity_id)
 	_move_hold.erase(entity_id)
 	_oneshot_hold.erase(entity_id)
 

@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.6 · 2026-12-26 · Smooth 20 Hz→60+ FPS Worker Interpolation & Calibrated Walk Speed
+
+- **Root cause fixed**: On 60+ FPS frames where a 20 Hz simulation tick fired, instantaneous speed spiked (`0.15 m / 0.016 s = 9.4 m/s`), falsely triggering `Jog_Fwd` (Run) instead of `Walk`, while `view.position = next_pos` snapped directly with zero interpolation.
+- **Fixes (`godot-4-rts` skill applied)**:
+  - `scripts/view/entity_view_manager.gd`: added smooth position `lerp` (`delta * 10.0`), smooth `lerp_angle` yaw turning, EMA-smoothed speed tracker (`_smooth_speed`), `Walk` for normal movement (Run/Jog only above `3.8 m/s`), and velocity-matched `ap.speed_scale` (`0.85` Idle, `1.0` Walk/Interact, scaled Run).
+  - `scripts/sim/definitions.gd`: tuned `worker` movement speed from `3.0` → `2.2 m/s` for a calmer, more believable town-villager pace.
+- **Verified**: `tests/anim_verify_test.gd` (**46/46 PASS**), live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009`), and `tests/qa13_mvp_test.gd` (**PASS**).
+
 ## 0.3.5 · 2026-12-26 · World-Exact FK Retargeting Fix (Zero Twist / Zombie Arms)
 
 - **Root cause fixed**: Quaternius `farmer_male` / `villager_*` / `worker_*` `Skeleton3D` nodes are rotated `-90°` on X (Blender Z-up legacy transform) while `AnimationLibrary_Godot_Standard.glb`'s `Skeleton3D` is `0°` (Y-up). The previous retargeter applied local rest-space deltas without transforming through each `Skeleton3D` node's world basis, causing backward-leaning torsos and floating zombie arms.
