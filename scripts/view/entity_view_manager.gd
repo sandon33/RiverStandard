@@ -11,7 +11,9 @@ var _match_input: MatchInput
 var _views: Dictionary = {} # entity_id -> Node3D
 var _rings: Dictionary = {} # entity_id -> MeshInstance3D
 var _anims: Dictionary = {} # entity_id -> AnimationPlayer
+var _skels: Dictionary = {} # entity_id -> Dictionary {skel, rest, bones}
 var _last_pos: Dictionary = {} # entity_id -> Vector3
+var _anim_phase: float = 0.0
 
 var _buildings_blue: Dictionary = {}
 var _buildings_red: Dictionary = {}
@@ -91,6 +93,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _match == null:
 		return
+	_anim_phase += delta
 	for eid in _views.keys():
 		if not _match.state.entities.has(eid):
 			continue
@@ -110,10 +113,10 @@ func _process(delta: float) -> void:
 			var yaw := atan2(move_vec.x, move_vec.z)
 			view.rotation.y = yaw
 
+		var is_gathering := bool(rec.get("gathering", false))
 		# Drive rigged unit animations (Chop / Attack / Walk / Idle)
 		if _anims.has(eid):
 			var ap: AnimationPlayer = _anims[eid]
-			var is_gathering := bool(rec.get("gathering", false))
 			var want := ""
 			if is_gathering:
 				want = _pick_anim(ap, ["Chop", "Attack", "Action"])
@@ -123,6 +126,8 @@ func _process(delta: float) -> void:
 				want = _pick_anim(ap, ["Idle"])
 			if want != "" and ap.current_animation != want:
 				ap.play(want)
+		elif _skels.has(eid):
+			_drive_procedural_pose(_skels[eid], float(eid) * 0.73, is_moving, is_gathering)
 
 
 func _pick_anim(ap: AnimationPlayer, candidates: Array[String]) -> String:
@@ -154,6 +159,7 @@ func clear_all() -> void:
 	_views.clear()
 	_rings.clear()
 	_anims.clear()
+	_skels.clear()
 	_last_pos.clear()
 
 
@@ -204,13 +210,18 @@ func _ensure_entity_view(entity_id: int) -> void:
 		model.scale = Vector3.ONE
 		model.position = Vector3.ZERO
 
-	# Cache AnimationPlayer for rigged units
+	# Cache AnimationPlayer for rigged units (or Skeleton3D for relaxed Idle/Walk/Chop pose)
 	var ap := _find_animation_player(model)
 	if ap != null:
 		_anims[entity_id] = ap
 		var idle_name := _pick_anim(ap, ["Idle"])
 		if idle_name != "":
 			ap.play(idle_name)
+	elif not is_struct:
+		var sk_info := _capture_skeleton_rig(model)
+		if not sk_info.is_empty():
+			_skels[entity_id] = sk_info
+			_drive_procedural_pose(sk_info, float(entity_id) * 0.73, false, false)
 
 	# Team indicator base disc
 	var base_radius := 4.4 if def_id == &"hall" else (3.1 if def_id == &"yard" else (2.0 if is_struct else 0.62))
@@ -249,6 +260,7 @@ func _remove_entity_view(entity_id: int) -> void:
 		_views.erase(entity_id)
 	_rings.erase(entity_id)
 	_anims.erase(entity_id)
+	_skels.erase(entity_id)
 	_last_pos.erase(entity_id)
 
 
@@ -340,6 +352,62 @@ func _tint_unit_team(model: Node3D, owner_id: int) -> void:
 			var std := orig as StandardMaterial3D
 			if std == null or std.albedo_texture == null:
 				mi.set_surface_override_material(i, mat)
+
+
+func _capture_skeleton_rig(node: Node) -> Dictionary:
+	var sks := node.find_children("*", "Skeleton3D", true, false)
+	if sks.is_empty():
+		return {}
+	var sk := sks[0] as Skeleton3D
+	var bones := {}
+	var rest := {}
+	for bname in ["UpperArm.L", "UpperArm.R", "LowerArm.L", "LowerArm.R", "UpperLeg.L", "UpperLeg.R", "Torso"]:
+		var idx := sk.find_bone(bname)
+		if idx >= 0:
+			bones[bname] = idx
+			rest[bname] = sk.get_bone_rest(idx).basis.get_rotation_quaternion()
+	if bones.is_empty():
+		return {}
+	return {"skel": sk, "bones": bones, "rest": rest}
+
+
+func _drive_procedural_pose(info: Dictionary, phase_off: float, is_moving: bool, is_gathering: bool) -> void:
+	var sk: Skeleton3D = info["skel"]
+	if not is_instance_valid(sk):
+		return
+	var bones: Dictionary = info["bones"]
+	var rest: Dictionary = info["rest"]
+	var t := _anim_phase + phase_off
+
+	# Relax arms naturally down from T-pose (rotates down along torso)
+	var relax_z := -1.18
+	var idle_breathe := sin(t * 2.1) * 0.04
+	var walk_swing := sin(t * 9.5) * 0.45 if is_moving else 0.0
+	var chop_swing := (sin(t * 11.0) * 0.75 + 0.55) if is_gathering else 0.0
+
+	if bones.has("UpperArm.L"):
+		var q: Quaternion = rest["UpperArm.L"]
+		var drop := Quaternion(Vector3(1, 0, 0), relax_z + idle_breathe - walk_swing * 0.6)
+		sk.set_bone_pose_rotation(bones["UpperArm.L"], q * drop)
+	if bones.has("UpperArm.R"):
+		var q: Quaternion = rest["UpperArm.R"]
+		var drop := Quaternion(Vector3(1, 0, 0), relax_z + idle_breathe + walk_swing * 0.6 - chop_swing)
+		sk.set_bone_pose_rotation(bones["UpperArm.R"], q * drop)
+	if bones.has("LowerArm.L"):
+		var q: Quaternion = rest["LowerArm.L"]
+		sk.set_bone_pose_rotation(bones["LowerArm.L"], q * Quaternion(Vector3(1, 0, 0), -0.18))
+	if bones.has("LowerArm.R"):
+		var q: Quaternion = rest["LowerArm.R"]
+		sk.set_bone_pose_rotation(bones["LowerArm.R"], q * Quaternion(Vector3(1, 0, 0), -0.25 - (0.35 if is_gathering else 0.0)))
+	if bones.has("UpperLeg.L"):
+		var q: Quaternion = rest["UpperLeg.L"]
+		sk.set_bone_pose_rotation(bones["UpperLeg.L"], q * Quaternion(Vector3(1, 0, 0), walk_swing * 0.55))
+	if bones.has("UpperLeg.R"):
+		var q: Quaternion = rest["UpperLeg.R"]
+		sk.set_bone_pose_rotation(bones["UpperLeg.R"], q * Quaternion(Vector3(1, 0, 0), -walk_swing * 0.55))
+	if bones.has("Torso"):
+		var q: Quaternion = rest["Torso"]
+		sk.set_bone_pose_rotation(bones["Torso"], q * Quaternion(Vector3(1, 0, 0), idle_breathe * 0.5 + (0.14 if is_gathering else 0.0)))
 
 
 func _find_animation_player(node: Node) -> AnimationPlayer:

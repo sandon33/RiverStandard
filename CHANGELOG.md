@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.1 · 2026-12-26 · Relaxed Worker Idle/Walk/Chop Pose Driver & UAL Drop-In
+
+- **Added**: Procedural `Skeleton3D` animation driver (`_capture_skeleton_rig`, `_drive_procedural_pose`) in `scripts/view/entity_view_manager.gd` for `farmer_male.glb`, `worker_male.glb`, and `worker_female.glb` — relaxes T-pose arms naturally down along the torso (`relax_z = -1.18`), adds subtle Idle breathing, crisp Walk arm/leg swing, and Gathering chop swing.
+- **Prepared Universal Animation Library folder**: Added `assets/animations/universal/README.md` with exact setup instructions for `AnimationLibrary_Godot_Standard.glb` (CC0 1.0, hosted on Quaternius itch.io — not indexed on the Godot Asset Library API).
+- **Verified**: Live D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009` screenshots visually verified).
+
 ## 0.3.0 · 2026-12-26 · Quaternius CC0 Default Town Workers & Animated Knight Guard
 
 - **Downloaded & installed (Mode D, CC0 1.0 Public Domain, zero attribution required)**:
