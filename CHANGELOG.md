@@ -2,6 +2,19 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.4.5 · 2026-12-26 · AoE-Style Gather Point (Rally Flag) & House Settler Auto-Spawn
+
+- **Gather point system & 3D waving flag (`scripts/sim/match.gd`)**:
+  - Added `rally_points` defaulting to each Town Hall's campfire plaza on **start and restart**.
+  - Added `_spawn_rally_flags()` creating an AoE-style 3D gold-poled blue waving pennant (`RallyFlag_1`) with a glowing ground marker ring.
+  - Added `set_rally_point(owner_id, world_pos)` to update all owned producers and reposition the 3D flag immediately.
+  - Newly spawned units automatically walk to the gather point (joining the round inward-facing circle when near the campfire, or spreading around the flag elsewhere).
+- **Auto-spawn settler on House placement (`scripts/sim/match.gd`)**: Placing a House (`&"house"`) automatically queues a free settler from the Town Hall (`_enqueue_house_settler()`, `1.5 s` spawn time) that emerges and walks directly to the gather point.
+- **HUD Flag button & targeting mode (`scenes/Match.tscn`, `scripts/view/runtime_hud.gd`, `scripts/input.gd`)**:
+  - Added `RallyBtn` using `assets/ui/icons/ui/rally.png` (`62×62`, zero hotkey badge) to `CommandCard/.../Grid` (5 columns).
+  - Left-clicking ground in gather-point mode (or right-clicking ground when only the Town Hall is selected) sets the gather point; right-click / Esc cancels.
+- **Verified**: `tests/hud_buttons_test.gd` (**PASS**, including new `RallyBtn`, `RallyFlag_1`, campfire default, and house-spawns-settler checks) and live D3D12 `tests/e2e_playable_test.gd` (**PASS: E2E TEST 01–TEST 12**, `1920×1009`); visually inspected `docs/evidence/phase_33/03_house_and_new_worker.png` (`8/15` pop, crisp flag icon in HUD, waving 3D flag at campfire, settlers gathered around it).
+
 ## 0.4.4 · 2026-12-26 · Enlarged Vision / Illuminated Radius
 
 - **Larger building vision radii (`scripts/sim/match_bootstrap.gd`, `scripts/sim/match.gd`)**: Increased Town Hall sight from `16 m` → `30 m`, Watch Tower `16 m` → `26 m`, Yard/Stable/Workshop/Depot `12 m` → `22 m`, and House/Plot `10 m` → `18 m`.

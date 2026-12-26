@@ -54,6 +54,24 @@ func _run() -> void:
 	_check(m.get_node("PlacementGhost").visible, "PlacementGhost visible for Yard")
 	mi.cancel_placement()
 
+	# 4b. RallyBtn enters gather-point mode and flag starts at campfire
+	var r_btn := hud.get_node("CommandCard/Margin/HBox/CommandsPanel/Grid/RallyBtn") as Button
+	r_btn.pressed.emit()
+	_check(mi.pending_rally_mode, "RallyBtn enters gather-point mode")
+	_check(m.has_node("Effects/RallyFlag_1"), "3D RallyFlag_1 exists at gather point")
+	var fire_pos: Vector3 = m.campfire_positions[1]
+	_check((m.rally_points[1] as Vector3).distance_to(fire_pos) < 0.2, "Default gather point is campfire")
+	mi.cancel_rally_mode()
+	_check(not mi.pending_rally_mode, "Gather-point mode cancels cleanly")
+
+	# 4c. Placing a house automatically queues a settler from Town Hall
+	var q_before: int = (m.production.producers[m.hall_ids[1]]["queue"] as Array).size()
+	var build_site := m.grid.world_to_cell(fire_pos + Vector3(8.0, 0.0, 0.0))
+	var bres := m.issue_build(1, &"house", build_site)
+	if bool(bres.get("placed", false)):
+		var q_after: int = (m.production.producers[m.hall_ids[1]]["queue"] as Array).size()
+		_check(q_after == q_before + 1, "Placing House queues settler from Town Hall")
+
 	# 5. SaveBtn & LoadBtn work
 	var s_btn := hud.get_node("CommandCard/Margin/HBox/CommandsPanel/Grid/SaveBtn") as Button
 	s_btn.pressed.emit()

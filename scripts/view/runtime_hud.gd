@@ -88,6 +88,11 @@ func _ready() -> void:
 	)
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/HouseBtn", func(): _enter_build(&"house"))
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/YardBtn", func(): _enter_build(&"yard"))
+	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/RallyBtn", func():
+		if _match_input != null:
+			_match_input.begin_rally_mode()
+			_show_status("Left-click ground to set gather point (Right-click/Esc cancels).")
+	)
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/SaveBtn", _on_save_pressed)
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/LoadBtn", _on_load_pressed)
 	_bind_btn("CommandCard/Margin/HBox/CommandsPanel/Grid/PauseBtn", _on_pause_pressed)
@@ -133,6 +138,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			if _match_input != null and _match_input.pending_build_id != &"":
 				_match_input.cancel_placement()
 				_show_status("Placement cancelled.")
+			elif _match_input != null and _match_input.pending_rally_mode:
+				_match_input.cancel_rally_mode()
+				_show_status("Gather point cancelled.")
 			else:
 				_on_pause_pressed()
 			get_viewport().set_input_as_handled()

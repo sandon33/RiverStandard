@@ -24,6 +24,7 @@ var drag_start_px: Vector2 = Vector2.ZERO
 var drag_current_px: Vector2 = Vector2.ZERO
 var pending_order_mode: StringName = &""
 var pending_build_id: StringName = &""
+var pending_rally_mode: bool = false
 
 var _placement_ghost: MeshInstance3D
 var _placement_mat_ok: StandardMaterial3D
@@ -91,6 +92,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					_try_confirm_placement()
 					get_viewport().set_input_as_handled()
 					return
+				if pending_rally_mode:
+					_set_rally_at_screen(mb.position)
+					cancel_rally_mode()
+					get_viewport().set_input_as_handled()
+					return
 				if pending_order_mode != &"":
 					_dispatch_ground_order(mb.position, pending_order_mode)
 					pending_order_mode = &""
@@ -109,6 +115,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				status_message.emit("Placement cancelled.")
 				get_viewport().set_input_as_handled()
 				return
+			if pending_rally_mode:
+				cancel_rally_mode()
+				status_message.emit("Gather point cancelled.")
+				get_viewport().set_input_as_handled()
+				return
+			# Classic AoE: right-click ground while only Town Hall is selected sets gather point
+			if _is_only_hall_selected():
+				_set_rally_at_screen(mb.position)
+				get_viewport().set_input_as_handled()
+				return
 			_dispatch_ground_order(mb.position, &"move")
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and is_dragging:
@@ -124,6 +140,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif ke.keycode == KEY_ESCAPE:
 			pending_order_mode = &""
 			cancel_placement()
+			cancel_rally_mode()
 			if is_dragging:
 				is_dragging = false
 				drag_rect_changed.emit(Rect2(), false)
@@ -329,9 +346,46 @@ func _on_match_restarted(_match_seed: int) -> void:
 	is_dragging = false
 	pending_order_mode = &""
 	cancel_placement()
+	cancel_rally_mode()
 	_next_sequence = 1
 	selection_changed.emit(selected_ids)
 	drag_rect_changed.emit(Rect2(), false)
+
+
+func begin_rally_mode() -> void:
+	cancel_placement()
+	pending_order_mode = &""
+	pending_rally_mode = true
+	status_message.emit("Left-click ground to set gather point (Right-click/Esc cancels).")
+
+
+func cancel_rally_mode() -> void:
+	pending_rally_mode = false
+
+
+func _is_only_hall_selected() -> bool:
+	if selected_ids.size() != 1 or _match == null:
+		return false
+	var eid := selected_ids[0]
+	if not _match.state.entities.has(eid):
+		return false
+	return _match.state.entities[eid].get("def_id") == &"hall"
+
+
+func _set_rally_at_screen(screen_pos: Vector2) -> void:
+	if _match == null or _camera_rig == null or _camera_rig.camera == null:
+		return
+	var cam := _camera_rig.camera
+	var origin := cam.project_ray_origin(screen_pos)
+	var dir := cam.project_ray_normal(screen_pos)
+	if absf(dir.y) < 0.0001:
+		return
+	var t := -origin.y / dir.y
+	if t < 0.0:
+		return
+	var hit := origin + dir * t
+	_match.set_rally_point(local_player_id, hit)
+	status_message.emit("Gather point set!")
 
 
 func _init_placement_ghost() -> void:

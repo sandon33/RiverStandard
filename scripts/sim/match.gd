@@ -34,6 +34,7 @@ var map_data: Dictionary = {}
 var culture: CultureDef
 var hall_ids: Dictionary = {}
 var campfire_positions: Dictionary = {} # owner_id -> Vector3
+var rally_points: Dictionary = {} # owner_id -> Vector3
 var tutorial: TutorialTracker = TutorialTracker.new()
 
 var paused: bool = false
@@ -42,6 +43,9 @@ var _initialized: bool = false
 var _next_group_id: int = 1
 var _next_building_id: int = 9000
 var _scout_targets: Array[Vector2i] = []
+var _rally_flags: Dictionary = {} # owner_id -> Node3D
+var _rally_pennants: Dictionary = {} # owner_id -> Node3D
+var _rally_anim_t: float = 0.0
 
 
 func _ready() -> void:
@@ -53,6 +57,17 @@ func _physics_process(delta: float) -> void:
 	if not _initialized or paused or state.phase != MatchState.Phase.ACTIVE:
 		return
 	advance_time(delta)
+
+
+func _process(delta: float) -> void:
+	if _rally_pennants.is_empty():
+		return
+	_rally_anim_t += delta
+	var sway := sin(_rally_anim_t * 3.8) * 0.16
+	for oid in _rally_pennants.keys():
+		var pen := _rally_pennants[oid] as Node3D
+		if pen != null and is_instance_valid(pen):
+			pen.rotation.y = sway
 
 
 func start_match(match_seed: int = DEFAULT_SEED) -> void:
@@ -83,10 +98,20 @@ func start_match(match_seed: int = DEFAULT_SEED) -> void:
 	hall_ids = boot["hall_ids"]
 	campfire_positions = boot.get("campfire_positions", {})
 
+	# Default gather point on start & restart is the campfire plaza outside each Town Hall
+	rally_points.clear()
+	for oid in hall_ids.keys():
+		var default_rally: Vector3 = campfire_positions.get(oid, state.entities[hall_ids[oid]]["position"] + Vector3(0.0, 0.0, 10.2 if int(oid) == 1 else -10.2))
+		rally_points[oid] = default_rally
+		production.set_rally_point(int(hall_ids[oid]), grid.world_to_cell(default_rally))
+
 	# Spawn 3D bonfire props + PYROLUX Lite fire VFX near each City Hall
 	_spawn_campfires()
 
-	# Send Player 1's starting workers from the City Hall gate to gather around the campfire
+	# Spawn AoE-style 3D waving gather-point flag for Player 1
+	_spawn_rally_flags()
+
+	# Send Player 1's starting workers from the City Hall gate to gather around the gather point / campfire
 	_gather_workers_at_campfire(1)
 
 	# Register the two fixed River Standard crossing sites
@@ -151,6 +176,103 @@ func _spawn_campfires() -> void:
 		holder.add_child(light)
 
 		fx_root.add_child(holder)
+
+
+func _spawn_rally_flags() -> void:
+	var fx_root := get_node_or_null("Effects") as Node3D
+	if fx_root == null:
+		return
+	for child in fx_root.get_children():
+		if child.name.begins_with("RallyFlag_"):
+			child.queue_free()
+	_rally_flags.clear()
+	_rally_pennants.clear()
+
+	if not rally_points.has(1):
+		return
+	var rpos: Vector3 = rally_points[1]
+	var holder := Node3D.new()
+	holder.name = "RallyFlag_1"
+	holder.position = rpos
+
+	# Gold pole
+	var pole := MeshInstance3D.new()
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.055
+	pole_mesh.bottom_radius = 0.07
+	pole_mesh.height = 2.6
+	pole.mesh = pole_mesh
+	pole.position = Vector3(0.0, 1.3, 0.0)
+	var gold_mat := StandardMaterial3D.new()
+	gold_mat.albedo_color = Color(0.92, 0.72, 0.24, 1.0)
+	gold_mat.metallic = 0.75
+	gold_mat.roughness = 0.28
+	pole.material_override = gold_mat
+	holder.add_child(pole)
+
+	# Gold finial ball
+	var finial := MeshInstance3D.new()
+	var ball := SphereMesh.new()
+	ball.radius = 0.12
+	ball.height = 0.24
+	finial.mesh = ball
+	finial.position = Vector3(0.0, 2.65, 0.0)
+	finial.material_override = gold_mat
+	holder.add_child(finial)
+
+	# Blue waving pennant pivoted at the pole edge
+	var pivot := Node3D.new()
+	pivot.name = "PennantPivot"
+	pivot.position = Vector3(0.0, 2.22, 0.0)
+	var pen := MeshInstance3D.new()
+	var pen_mesh := BoxMesh.new()
+	pen_mesh.size = Vector3(1.1, 0.62, 0.06)
+	pen.mesh = pen_mesh
+	pen.position = Vector3(0.55, 0.0, 0.0)
+	var flag_mat := StandardMaterial3D.new()
+	flag_mat.albedo_color = Color(0.18, 0.48, 0.94, 1.0)
+	flag_mat.emission_enabled = true
+	flag_mat.emission = Color(0.12, 0.36, 0.85, 1.0)
+	flag_mat.emission_energy_multiplier = 0.45
+	pen.material_override = flag_mat
+	pivot.add_child(pen)
+	holder.add_child(pivot)
+
+	# Subtle ground marker ring
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.48
+	torus.outer_radius = 0.62
+	ring.mesh = torus
+	ring.position = Vector3(0.0, 0.06, 0.0)
+	var ring_mat := StandardMaterial3D.new()
+	ring_mat.albedo_color = Color(0.28, 0.62, 1.0, 0.85)
+	ring_mat.emission_enabled = true
+	ring_mat.emission = Color(0.22, 0.56, 1.0, 1.0)
+	ring_mat.emission_energy_multiplier = 0.6
+	ring.material_override = ring_mat
+	holder.add_child(ring)
+
+	fx_root.add_child(holder)
+	_rally_flags[1] = holder
+	_rally_pennants[1] = pivot
+
+
+func set_rally_point(owner_id: int, world_pos: Vector3) -> void:
+	var cell := grid.world_to_cell(world_pos)
+	cell.x = clampi(cell.x, 1, grid.width - 2)
+	cell.y = clampi(cell.y, 1, grid.height - 2)
+	var clamped_world := grid.cell_to_world(cell)
+	rally_points[owner_id] = clamped_world
+	for pid in production.producers.keys():
+		if int(production.producers[pid]["owner_id"]) == owner_id:
+			production.set_rally_point(int(pid), cell)
+	if owner_id == 1:
+		if not _rally_flags.has(1) or not is_instance_valid(_rally_flags[1]):
+			_spawn_rally_flags()
+		else:
+			(_rally_flags[1] as Node3D).position = clamped_world
+		hud_message.emit("Gather point set")
 
 
 func _gather_workers_at_campfire(owner_id: int) -> void:
@@ -276,6 +398,8 @@ func step_tick() -> void:
 				_assign_worker_to_nearest_source(new_id, oid, &"wood" if (new_id % 2 == 0) else &"food")
 		combat.register_unit(new_id, oid, udef, wpos, def_id == &"bow")
 		vision.register_observer(new_id, oid, cell, udef.sight_m)
+		if oid == 1:
+			_send_unit_to_rally(new_id, oid, def_id)
 		entity_spawned.emit(new_id)
 
 	# 6. Step combat & clear dead entities
@@ -345,9 +469,61 @@ func issue_build(owner_id: int, building_id: StringName, origin_cell: Vector2i) 
 	vision.register_observer(bid, owner_id, center_cell, _building_sight_m(building_id))
 	if owner_id == 1 and building_id == &"house":
 		tutorial.record_event(&"house_placed")
+		_enqueue_house_settler(owner_id)
 	hud_message.emit("Placed %s foundation" % String(building_id))
 	entity_spawned.emit(bid)
 	return {"placed": true, "building_id": bid, "cell": origin_cell}
+
+
+func _enqueue_house_settler(owner_id: int) -> void:
+	if not hall_ids.has(owner_id):
+		return
+	var hid: int = int(hall_ids[owner_id])
+	if not production.producers.has(hid):
+		return
+	var p: Dictionary = production.producers[hid]
+	var q: Array = p["queue"]
+	if q.size() >= ProductionSystem.MAX_QUEUE_SLOTS:
+		return
+	var worker_def := definitions.get_unit(&"worker")
+	# Ensure a free pop slot is available for the house's incoming settler
+	var cur_used := production.get_pop_used(owner_id)
+	var cur_res := production.get_pop_reserved(owner_id)
+	var cur_cap := production.get_pop_cap(owner_id)
+	if cur_used + cur_res >= cur_cap:
+		production.set_player_pop(owner_id, cur_used, cur_cap + worker_def.pop_cost)
+	production.pop_reserved[owner_id] = cur_res + worker_def.pop_cost
+	q.append({
+		"unit_id": &"worker",
+		"train_time_s": 1.5,
+		"elapsed_s": 0.0,
+		"pop_cost": worker_def.pop_cost,
+		"paid_cost": {},
+		"ready_to_spawn": false,
+		"speed_mps": worker_def.speed_mps,
+	})
+	hud_message.emit("House placed — settler spawning from Town Hall!")
+
+
+func _send_unit_to_rally(entity_id: int, owner_id: int, def_id: StringName) -> void:
+	if not rally_points.has(owner_id) or not state.entities.has(entity_id):
+		return
+	var rpos: Vector3 = rally_points[owner_id]
+	var fire_pos: Vector3 = campfire_positions.get(owner_id, Vector3(-9999, 0, -9999))
+	var target_world := rpos
+	# If the gather point is still near the campfire, place unit evenly around the circle
+	if rpos.distance_to(fire_pos) <= 4.5:
+		var ang := fmod(float(entity_id) * 1.0472, TAU) # ~60 deg spacing
+		target_world = fire_pos + Vector3(cos(ang) * 2.7, 0.0, sin(ang) * 2.7)
+	else:
+		var ang := fmod(float(entity_id) * 2.3999, TAU) # golden-angle spread around flag
+		target_world = rpos + Vector3(cos(ang) * 1.6, 0.0, sin(ang) * 1.6)
+	var target_cell := grid.world_to_cell(target_world)
+	var spd := definitions.get_unit(def_id).speed_mps
+	var gid := _next_group_id
+	_next_group_id += 1
+	var single: Array[int] = [entity_id]
+	movement.issue_group_move(gid, single, target_cell, MovementSystem.Formation.LINE, grid, state.entities, spd)
 
 
 static func _building_sight_m(building_id: StringName) -> float:
