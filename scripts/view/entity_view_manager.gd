@@ -13,18 +13,22 @@ var _rings: Dictionary = {} # entity_id -> MeshInstance3D
 var _anims: Dictionary = {} # entity_id -> AnimationPlayer
 var _skels: Dictionary = {} # entity_id -> Dictionary {skel, rest, bones}
 var _last_pos: Dictionary = {} # entity_id -> Vector3
+var _move_hold: Dictionary = {} # entity_id -> float seconds remaining
+var _oneshot_hold: Dictionary = {} # entity_id -> float seconds remaining
 var _anim_phase: float = 0.0
 
 var _buildings_blue: Dictionary = {}
 var _buildings_red: Dictionary = {}
 var _glb_workers: Array[PackedScene] = []
+var _worker_is_female: Array[bool] = []
 var _glb_worker: PackedScene
 var _glb_guard: PackedScene
 var _glb_hall_fallback: PackedScene
 var _glb_yard_fallback: PackedScene
 var _glb_house_fallback: PackedScene
 var _glb_depot_fallback: PackedScene
-var _ual_lib: AnimationLibrary
+var _ual_lib_male: AnimationLibrary
+var _ual_lib_female: AnimationLibrary
 
 var _mat_team1: StandardMaterial3D
 var _mat_team2: StandardMaterial3D
@@ -49,19 +53,22 @@ func _ready() -> void:
 	_glb_yard_fallback = load("res://assets/models/buildings/B04_yard.glb") as PackedScene
 	_glb_house_fallback = load("res://assets/models/buildings/B02_house.glb") as PackedScene
 	_glb_depot_fallback = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
-	_ual_lib = load("res://assets/animations/universal/rts_villager_anims.tres") as AnimationLibrary
+	_ual_lib_male = load("res://assets/animations/universal/rts_villager_male_anims.tres") as AnimationLibrary
+	_ual_lib_female = load("res://assets/animations/universal/rts_villager_female_anims.tres") as AnimationLibrary
 
 	_glb_workers.clear()
-	for wp in [
-		"res://assets/models/units/quaternius_cc0/farmer_male.glb",
-		"res://assets/models/units/quaternius_cc0/villager_female_medieval.glb",
-		"res://assets/models/units/quaternius_cc0/villager_male_adventurer.glb",
-		"res://assets/models/units/quaternius_cc0/worker_female.glb",
-		"res://assets/models/units/quaternius_cc0/worker_male.glb",
+	_worker_is_female.clear()
+	for entry in [
+		["res://assets/models/units/quaternius_cc0/farmer_male.glb", false],
+		["res://assets/models/units/quaternius_cc0/villager_female_medieval.glb", true],
+		["res://assets/models/units/quaternius_cc0/villager_male_adventurer.glb", false],
+		["res://assets/models/units/quaternius_cc0/worker_female.glb", true],
+		["res://assets/models/units/quaternius_cc0/worker_male.glb", false],
 	]:
-		var ps := load(wp) as PackedScene
+		var ps := load(String(entry[0])) as PackedScene
 		if ps != null:
 			_glb_workers.append(ps)
+			_worker_is_female.append(bool(entry[1]))
 	_glb_worker = _glb_workers[0] if not _glb_workers.is_empty() else (load("res://assets/models/units/U01.glb") as PackedScene)
 	_glb_guard = load("res://assets/models/units/quaternius_cc0/knight_guard.glb") as PackedScene
 	if _glb_guard == null:
@@ -107,32 +114,51 @@ func _process(delta: float) -> void:
 		var prev_pos: Vector3 = _last_pos.get(eid, next_pos)
 		var move_vec := next_pos - prev_pos
 		move_vec.y = 0.0
-		var is_moving := move_vec.length() > maxf(0.01, delta * 0.35)
+		var moved_now := move_vec.length() > 0.002
+		var speed := move_vec.length() / maxf(delta, 0.001)
+		if moved_now:
+			_move_hold[eid] = 0.28
+		elif _move_hold.has(eid):
+			_move_hold[eid] = maxf(0.0, float(_move_hold[eid]) - delta)
+		var sim_moving := false
+		if not bool(rec.get("is_structure", false)) and _match.movement != null:
+			var mst: Dictionary = _match.movement.get_unit_state(eid)
+			if not mst.is_empty():
+				sim_moving = not bool(mst.get("arrived", true))
+		var is_moving := moved_now or sim_moving or float(_move_hold.get(eid, 0.0)) > 0.0
+		var is_running := is_moving and speed > 4.2
 		view.position = next_pos
 		_last_pos[eid] = next_pos
 		view.visible = _visible_to_player(rec)
 
 		# Face movement direction smoothly for units
-		if is_moving and not bool(rec.get("is_structure", false)):
+		if moved_now and not bool(rec.get("is_structure", false)):
 			var yaw := atan2(move_vec.x, move_vec.z)
 			view.rotation.y = yaw
 
+		# Let one-shot animations (Jump / Attack / Hit / Death) finish before switching back
+		if _oneshot_hold.has(eid) and float(_oneshot_hold[eid]) > 0.0:
+			_oneshot_hold[eid] = float(_oneshot_hold[eid]) - delta
+			continue
+
 		var is_gathering := bool(rec.get("gathering", false))
-		# Drive rigged unit animations (Chop / Attack / Walk / Idle)
+		# Drive rigged unit animations (Interact / Walk / Jog_Fwd / Sprint / Jump / Idle)
 		if _anims.has(eid):
 			var ap: AnimationPlayer = _anims[eid]
 			var is_guard: bool = rec.get("def_id") == &"guard"
 			var want := ""
 			if is_gathering:
 				want = _pick_anim(ap, ["Interact", "Fixing_Kneeling", "Chop", "Attack"])
+			elif is_running:
+				want = _pick_anim(ap, ["Jog_Fwd", "Sprint", "Run", "Walk"])
 			elif is_moving:
-				want = _pick_anim(ap, ["Walk", "Jog_Fwd", "Run"])
+				want = _pick_anim(ap, ["Walk", "Walking", "Jog_Fwd", "Run"])
 			else:
 				var idle_cands: Array[String] = ["Idle"]
 				if is_guard:
 					idle_cands = ["Sword_Idle", "Idle"]
 				want = _pick_anim(ap, idle_cands)
-			if want != "" and ap.current_animation != want:
+			if want != "" and (not ap.is_playing() or ap.current_animation != want):
 				ap.play(want)
 		elif _skels.has(eid):
 			_drive_procedural_pose(_skels[eid], float(eid) * 0.73, is_moving, is_gathering)
@@ -169,6 +195,8 @@ func clear_all() -> void:
 	_anims.clear()
 	_skels.clear()
 	_last_pos.clear()
+	_move_hold.clear()
+	_oneshot_hold.clear()
 
 
 func sync_all() -> void:
@@ -218,13 +246,21 @@ func _ensure_entity_view(entity_id: int) -> void:
 		model.scale = Vector3.ONE
 		model.position = Vector3.ZERO
 
-	# Cache AnimationPlayer (attach Universal Animation Library to Quaternius villagers!)
+	# Cache AnimationPlayer (attach gender-matched Universal Animation Library to Quaternius villagers!)
 	var ap := _find_animation_player(model)
-	if ap == null and not is_struct and _ual_lib != null and model.find_children("*", "Skeleton3D", true, false).size() > 0:
-		ap = AnimationPlayer.new()
-		ap.name = "UALPlayer"
-		model.add_child(ap)
-		ap.add_animation_library("", _ual_lib)
+	if ap == null and not is_struct and model.find_children("*", "Skeleton3D", true, false).size() > 0:
+		var use_female := false
+		if def_id == &"worker" and not _worker_is_female.is_empty():
+			use_female = _worker_is_female[abs(entity_id) % _worker_is_female.size()]
+		var lib: AnimationLibrary = _ual_lib_female if use_female else _ual_lib_male
+		if lib != null:
+			ap = AnimationPlayer.new()
+			ap.name = "UALPlayer"
+			ap.active = true
+			ap.speed_scale = 1.0
+			ap.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+			model.add_child(ap)
+			ap.add_animation_library("", lib)
 	if ap != null:
 		_anims[entity_id] = ap
 		var idle_cands: Array[String] = ["Idle"]
@@ -233,7 +269,9 @@ func _ensure_entity_view(entity_id: int) -> void:
 		var idle_name := _pick_anim(ap, idle_cands)
 		if idle_name != "":
 			ap.play(idle_name)
-			ap.seek(fmod(float(entity_id) * 0.61, maxf(0.1, ap.get_animation(idle_name).length)), true)
+			var anim_res := ap.get_animation(idle_name)
+			if anim_res != null:
+				ap.seek(fmod(float(entity_id) * 0.61, maxf(0.1, anim_res.length)), true)
 	elif not is_struct:
 		var sk_info := _capture_skeleton_rig(model, def_id)
 		if not sk_info.is_empty():
@@ -279,6 +317,8 @@ func _remove_entity_view(entity_id: int) -> void:
 	_anims.erase(entity_id)
 	_skels.erase(entity_id)
 	_last_pos.erase(entity_id)
+	_move_hold.erase(entity_id)
+	_oneshot_hold.erase(entity_id)
 
 
 func _on_selection_changed(selected_ids: Array[int]) -> void:
@@ -425,6 +465,19 @@ func _drive_procedural_pose(info: Dictionary, phase_off: float, is_moving: bool,
 	if bones.has("Torso"):
 		var q: Quaternion = rest["Torso"]
 		sk.set_bone_pose_rotation(bones["Torso"], q * Quaternion(Vector3(1, 0, 0), idle_breathe * 0.5 + (0.14 if is_gathering else 0.0)))
+
+
+func play_unit_anim(entity_id: int, anim_key: String, oneshot_s: float = 0.0) -> bool:
+	if not _anims.has(entity_id):
+		return false
+	var ap: AnimationPlayer = _anims[entity_id]
+	var found := _pick_anim(ap, [anim_key])
+	if found == "":
+		return false
+	ap.play(found)
+	if oneshot_s > 0.0:
+		_oneshot_hold[entity_id] = oneshot_s
+	return true
 
 
 func _find_animation_player(node: Node) -> AnimationPlayer:

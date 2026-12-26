@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.4 · 2026-12-26 · Fixed Idle/Walk/Run/Jump Animations Across All 6 Characters
+
+- **Root causes fixed**:
+  1. Female villager rigs (`villager_female_medieval.glb`, `worker_female.glb`) had a `94°` rest-pose delta twist when sharing the male library — updated `tools/retarget_ual.gd` to generate separate rest-matched libraries: `rts_villager_male_anims.tres` and `rts_villager_female_anims.tres`.
+  2. Added missing **`Jump`, `Jump_Start`, `Jump_Land`, `Sprint`** clips (`14` total clips per library).
+  3. Between 20 Hz simulation ticks, frame-delta position was `0` on intermediate frames, causing `EntityViewManager._process()` to constantly reset `Walk` back to `Idle`. Fixed with `0.28 s` movement hysteresis (`_move_hold`) plus `MovementSystem.get_unit_state(eid).arrived` tracking and one-shot playback hold (`play_unit_anim()`).
+- **Verified**: Added `tests/anim_verify_test.gd` — **46/46 bone-motion assertions PASS** across all 6 playable characters (`farmer_male`, `villager_male_adventurer`, `worker_male`, `villager_female_medieval`, `worker_female`, `knight_guard`). Live D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009`).
+
 ## 0.3.3 · 2026-12-26 · Universal Animation Library Retargeted & Live In-Game
 
 - **Found & organized**: Moved installed `Godot/AnimationLibrary_Godot_Standard.glb` (6.67 MB, CC0 1.0, 46 clips / 53 `DEF-*` bones) and `License.txt` into `assets/animations/universal/`. Added `.gdignore` and `.gitignore` entries for unused root `Unity/`, `Unreal Engine/`, `Godot/`, and setup PNGs.
