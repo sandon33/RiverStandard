@@ -146,9 +146,17 @@ func _process(delta: float) -> void:
 		_last_pos[eid] = next_pos
 		view.visible = _visible_to_player(rec)
 
-		# Smoothly interpolate facing yaw toward movement direction
+		# Smoothly interpolate facing yaw toward movement direction,
+		# or inward toward the town campfire when idling nearby
 		if moved_now and not is_struct:
 			_target_yaw[eid] = atan2(move_vec.x, move_vec.z)
+		elif not is_moving and not is_struct and not bool(rec.get("gathering", false)):
+			var oid := int(rec.get("owner_id", 1))
+			if _match.campfire_positions.has(oid):
+				var fpos: Vector3 = _match.campfire_positions[oid]
+				var to_fire := Vector3(fpos.x - next_pos.x, 0.0, fpos.z - next_pos.z)
+				if to_fire.length() > 0.25 and to_fire.length() <= 4.6:
+					_target_yaw[eid] = atan2(to_fire.x, to_fire.z)
 		if _target_yaw.has(eid) and not is_struct:
 			view.rotation.y = lerp_angle(view.rotation.y, float(_target_yaw[eid]), clampf(delta * 10.0, 0.0, 1.0))
 

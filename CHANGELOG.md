@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.4.1 · 2026-12-26 · Smaller Campfire & Round Inward-Facing Circle Formation
+
+- **Smaller cozy campfire (`scripts/sim/match.gd`)**: Scaled `bonfire.glb` to `0.62×`, Pyrolux `fire_campfire.tscn` to `0.55×` (`y = 0.14`), and warm `OmniLight3D` to `energy = 1.7` / `omni_range = 7.5 m`.
+- **Round formation facing the fire**:
+  - `scripts/sim/match.gd` (`_gather_workers_at_campfire()`): assigns each starting worker an evenly spaced circle slot (`radius = 2.7 m`) around the campfire on start and restart.
+  - `scripts/view/entity_view_manager.gd`: when idling within `4.6 m` of the team campfire, smoothly rotates units inward (`lerp_angle`) to face the flames.
+- **Verified**: Live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009` screenshot visually verified) and `tests/move_speed_regression_test.gd` (**PASS**, exact `2.20 m/s`).
+
 ## 0.4.0 · 2026-12-26 · Pyrolux Lite Campfire VFX & Spawn-to-Campfire Gathering
 
 - **Campfire prop downloaded (CC0 1.0)**: Added `assets/models/props/quaternius_cc0/bonfire.glb` (29.9 KB, Quaternius Medieval Village Pack via `trebeljahr/quaternius-showcase`) with `source_info.json` and `LICENSES.txt` updated.

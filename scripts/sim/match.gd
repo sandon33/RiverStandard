@@ -131,21 +131,21 @@ func _spawn_campfires() -> void:
 
 		if bonfire_scene != null:
 			var logs := bonfire_scene.instantiate() as Node3D
-			logs.scale = Vector3(1.15, 1.15, 1.15)
+			logs.scale = Vector3(0.62, 0.62, 0.62)
 			holder.add_child(logs)
 
 		if pyrolux_scene != null:
 			var fire_fx := pyrolux_scene.instantiate() as Node3D
-			fire_fx.position = Vector3(0.0, 0.25, 0.0)
-			fire_fx.scale = Vector3(1.1, 1.1, 1.1)
+			fire_fx.position = Vector3(0.0, 0.14, 0.0)
+			fire_fx.scale = Vector3(0.55, 0.55, 0.55)
 			holder.add_child(fire_fx)
 
 		var light := OmniLight3D.new()
-		light.position = Vector3(0.0, 1.2, 0.0)
+		light.position = Vector3(0.0, 0.85, 0.0)
 		light.light_color = Color(1.0, 0.62, 0.24, 1.0)
-		light.light_energy = 2.6
-		light.omni_range = 11.0
-		light.omni_attenuation = 1.4
+		light.light_energy = 1.7
+		light.omni_range = 7.5
+		light.omni_attenuation = 1.5
 		holder.add_child(light)
 
 		fx_root.add_child(holder)
@@ -155,7 +155,6 @@ func _gather_workers_at_campfire(owner_id: int) -> void:
 	if not campfire_positions.has(owner_id):
 		return
 	var fire_pos: Vector3 = campfire_positions[owner_id]
-	var fire_cell := grid.world_to_cell(fire_pos)
 	var worker_ids: Array[int] = []
 	for eid in state.entities.keys():
 		var rec: Dictionary = state.entities[eid]
@@ -164,9 +163,18 @@ func _gather_workers_at_campfire(owner_id: int) -> void:
 	if worker_ids.is_empty():
 		return
 	worker_ids.sort()
-	var gid := _next_group_id
-	_next_group_id += 1
-	movement.issue_group_move(gid, worker_ids, fire_cell, MovementSystem.Formation.SQUARE, grid, state.entities, definitions.get_unit(&"worker").speed_mps)
+	# Arrange workers evenly in a round circle (radius ~2.7 m) around the campfire
+	var radius := 2.7
+	var n := worker_ids.size()
+	var spd := definitions.get_unit(&"worker").speed_mps
+	for i in range(n):
+		var ang := (TAU * float(i)) / float(n)
+		var slot_world := fire_pos + Vector3(cos(ang) * radius, 0.0, sin(ang) * radius)
+		var slot_cell := grid.world_to_cell(slot_world)
+		var gid := _next_group_id
+		_next_group_id += 1
+		var single: Array[int] = [worker_ids[i]]
+		movement.issue_group_move(gid, single, slot_cell, MovementSystem.Formation.LINE, grid, state.entities, spd)
 
 
 func restart() -> void:
