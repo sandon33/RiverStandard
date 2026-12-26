@@ -2,6 +2,17 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.2.9 · 2026-12-26 · KayKit Team Buildings & Rigged Animated Characters Live In-Game
+
+- **Rigged & animated characters exported**: Exported `assets/mix/charactor/knight.blend` → `assets/models/units/U02_guard_rigged.glb` (actions: `Attack`, `Damaged`, `Die`, `Idle`, `Walk`) and `assets/mix/charactor/31/archer_version_3.blend` → `assets/models/units/U01_worker_rigged.glb` (actions: `Action`, `Attack`, `Die`, `Hit`, `Idle`, `Pose`, `Walk`) with normalized scales, armatures, skin weights, and NLA animation strips.
+- **KayKit CC0 team-colored buildings wired live**: Updated `scripts/view/entity_view_manager.gd` to render team-colored KayKit Medieval buildings (`blue/` for Player 1, `red/` for Player 2) with automatic AABB footprint scaling & grounding:
+  - `hall` → `building_castle_{blue,red}.gltf` (`7.2 m`)
+  - `house` → `building_home_A_{blue,red}.gltf` (`4.2 m`)
+  - `yard` → `building_barracks_{blue,red}.gltf` (`6.0 m`)
+  - `depot` → `building_lumbermill_{blue,red}.gltf` (`4.6 m`)
+- **Live unit animation & facing**: Units smoothly face their movement direction and play `Idle` / `Walk` / `Chop` / `Attack` clips automatically, with royal-blue/crimson silhouettes for instant team readability.
+- **Verification**: Live D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009` screenshots visually verified) and `tests/hud_buttons_test.gd` **PASS 11/11**.
+
 ## 0.2.8 · 2026-12-26 · Fresh CC0 Medieval RTS Asset Packs (KayKit)
 
 - **Installed skill**: Added `asset-library-finder` under `.agents/skills/asset-library-finder/` with root set to `e:\WORK\GAME\Vasu\vasu` and all 7 reusable agent actions/prompts.

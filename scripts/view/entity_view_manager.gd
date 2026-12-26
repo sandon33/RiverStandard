@@ -1,22 +1,26 @@
 class_name EntityViewManager
 extends Node3D
 
-## Binds MatchState.entities to live 3D nodes using exported Blender GLBs
-## (B01_hall, B04_yard, U01, U02_guard) and tagged placeholders (house, depot).
-## Displays 3D brass selection rings, team discs, and U01 Chop animation.
+## Binds MatchState.entities to live 3D nodes:
+## - Fresh CC0 KayKit Medieval team-colored buildings (Castle/Hall, House, Barracks/Yard, Lumbermill/Depot)
+## - Rigged & animated unit models (U01_worker_rigged.glb, U02_guard_rigged.glb) with fallback to U01/U02
+## Displays 3D brass selection rings, team discs, and drives Idle / Walk / Chop / Attack animations.
 
 var _match: MatchController
 var _match_input: MatchInput
 var _views: Dictionary = {} # entity_id -> Node3D
 var _rings: Dictionary = {} # entity_id -> MeshInstance3D
 var _anims: Dictionary = {} # entity_id -> AnimationPlayer
+var _last_pos: Dictionary = {} # entity_id -> Vector3
 
-var _glb_hall: PackedScene
-var _glb_yard: PackedScene
-var _glb_house: PackedScene
-var _glb_depot: PackedScene
+var _buildings_blue: Dictionary = {}
+var _buildings_red: Dictionary = {}
 var _glb_worker: PackedScene
 var _glb_guard: PackedScene
+var _glb_hall_fallback: PackedScene
+var _glb_yard_fallback: PackedScene
+var _glb_house_fallback: PackedScene
+var _glb_depot_fallback: PackedScene
 
 var _mat_team1: StandardMaterial3D
 var _mat_team2: StandardMaterial3D
@@ -24,27 +28,45 @@ var _mat_ring: StandardMaterial3D
 
 
 func _ready() -> void:
-	_glb_hall = load("res://assets/models/buildings/B01_hall_new.glb") as PackedScene
-	_glb_yard = load("res://assets/models/buildings/B04_yard.glb") as PackedScene
-	_glb_house = load("res://assets/models/buildings/B02_house.glb") as PackedScene
-	_glb_depot = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
-	_glb_worker = load("res://assets/models/units/U01.glb") as PackedScene
-	_glb_guard = load("res://assets/models/units/U02_guard.glb") as PackedScene
+	_buildings_blue = {
+		&"hall": load("res://assets/models/buildings/kaykit_medieval/blue/building_castle_blue.gltf") as PackedScene,
+		&"house": load("res://assets/models/buildings/kaykit_medieval/blue/building_home_A_blue.gltf") as PackedScene,
+		&"yard": load("res://assets/models/buildings/kaykit_medieval/blue/building_barracks_blue.gltf") as PackedScene,
+		&"depot": load("res://assets/models/buildings/kaykit_medieval/blue/building_lumbermill_blue.gltf") as PackedScene,
+	}
+	_buildings_red = {
+		&"hall": load("res://assets/models/buildings/kaykit_medieval/red/building_castle_red.gltf") as PackedScene,
+		&"house": load("res://assets/models/buildings/kaykit_medieval/red/building_home_A_red.gltf") as PackedScene,
+		&"yard": load("res://assets/models/buildings/kaykit_medieval/red/building_barracks_red.gltf") as PackedScene,
+		&"depot": load("res://assets/models/buildings/kaykit_medieval/red/building_lumbermill_red.gltf") as PackedScene,
+	}
+
+	_glb_hall_fallback = load("res://assets/models/buildings/B01_hall_new.glb") as PackedScene
+	_glb_yard_fallback = load("res://assets/models/buildings/B04_yard.glb") as PackedScene
+	_glb_house_fallback = load("res://assets/models/buildings/B02_house.glb") as PackedScene
+	_glb_depot_fallback = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
+
+	_glb_worker = load("res://assets/models/units/U01_worker_rigged.glb") as PackedScene
+	if _glb_worker == null:
+		_glb_worker = load("res://assets/models/units/U01.glb") as PackedScene
+	_glb_guard = load("res://assets/models/units/U02_guard_rigged.glb") as PackedScene
+	if _glb_guard == null:
+		_glb_guard = load("res://assets/models/units/U02_guard.glb") as PackedScene
 
 	_mat_team1 = StandardMaterial3D.new()
-	_mat_team1.albedo_color = Color(0.22, 0.37, 0.57, 1.0) # indigo team ring
+	_mat_team1.albedo_color = Color(0.22, 0.42, 0.72, 1.0)
 	_mat_team1.roughness = 0.85
 
 	_mat_team2 = StandardMaterial3D.new()
-	_mat_team2.albedo_color = Color(0.66, 0.27, 0.22, 1.0) # terracotta enemy ring
+	_mat_team2.albedo_color = Color(0.76, 0.25, 0.20, 1.0)
 	_mat_team2.roughness = 0.85
 
 	_mat_ring = StandardMaterial3D.new()
-	_mat_ring.albedo_color = Color(0.92, 0.78, 0.32, 1.0) # bright brass selection ring
+	_mat_ring.albedo_color = Color(0.95, 0.80, 0.30, 1.0)
 	_mat_ring.emission_enabled = true
-	_mat_ring.emission = Color(0.85, 0.68, 0.22, 1.0)
-	_mat_ring.emission_energy_multiplier = 0.8
-	_mat_ring.roughness = 0.4
+	_mat_ring.emission = Color(0.88, 0.70, 0.20, 1.0)
+	_mat_ring.emission_energy_multiplier = 0.85
+	_mat_ring.roughness = 0.35
 
 	_match = get_node_or_null("..") as MatchController
 	_match_input = get_node_or_null("../MatchInput") as MatchInput
@@ -58,7 +80,7 @@ func _ready() -> void:
 		_match_input.selection_changed.connect(_on_selection_changed)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _match == null:
 		return
 	for eid in _views.keys():
@@ -66,17 +88,40 @@ func _process(_delta: float) -> void:
 			continue
 		var rec: Dictionary = _match.state.entities[eid]
 		var view: Node3D = _views[eid]
-		view.position = rec.get("position", Vector3.ZERO)
+		var next_pos: Vector3 = rec.get("position", Vector3.ZERO)
+		var prev_pos: Vector3 = _last_pos.get(eid, next_pos)
+		var move_vec := next_pos - prev_pos
+		move_vec.y = 0.0
+		var is_moving := move_vec.length() > maxf(0.01, delta * 0.35)
+		view.position = next_pos
+		_last_pos[eid] = next_pos
 		view.visible = _visible_to_player(rec)
-		# Drive U01 Chop animation while gathering
+
+		# Face movement direction smoothly for units
+		if is_moving and not bool(rec.get("is_structure", false)):
+			var yaw := atan2(move_vec.x, move_vec.z)
+			view.rotation.y = yaw
+
+		# Drive rigged unit animations (Chop / Attack / Walk / Idle)
 		if _anims.has(eid):
 			var ap: AnimationPlayer = _anims[eid]
 			var is_gathering := bool(rec.get("gathering", false))
-			if is_gathering and ap.has_animation("Chop"):
-				if not ap.is_playing() or ap.current_animation != "Chop":
-					ap.play("Chop")
-			elif ap.is_playing():
-				ap.stop()
+			var want := ""
+			if is_gathering:
+				want = _pick_anim(ap, ["Chop", "Attack", "Action"])
+			elif is_moving:
+				want = _pick_anim(ap, ["Walk", "Run"])
+			else:
+				want = _pick_anim(ap, ["Idle"])
+			if want != "" and ap.current_animation != want:
+				ap.play(want)
+
+
+func _pick_anim(ap: AnimationPlayer, candidates: Array[String]) -> String:
+	for c in candidates:
+		if ap.has_animation(c):
+			return c
+	return ""
 
 
 func _visible_to_player(rec: Dictionary) -> bool:
@@ -96,6 +141,7 @@ func clear_all() -> void:
 	_views.clear()
 	_rings.clear()
 	_anims.clear()
+	_last_pos.clear()
 
 
 func sync_all() -> void:
@@ -127,26 +173,35 @@ func _ensure_entity_view(entity_id: int) -> void:
 
 	var root_n := Node3D.new()
 	root_n.name = "Entity_%d_%s" % [entity_id, String(def_id)]
-	root_n.position = rec.get("position", Vector3.ZERO)
+	var start_pos: Vector3 = rec.get("position", Vector3.ZERO)
+	root_n.position = start_pos
+	_last_pos[entity_id] = start_pos
 	root_n.visible = _visible_to_player(rec)
 
-	var model: Node3D = _instantiate_model(def_id)
+	var model: Node3D = _instantiate_model(def_id, owner_id)
 	root_n.add_child(model)
-	if def_id == &"hall" and _glb_hall != null:
-		# Face courtyard toward south/camera, apply crisp PBR materials, add team flag pole
-		model.rotation_degrees = Vector3(0.0, 0.0, 0.0)
-		_apply_hall_materials(model)
-		var team_mat := _mat_team1 if owner_id == 1 else _mat_team2
-		_hall_piece(root_n, Vector3(0.0, 6.4, 0.0), Vector3(0.14, 2.2, 0.14), team_mat)
-		_hall_piece(root_n, Vector3(0.8, 7.1, 0.0), Vector3(1.5, 0.9, 0.06), team_mat)
 
-	# Cache AnimationPlayer for rigged U01 workers
+	# Normalize KayKit building & rigged unit scale/grounding automatically
+	if is_struct:
+		var target_w := 7.2 if def_id == &"hall" else (6.0 if def_id == &"yard" else (4.2 if def_id == &"house" else 4.6))
+		_fit_to_footprint(model, target_w)
+		model.rotation_degrees.y = 180.0 if owner_id == 2 else 0.0
+	else:
+		var target_h := 1.95 if def_id == &"guard" else 1.85
+		_fit_to_height(model, target_h)
+		# Add subtle team tint override if material is untextured grey/beige
+		_tint_unit_team(model, owner_id)
+
+	# Cache AnimationPlayer for rigged units
 	var ap := _find_animation_player(model)
 	if ap != null:
 		_anims[entity_id] = ap
+		var idle_name := _pick_anim(ap, ["Idle"])
+		if idle_name != "":
+			ap.play(idle_name)
 
 	# Team indicator base disc
-	var base_radius := 4.2 if def_id == &"hall" else (3.1 if def_id == &"yard" else (1.9 if is_struct else 0.55))
+	var base_radius := 4.4 if def_id == &"hall" else (3.1 if def_id == &"yard" else (2.0 if is_struct else 0.62))
 	var team_disc := MeshInstance3D.new()
 	var dm := CylinderMesh.new()
 	dm.top_radius = base_radius
@@ -182,6 +237,7 @@ func _remove_entity_view(entity_id: int) -> void:
 		_views.erase(entity_id)
 	_rings.erase(entity_id)
 	_anims.erase(entity_id)
+	_last_pos.erase(entity_id)
 
 
 func _on_selection_changed(selected_ids: Array[int]) -> void:
@@ -191,130 +247,84 @@ func _on_selection_changed(selected_ids: Array[int]) -> void:
 			ring.visible = selected_ids.has(int(eid))
 
 
-func _instantiate_model(def_id: StringName) -> Node3D:
-	if def_id == &"hall" and _glb_hall != null:
-		return _glb_hall.instantiate() as Node3D
-	if def_id == &"yard" and _glb_yard != null:
-		return _glb_yard.instantiate() as Node3D
-	if def_id == &"house" and _glb_house != null:
-		return _glb_house.instantiate() as Node3D
-	if def_id == &"depot" and _glb_depot != null:
-		return _glb_depot.instantiate() as Node3D
+func _instantiate_model(def_id: StringName, owner_id: int) -> Node3D:
+	var bmap := _buildings_blue if owner_id == 1 else _buildings_red
+	if bmap.has(def_id) and bmap[def_id] != null:
+		return (bmap[def_id] as PackedScene).instantiate() as Node3D
+
+	if def_id == &"hall" and _glb_hall_fallback != null:
+		return _glb_hall_fallback.instantiate() as Node3D
+	if def_id == &"yard" and _glb_yard_fallback != null:
+		return _glb_yard_fallback.instantiate() as Node3D
+	if def_id == &"house" and _glb_house_fallback != null:
+		return _glb_house_fallback.instantiate() as Node3D
+	if def_id == &"depot" and _glb_depot_fallback != null:
+		return _glb_depot_fallback.instantiate() as Node3D
 	if def_id == &"worker" and _glb_worker != null:
 		return _glb_worker.instantiate() as Node3D
 	if def_id == &"guard" and _glb_guard != null:
 		return _glb_guard.instantiate() as Node3D
 
-	# Clearly tagged placeholder geometry for house/depot/bow/rider/ram
 	var ph := MeshInstance3D.new()
 	ph.set_meta("placeholder", true)
 	var bm := BoxMesh.new()
-	var mat := StandardMaterial3D.new()
-	mat.roughness = 0.9
-	match def_id:
-		&"house":
-			bm.size = Vector3(3.4, 2.2, 3.4)
-			ph.position = Vector3(0, 1.1, 0)
-			mat.albedo_color = Color(0.76, 0.63, 0.44)
-		&"depot":
-			bm.size = Vector3(3.6, 1.8, 3.6)
-			ph.position = Vector3(0, 0.9, 0)
-			mat.albedo_color = Color(0.62, 0.48, 0.34)
-		_:
-			bm.size = Vector3(0.7, 1.6, 0.7)
-			ph.position = Vector3(0, 0.8, 0)
-			mat.albedo_color = Color(0.68, 0.52, 0.38)
+	bm.size = Vector3(0.7, 1.6, 0.7)
+	ph.position = Vector3(0, 0.8, 0)
 	ph.mesh = bm
-	ph.material_override = mat
 	return ph
 
 
-func _detail_hall(model: Node3D, dye: Material) -> void:
-	var roof := ShaderMaterial.new()
-	roof.shader = preload("res://shaders/hall_roof.gdshader")
-	for part in model.find_children("*", "MeshInstance3D", true, false):
-		for i in part.mesh.get_surface_count():
-			var mat: Material = part.mesh.surface_get_material(i)
-			if mat and mat.resource_name == "M_Reed":
-				part.set_surface_override_material(i, roof)
-	var timber := StandardMaterial3D.new()
-	timber.albedo_color = Color("#593b2a")
-	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color("#998269")
-	_hall_piece(model, Vector3(0, .23, 0), Vector3(8.2,.46,8.2), stone)
-	_hall_piece(model, Vector3(0, 3.08, 0), Vector3(8.7,.24,8.7), timber)
-	for x in [-3.9, -1.1, 1.1, 3.9]:
-		_hall_piece(model, Vector3(x,1.6,4), Vector3(.24,3.2,.28), timber)
-	for x in [-2.5, 2.5]:
-		_hall_piece(model, Vector3(x,1.87,4.04), Vector3(1.3,1.42,.14), timber)
-		_hall_piece(model, Vector3(x,1.87,4.13), Vector3(.2,1.42,.1), stone)
-		_hall_piece(model, Vector3(x,1.1,4.1), Vector3(1.6,.14,.35), stone)
-	_hall_piece(model, Vector3(0,1.3,4.1), Vector3(2,2.6,.28), timber)
-	_hall_piece(model, Vector3(0,2.65,4.5), Vector3(2.7,.22,1.3), dye)
-	_hall_piece(model, Vector3(0,.16,4.55), Vector3(2.7,.32,1.1), stone)
-	_hall_piece(model, Vector3(1,7.18,0), Vector3(2,1.24,.07), dye)
-	_hall_piece(model, Vector3(.55,7.18,0), Vector3(.19,1.25,.09), stone)
-
-
-func _apply_hall_materials(model: Node3D) -> void:
-	var palette := {
-		"rooftile2": Color(0.58, 0.21, 0.10),
-		"main plaster": Color(0.82, 0.76, 0.66),
-		"ground": Color(0.50, 0.41, 0.28),
-		"training_grounds": Color(0.52, 0.43, 0.29),
-		"Stone": Color(0.42, 0.40, 0.37),
-		"wood beams": Color(0.22, 0.13, 0.08),
-		"wood.002": Color(0.18, 0.11, 0.06),
-		"light wood": Color(0.48, 0.35, 0.19),
-		"Barrel Wood": Color(0.42, 0.29, 0.15),
-		"Material.003": Color(0.26, 0.16, 0.08),
-		"Material.004": Color(0.23, 0.40, 0.13),
-		"Material.020": Color(0.48, 0.40, 0.27),
-		"glass": Color(0.18, 0.24, 0.30),
-		"metal": Color(0.36, 0.38, 0.42),
-		"Silver": Color(0.68, 0.70, 0.72),
-		"door metal": Color(0.14, 0.14, 0.16),
-		"Leather": Color(0.19, 0.13, 0.08),
-		"Archery target": Color(0.54, 0.38, 0.21),
-		"Material": Color(0.58, 0.48, 0.36),
-	}
-	var cache: Dictionary = {}
-	for key in palette.keys():
-		var m := StandardMaterial3D.new()
-		m.albedo_color = palette[key]
-		if key in ["metal", "Silver", "door metal"]:
-			m.metallic = 0.7
-			m.roughness = 0.38
-		elif key == "glass":
-			m.roughness = 0.2
+func _compute_aabb(node: Node3D) -> AABB:
+	var combined := AABB()
+	var has_box := false
+	for child in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := child as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var local_box: AABB = mi.mesh.get_aabb()
+		var xf := node.global_transform.affine_inverse() * mi.global_transform if node.is_inside_tree() else mi.transform
+		var world_box := xf * local_box
+		if not has_box:
+			combined = world_box
+			has_box = true
 		else:
-			m.roughness = 0.88
-		cache[key] = m
-	var fallback := StandardMaterial3D.new()
-	fallback.albedo_color = Color(0.52, 0.44, 0.34)
-	fallback.roughness = 0.9
+			combined = combined.merge(world_box)
+	return combined if has_box else AABB(Vector3(-1, 0, -1), Vector3(2, 2, 2))
 
-	for part in model.find_children("*", "MeshInstance3D", true, false):
-		var mi := part as MeshInstance3D
+
+func _fit_to_footprint(model: Node3D, target_width: float) -> void:
+	var box := _compute_aabb(model)
+	var max_horiz := maxf(box.size.x, maxf(box.size.z, 0.001))
+	var s := target_width / max_horiz
+	model.scale = Vector3(s, s, s)
+	var center_x := (box.position.x + box.end.x) * 0.5
+	var center_z := (box.position.z + box.end.z) * 0.5
+	model.position = Vector3(-center_x * s, -box.position.y * s, -center_z * s)
+
+
+func _fit_to_height(model: Node3D, target_height: float) -> void:
+	var box := _compute_aabb(model)
+	var raw_h := maxf(box.size.y, 0.001)
+	var s := target_height / raw_h
+	model.scale = Vector3(s, s, s)
+	model.position = Vector3(0.0, -box.position.y * s, 0.0)
+
+
+func _tint_unit_team(model: Node3D, owner_id: int) -> void:
+	var mat := StandardMaterial3D.new()
+	# Crisp deep royal blue / warm crimson so rigged silhouettes pop against bright grass
+	mat.albedo_color = Color(0.18, 0.34, 0.62) if owner_id == 1 else Color(0.68, 0.22, 0.18)
+	mat.roughness = 0.62
+	mat.metallic = 0.08
+	for child in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := child as MeshInstance3D
 		if mi.mesh == null:
 			continue
 		for i in range(mi.mesh.get_surface_count()):
 			var orig: Material = mi.mesh.surface_get_material(i)
-			var mname := orig.resource_name if orig != null else ""
-			if cache.has(mname):
-				mi.set_surface_override_material(i, cache[mname])
-			else:
-				mi.set_surface_override_material(i, fallback)
-
-
-func _hall_piece(parent: Node3D, pos: Vector3, size: Vector3, mat: Material) -> void:
-	var piece := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	piece.mesh = box
-	piece.material_override = mat
-	piece.position = pos
-	parent.add_child(piece)
+			var std := orig as StandardMaterial3D
+			if std == null or std.albedo_texture == null:
+				mi.set_surface_override_material(i, mat)
 
 
 func _find_animation_player(node: Node) -> AnimationPlayer:
