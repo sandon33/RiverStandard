@@ -4,12 +4,12 @@ extends Node3D
 ## Angled RTS camera rig (height clamped to 14–52 m per docs/ui_ux.md).
 
 const MIN_HEIGHT_M: float = 14.0
-const MAX_HEIGHT_M: float = 52.0
-const DEFAULT_HEIGHT_M: float = 28.0
-const PAN_SPEED_MPS: float = 24.0
-const ZOOM_STEP_M: float = 3.0
+const MAX_HEIGHT_M: float = 84.0
+const DEFAULT_HEIGHT_M: float = 34.0
+const PAN_SPEED_MPS: float = 34.0
+const ZOOM_STEP_M: float = 4.0
 const ROTATE_SPEED_RAD: float = 1.6
-const PITCH_DEG: float = -50.0
+const PITCH_DEG: float = -48.0
 
 var height_m: float = DEFAULT_HEIGHT_M
 var yaw_rad: float = 0.0
@@ -28,6 +28,8 @@ func pan(local_dir_xz: Vector2, delta_s: float) -> void:
 	var right := Vector3(cos(yaw_rad), 0.0, -sin(yaw_rad))
 	var scale := clampf(height_m / DEFAULT_HEIGHT_M, 0.7, 1.8)
 	global_position += (right * d.x + forward * d.y) * PAN_SPEED_MPS * scale * delta_s
+	global_position.x = clampf(global_position.x, -12.0, 396.0)
+	global_position.z = clampf(global_position.z, -12.0, 396.0)
 
 
 func zoom(steps: float) -> void:

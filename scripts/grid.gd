@@ -22,15 +22,15 @@ const DIRS_8: Array[Vector2i] = [
 	Vector2i(-1, -1),
 ]
 
-var width: int = 96
-var height: int = 96
+var width: int = 192
+var height: int = 192
 var passability_revision: int = 0
 
 var _cells: PackedByteArray
 var _reserved: Dictionary = {} # int (flat index) -> int (owner/entity id)
 
 
-func _init(grid_width: int = 96, grid_height: int = 96) -> void:
+func _init(grid_width: int = 192, grid_height: int = 192) -> void:
 	resize(grid_width, grid_height)
 
 

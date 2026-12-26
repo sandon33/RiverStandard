@@ -138,6 +138,8 @@ func _process(delta: float) -> void:
 				unit_speed = udef.speed_mps
 		var is_running := is_moving and unit_speed >= 3.6
 
+		# Ground every entity flush on the undulating heightfield terrain
+		next_pos.y = WorldMacroAdapter.get_terrain_height(next_pos.x, next_pos.z)
 		# Smoothly interpolate world position (eliminates 20 Hz tick snapping)
 		if is_struct or view.position.distance_to(next_pos) > 4.0:
 			view.position = next_pos

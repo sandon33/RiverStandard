@@ -23,6 +23,10 @@ window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/lowland_forge/plugin.cfg", "res://addons/simplegrasstextured/plugin.cfg", "res://addons/terrain_texture_browser/plugin.cfg", "res://addons/viviWorldGen/plugin.cfg")
+
 [gui]
 
 common/auto_focus_strategy=1
@@ -39,3 +43,54 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+
+[shader_globals]
+
+lf_wind={
+"type": "vec4",
+"value": Vector4(1, 0, 0.3, 0.2)
+}
+lf_weather={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+lf_wind_phase={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+lf_water_wave={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+lf_water_dir={
+"type": "vec4",
+"value": Vector4(0, 0, 1, 0)
+}
+lf_player_pos={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+lf_player_vel={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+lf_fx_time={
+"type": "float",
+"value": 0.0
+}
+lf_player_trail_0={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1000)
+}
+lf_player_trail_1={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1000)
+}
+lf_player_trail_2={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1000)
+}
+lf_player_trail_3={
+"type": "vec4",
+"value": Vector4(0, 0, 0, -1000)
+}

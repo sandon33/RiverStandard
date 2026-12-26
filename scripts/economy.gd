@@ -12,6 +12,9 @@ const GATHER_RATE_PER_SEC: Dictionary = {
 	&"wood": 1.0,
 	&"stone": 0.8,
 	&"gold": 0.5,
+	&"copper": 0.65,
+	&"iron": 0.6,
+	&"sulfur": 0.55,
 }
 
 enum WorkerState {
@@ -44,6 +47,9 @@ func init_player_stock(owner_id: int, food: int = 200, wood: int = 180, stone: i
 		&"wood": wood,
 		&"stone": stone,
 		&"gold": gold,
+		&"copper": 0,
+		&"iron": 0,
+		&"sulfur": 0,
 	}
 
 

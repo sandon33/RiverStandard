@@ -2,6 +2,21 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.5.0 · 2026-12-26 · MapUpdateV1: 4× Coastal Valley, Multi-Layer PBR Terrain, 5 Mine Sites & Tall Forests
+
+- **Plugins enabled (`project.godot`)**: Enabled `lowland_forge`, `simplegrasstextured`, `terrain_texture_browser`, and `viviWorldGen`.
+- **16 fresh CC0 1.0 assets downloaded (`assets/models/resources/quaternius_map_v1/`)**: Tall pines (`Resource_PineTree`, `Resource_PineTree_Group`), broadleaf trees (`Resource_Tree1`, `Resource_Tree2`), mines & ore rocks (`Mine`, `Resource_Gold_1/2`, `Resource_Rock_1/2`, `Rock_Group`), mountain peaks (`MountainLarge_Single`, `Mountain_Group_1/2`), coastal wooden dock (`Dock_FirstAge`), and medieval ships (`Sail_ship`, `Viking_boat`) with `source_info.json`.
+- **4× map expansion (`192 × 192` cells = `384 × 384 m` playable / `~604 × 604 m` scenic vista)**:
+  - Expanded `NavGrid`, `VisionSystem`, `FogOverlay`, `CameraRig` (`MAX_HEIGHT_M = 84 m`, clamped bounds), and `TwinFordsGenerator`.
+  - Added `scripts/sim/world_macro_adapter.gd` as the single source of truth for terrain height, organic winding S-curve river, dirt roads, western ocean coastline, and northern mountain rim.
+  - Updated `EntityViewManager`, `MatchController` (campfires & rally flag), and `TerrainRenderer` to ground every entity flush on `WorldMacroAdapter.get_terrain_height(x, z)`.
+- **5 distinct mine sites (`scripts/sim/map_generator.gd`, `scripts/economy.gd`, `scripts/view/terrain_renderer.gd`)**: Added mirrored **Copper, Iron, Stone, Gold, and Sulfur** deposits with `Mine.glb`/rock silhouettes, mineral-tinted boulders, rocky scree ground pads, and gather rates in `EconomySystem`.
+- **Multi-layer PBR terrain & water shaders**:
+  - `shaders/coastal_terrain.gdshader` blends **all 8 bundled PBR sets** from `addons/terrain_texture_browser/samples/` (`Grass1`, `Grass3`, `Ground1`, `Ground5`, `Dirt2`, `Sand1`, `Rocks3`, `Rocks6`) + 3 normal maps via height, triplanar slope, dirt-road spline, shore/sand mask, mine-pad mask, and forest moss mask.
+  - `shaders/coastal_water.gdshader` renders smooth multi-directional wave ripples, Fresnel sky sheen, shallow-to-deep turquoise/slate gradient, and sunlit crest highlights.
+- **Dense tall forests, grass & live winding minimap**: Scattered 170+ tall scenic pines (`8.5–13.5×`), 42+ coastal/valley rock groups, 600 MultiMesh meadow grass tufts, 124 gatherable trees, mountain peaks, wooden pier, Sail ship, and Viking boat. Updated `scripts/view/minimap_view.gd` to render the actual winding river, coastal sea, and shifted ford crossings.
+- **Verified**: `tests/hud_buttons_test.gd` (**PASS**), live D3D12 `tests/e2e_playable_test.gd` (**PASS: E2E TEST 01–TEST 12**, `1920×1009`), and 5 live D3D12 showcase captures inspected under `docs/evidence/map_update_v1/` (`01_settlement_plaza.png`, `02_valley_river_fords.png`, `03_coast_pier_ships.png`, `04_mountain_backdrop.png`, `05_mine_sites.png`).
+
 ## 0.4.6 · 2026-12-26 · Continuous Village Settler Migration Up to Max Pop Cap
 
 - **Continuous settler migration (`scripts/sim/match.gd`)**: Once a House is placed, `_settler_migration_active` triggers `_step_settler_migration()` every `4.0 s` to queue settlers one by one from the Town Hall (each taking `1.5 s` and walking straight to the gather-point flag) until population reaches the full housing cap (e.g. `15/15`, or higher as more houses are built). Resets cleanly on restart so matches still start calmly at `6/10`.

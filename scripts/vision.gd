@@ -13,8 +13,8 @@ enum VisibilityState {
 
 const UPDATE_INTERVAL_TICKS: int = 4
 
-var width: int = 96
-var height: int = 96
+var width: int = 192
+var height: int = 192
 var cell_size_m: float = 2.0
 
 var _explored: Dictionary = {} # team_id -> PackedByteArray
@@ -25,7 +25,7 @@ var _structure_memory: Dictionary = {} # team_id -> Dictionary[entity_id, Dictio
 var _ticks_since_update: int = 0
 
 
-func _init(grid_width: int = 96, grid_height: int = 96, p_cell_size_m: float = 2.0) -> void:
+func _init(grid_width: int = 192, grid_height: int = 192, p_cell_size_m: float = 2.0) -> void:
 	width = grid_width
 	height = grid_height
 	cell_size_m = p_cell_size_m

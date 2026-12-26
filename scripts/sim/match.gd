@@ -156,6 +156,7 @@ func _spawn_campfires() -> void:
 
 	for oid in campfire_positions.keys():
 		var fpos: Vector3 = campfire_positions[oid]
+		fpos.y = WorldMacroAdapter.get_terrain_height(fpos.x, fpos.z)
 		var holder := Node3D.new()
 		holder.name = "Campfire_%d" % int(oid)
 		holder.position = fpos
@@ -197,6 +198,7 @@ func _spawn_rally_flags() -> void:
 	if not rally_points.has(1):
 		return
 	var rpos: Vector3 = rally_points[1]
+	rpos.y = WorldMacroAdapter.get_terrain_height(rpos.x, rpos.z)
 	var holder := Node3D.new()
 	holder.name = "RallyFlag_1"
 	holder.position = rpos
@@ -269,6 +271,7 @@ func set_rally_point(owner_id: int, world_pos: Vector3) -> void:
 	cell.x = clampi(cell.x, 1, grid.width - 2)
 	cell.y = clampi(cell.y, 1, grid.height - 2)
 	var clamped_world := grid.cell_to_world(cell)
+	clamped_world.y = WorldMacroAdapter.get_terrain_height(clamped_world.x, clamped_world.z)
 	rally_points[owner_id] = clamped_world
 	for pid in production.producers.keys():
 		if int(production.producers[pid]["owner_id"]) == owner_id:
@@ -559,7 +562,7 @@ func _send_unit_to_rally(entity_id: int, owner_id: int, def_id: StringName) -> v
 static func _building_sight_m(building_id: StringName) -> float:
 	match building_id:
 		&"hall":
-			return 30.0
+			return 36.0
 		&"tower":
 			return 26.0
 		&"yard", &"stable", &"workshop", &"depot":

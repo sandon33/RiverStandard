@@ -19,15 +19,18 @@ func _ready() -> void:
 	if sh == null:
 		return
 
-	var w := 96
-	var h := 96
+	var w := 192
+	var h := 192
+	if _match != null and _match.vision != null:
+		w = _match.vision.width
+		h = _match.vision.height
 	var map_w := float(w) * NavGrid.CELL_SIZE_M
 	var map_h := float(h) * NavGrid.CELL_SIZE_M
 
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(map_w, map_h)
 	mesh = pm
-	position = Vector3(map_w * 0.5, 4.8, map_h * 0.5) # hovers cleanly above ground & low units
+	position = Vector3(map_w * 0.5, 6.2, map_h * 0.5) # hovers cleanly above undulating terrain & low units
 
 	_image = Image.create(w, h, false, Image.FORMAT_R8)
 	_image.fill(Color(0.0, 0.0, 0.0, 1.0))

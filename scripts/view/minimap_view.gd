@@ -50,32 +50,58 @@ func _draw() -> void:
 			var tp := center + Vector2(cos(ang), sin(ang)) * dist
 			draw_circle(tp, rng.randf_range(5.0, 9.5), Color(0.17, 0.25, 0.11, 0.72))
 
-		# River strip (cols 45..50 -> X 90..102 m) clipped cleanly to circle
-		var rx_norm := (96.0 / map_w) * 2.0 - 1.0
-		var rx := center.x + rx_norm * radius
-		var half_rw := (6.5 / map_w) * 2.0 * radius
+		# Western coastal sea tint (strictly non-self-intersecting)
+		var coast_left := PackedVector2Array()
+		var coast_right := PackedVector2Array()
+		var coast_wx := WorldMacroAdapter.SEA_WEST_EDGE_M + 8.0
+		var coast_cx := center.x + ((coast_wx / map_w) * 2.0 - 1.0) * radius
+		for i in range(25):
+			var t := float(i) / 24.0
+			var y := lerpf(center.y - radius + 2.0, center.y + radius - 2.0, t)
+			var dy := y - center.y
+			var max_dx := sqrt(maxf(0.0, radius * radius - dy * dy))
+			var x_left := center.x - max_dx
+			var x_right := minf(coast_cx, center.x + max_dx)
+			if x_right > x_left + 1.0:
+				coast_left.append(Vector2(x_left, y))
+				coast_right.append(Vector2(x_right, y))
+		if coast_left.size() >= 2:
+			var coast_pts := PackedVector2Array()
+			for pt in coast_left:
+				coast_pts.append(pt)
+			for i in range(coast_right.size() - 1, -1, -1):
+				coast_pts.append(coast_right[i])
+			draw_colored_polygon(coast_pts, Color(0.14, 0.34, 0.50, 0.95))
+
+		# Actual winding valley river clipped cleanly to circle
+		var half_rw := ((WorldMacroAdapter.RIVER_HALF_WIDTH_M + 1.0) / map_w) * 2.0 * radius
 		var river_pts := PackedVector2Array()
-		var steps := 24
+		var steps := 32
 		for i in range(steps + 1):
 			var t := float(i) / float(steps)
+			var wz := t * map_h
+			var rx := center.x + ((WorldMacroAdapter.river_center_x(wz) / map_w) * 2.0 - 1.0) * radius
 			var y := lerpf(center.y - radius + 2.0, center.y + radius - 2.0, t)
 			var dy := y - center.y
 			var max_dx := sqrt(maxf(0.0, radius * radius - dy * dy))
-			var x_off := sin(t * PI * 2.0) * 4.0
-			river_pts.append(Vector2(clampf(rx + x_off - half_rw, center.x - max_dx, center.x + max_dx), y))
+			river_pts.append(Vector2(clampf(rx - half_rw, center.x - max_dx, center.x + max_dx), y))
 		for i in range(steps, -1, -1):
 			var t := float(i) / float(steps)
+			var wz := t * map_h
+			var rx := center.x + ((WorldMacroAdapter.river_center_x(wz) / map_w) * 2.0 - 1.0) * radius
 			var y := lerpf(center.y - radius + 2.0, center.y + radius - 2.0, t)
 			var dy := y - center.y
 			var max_dx := sqrt(maxf(0.0, radius * radius - dy * dy))
-			var x_off := sin(t * PI * 2.0) * 4.0
-			river_pts.append(Vector2(clampf(rx + x_off + half_rw, center.x - max_dx, center.x + max_dx), y))
-		draw_colored_polygon(river_pts, Color(0.24, 0.44, 0.56, 1.0))
+			river_pts.append(Vector2(clampf(rx + half_rw, center.x - max_dx, center.x + max_dx), y))
+		draw_colored_polygon(river_pts, Color(0.24, 0.50, 0.62, 1.0))
 
-		# Two sandy ford crossings
-		for fz in [54.0, 138.0]:
-			var fp := _map_to_circle(96.0, fz, map_w, map_h, center, radius)
-			draw_rect(Rect2(fp - Vector2(half_rw + 3.0, 5.0), Vector2((half_rw + 3.0) * 2.0, 10.0)), Color(0.76, 0.65, 0.42, 1.0))
+		# Two sandy ford crossings following the actual winding river X
+		for fkey in ["ford_north", "ford_south"]:
+			if _match.map_data.has(fkey):
+				var fc: Vector2i = _match.map_data[fkey]
+				var fw := _match.grid.cell_to_world(fc)
+				var fp := _map_to_circle(fw.x, fw.z, map_w, map_h, center, radius)
+				draw_rect(Rect2(fp - Vector2(half_rw + 2.5, 4.0), Vector2((half_rw + 2.5) * 2.0, 8.0)), Color(0.78, 0.68, 0.44, 1.0))
 
 		# Permitted entities only (fog-filtered via VisionSystem)
 		var perm := _match.vision.get_permitted_view(1, _match.state.entities, _match.state.tick)
