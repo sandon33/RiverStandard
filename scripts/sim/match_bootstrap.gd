@@ -53,7 +53,7 @@ static func setup_mirrored_match(
 		var exit_world := grid.cell_to_world(exit_cell)
 
 		# Place warm town campfire in front of each City Hall (clear of hall footprint)
-		var fire_offset := Vector3(0.0, 0.0, 7.6) if oid == 1 else Vector3(0.0, 0.0, -7.6)
+		var fire_offset := Vector3(0.0, 0.0, 10.2) if oid == 1 else Vector3(0.0, 0.0, -10.2)
 		var fire_world := hall_world + fire_offset
 		campfire_positions[oid] = fire_world
 

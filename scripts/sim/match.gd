@@ -138,6 +138,8 @@ func _spawn_campfires() -> void:
 			var fire_fx := pyrolux_scene.instantiate() as Node3D
 			fire_fx.position = Vector3(0.0, 0.14, 0.0)
 			fire_fx.scale = Vector3(0.55, 0.55, 0.55)
+			fire_fx.set("smoke", 0)
+			fire_fx.set("smoke_opacity", 0.0)
 			holder.add_child(fire_fx)
 
 		var light := OmniLight3D.new()

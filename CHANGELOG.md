@@ -2,6 +2,12 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.4.2 · 2026-12-26 · Campfire Black Smoke Removed & Repositioned Away from City Hall
+
+- **Black smoke disabled (`scripts/sim/match.gd`)**: Set `smoke = 0` and `smoke_opacity = 0.0` on the spawned Pyrolux `fire_campfire.tscn` instance so flames emit clean warm glow without dark smoke plumes (leaving `addons/pyrolux_fx/` plugin files untouched).
+- **Moved campfire farther from City Hall (`scripts/sim/match_bootstrap.gd`)**: Updated `fire_offset` from `Vector3(0.0, 0.0, 7.6)` to `Vector3(0.0, 0.0, 10.2)` (`-10.2` for P2) as marked in screenshot; all 6 starting villagers continue to gather in a round circle (`r = 2.7 m`) facing inward toward the fire.
+- **Verified**: Live D3D12 `tests/e2e_playable_test.gd` (**PASS: E2E TEST 01–TEST 12**, `1920×1009`); visually inspected `docs/evidence/phase_33/03_house_and_new_worker.png` (zero black smoke, clean warm flame glow, proper spacing from City Hall gate).
+
 ## 0.4.1 · 2026-12-26 · Smaller Campfire & Round Inward-Facing Circle Formation
 
 - **Smaller cozy campfire (`scripts/sim/match.gd`)**: Scaled `bonfire.glb` to `0.62×`, Pyrolux `fire_campfire.tscn` to `0.55×` (`y = 0.14`), and warm `OmniLight3D` to `energy = 1.7` / `omni_range = 7.5 m`.
