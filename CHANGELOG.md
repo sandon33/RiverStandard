@@ -2,6 +2,13 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.5 · 2026-12-26 · World-Exact FK Retargeting Fix (Zero Twist / Zombie Arms)
+
+- **Root cause fixed**: Quaternius `farmer_male` / `villager_*` / `worker_*` `Skeleton3D` nodes are rotated `-90°` on X (Blender Z-up legacy transform) while `AnimationLibrary_Godot_Standard.glb`'s `Skeleton3D` is `0°` (Y-up). The previous retargeter applied local rest-space deltas without transforming through each `Skeleton3D` node's world basis, causing backward-leaning torsos and floating zombie arms.
+- **Exact FK fix**: Rewrote `tools/retarget_ual.gd` to sample true world-space animated forward kinematics at 30 fps (`G_dst_target = (G_src_now * G_src_rest^-1) * G_dst_rest`, propagated parent-to-child with `ual_world_q` and `ref_world_q`) and regenerated both `rts_villager_male_anims.tres` and `rts_villager_female_anims.tres` (14 clips each).
+- **Visually verified close-up in D3D12**: Inspected `Idle`, `Walk`, `Jog_Fwd` (Run), and `Jump` across all 5 villager/worker rigs — upright posture, natural relaxed arms, clean bent-knee strides, and mid-air jump balance with zero twist.
+- **Regression**: `tests/anim_verify_test.gd` (**46/46 PASS**) and live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**).
+
 ## 0.3.4 · 2026-12-26 · Fixed Idle/Walk/Run/Jump Animations Across All 6 Characters
 
 - **Root causes fixed**:
