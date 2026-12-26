@@ -4,6 +4,8 @@
 
 ## Current handoff
 
+Update `0.3.9` verified on 2026-12-26: fixed the **repeated right-click speed-stacking bug** in `scripts/movement.gd` — reassigned units are now removed from previous groups, emptied groups are pruned, and `step()` guards `st["group_id"] == gid`. Verified via `tests/move_speed_regression_test.gd` (**PASS**: 10 clicks → exact `2.20 m/s`, `0.1100 m/tick`, `active_groups=1`), `tests/qa04_movement_test.gd` (**PASS**), and live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**).
+
 Update `0.3.8` verified on 2026-12-26: eliminated gradual walk speed ramp-up (`Walk` → `Jog_Fwd` mid-walk) in `scripts/view/entity_view_manager.gd` by reading the unit's true constant `Definitions.get_unit(def_id).speed_mps` instead of dividing 20 Hz tick jumps by render `delta`. Workers now walk smoothly at a constant `speed_scale = 1.0` from step 1 to arrival. Verified live in D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`, 0 errors).
 
 Update `0.3.7` verified on 2026-12-26: fixed UAL's wide-legged (`0.532 m`), lifted-arm `Idle` stance in `tools/retarget_ual.gd` (all other clips untouched). Regenerated `rts_villager_male_anims.tres` & `rts_villager_female_anims.tres`. **Visually verified close-up in D3D12** — all 5 villager rigs now stand calmly with feet shoulder-width together and arms hanging straight beside their thighs with subtle breathing. Verified `tests/anim_verify_test.gd` (**46/46 PASS**) and live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**, `1920×1009`).

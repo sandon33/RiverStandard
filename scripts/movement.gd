@@ -115,6 +115,20 @@ func issue_group_move(
 	if coarse_path.is_empty():
 		return {"accepted": false, "reason": "unreachable"}
 
+	# Remove reassigned units from any previous group and prune emptied groups
+	var empty_gids: Array = []
+	for old_gid in _groups.keys():
+		if old_gid == group_id:
+			continue
+		var old_grp: Dictionary = _groups[old_gid]
+		var old_uids: Array = old_grp["unit_ids"]
+		for uid in valid_ids:
+			old_uids.erase(uid)
+		if old_uids.is_empty():
+			empty_gids.append(old_gid)
+	for egid in empty_gids:
+		_groups.erase(egid)
+
 	_groups[group_id] = {
 		"group_id": group_id,
 		"unit_ids": valid_ids,
@@ -179,6 +193,9 @@ func step(dt_s: float, grid: NavGrid, entities: Dictionary) -> Dictionary:
 			if not _unit_state.has(uid) or not entities.has(uid):
 				continue
 			var st: Dictionary = _unit_state[uid]
+			# Double-safety: never step a unit from a stale group
+			if int(st.get("group_id", -1)) != int(gid):
+				continue
 			var rec: Dictionary = entities[uid]
 			var pos: Vector3 = rec.get("position", Vector3.ZERO)
 			var cur_cell := grid.world_to_cell(pos)

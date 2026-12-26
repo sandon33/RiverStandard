@@ -2,6 +2,17 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.9 · 2026-12-26 · Fixed Repeated Right-Click Speed Stacking Bug
+
+- **Root cause fixed**: `MovementSystem.issue_group_move()` added reassigned units to a new group in `_groups` without removing them from previous groups, so `step()` moved the same unit `N` times per tick after `N` right-clicks (e.g., `5` clicks → `5×` speed) and leaked stale groups forever.
+- **Fix (`scripts/movement.gd`)**:
+  - Removes reassigned units from all previous groups and prunes emptied groups in `issue_group_move()`.
+  - Added `if int(st.get("group_id", -1)) != int(gid): continue` double-safety guard inside `step()`.
+- **Verified**:
+  - Added `tests/move_speed_regression_test.gd` — **PASS**: after 10 consecutive right-click move orders, `step_dist = 0.1100 m` (exact `2.20 m/s`) and `active_groups = 1` (0 stale groups).
+  - `tests/qa04_movement_test.gd` — **PASS** (`blocked_entries=0`).
+  - Live D3D12 `tests/e2e_playable_test.gd` — **PASS TEST 01–TEST 12** (`1920×1009`).
+
 ## 0.3.8 · 2026-12-26 · Constant Walk Speed (Eliminated Gradual Speed Ramp-Up)
 
 - **Root cause fixed**: `EntityViewManager._process()` previously computed `inst_speed = move_vec.length() / delta`, which spiked to `6.8 m/s` on 20 Hz tick frames, causing `_smooth_speed` EMA to gradually climb past `3.8` and switch mid-walk from `Walk` → `Jog_Fwd` (Run) while ramping `speed_scale` up to `1.35×`.
