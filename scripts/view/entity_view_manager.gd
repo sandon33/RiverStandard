@@ -24,6 +24,7 @@ var _glb_hall_fallback: PackedScene
 var _glb_yard_fallback: PackedScene
 var _glb_house_fallback: PackedScene
 var _glb_depot_fallback: PackedScene
+var _ual_lib: AnimationLibrary
 
 var _mat_team1: StandardMaterial3D
 var _mat_team2: StandardMaterial3D
@@ -48,6 +49,7 @@ func _ready() -> void:
 	_glb_yard_fallback = load("res://assets/models/buildings/B04_yard.glb") as PackedScene
 	_glb_house_fallback = load("res://assets/models/buildings/B02_house.glb") as PackedScene
 	_glb_depot_fallback = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
+	_ual_lib = load("res://assets/animations/universal/rts_villager_anims.tres") as AnimationLibrary
 
 	_glb_workers.clear()
 	for wp in [
@@ -119,13 +121,17 @@ func _process(delta: float) -> void:
 		# Drive rigged unit animations (Chop / Attack / Walk / Idle)
 		if _anims.has(eid):
 			var ap: AnimationPlayer = _anims[eid]
+			var is_guard: bool = rec.get("def_id") == &"guard"
 			var want := ""
 			if is_gathering:
-				want = _pick_anim(ap, ["Chop", "Attack", "Action"])
+				want = _pick_anim(ap, ["Interact", "Fixing_Kneeling", "Chop", "Attack"])
 			elif is_moving:
-				want = _pick_anim(ap, ["Walk", "Run"])
+				want = _pick_anim(ap, ["Walk", "Jog_Fwd", "Run"])
 			else:
-				want = _pick_anim(ap, ["Idle"])
+				var idle_cands: Array[String] = ["Idle"]
+				if is_guard:
+					idle_cands = ["Sword_Idle", "Idle"]
+				want = _pick_anim(ap, idle_cands)
 			if want != "" and ap.current_animation != want:
 				ap.play(want)
 		elif _skels.has(eid):
@@ -212,13 +218,22 @@ func _ensure_entity_view(entity_id: int) -> void:
 		model.scale = Vector3.ONE
 		model.position = Vector3.ZERO
 
-	# Cache AnimationPlayer for rigged units (or Skeleton3D for relaxed Idle/Walk/Chop pose)
+	# Cache AnimationPlayer (attach Universal Animation Library to Quaternius villagers!)
 	var ap := _find_animation_player(model)
+	if ap == null and not is_struct and _ual_lib != null and model.find_children("*", "Skeleton3D", true, false).size() > 0:
+		ap = AnimationPlayer.new()
+		ap.name = "UALPlayer"
+		model.add_child(ap)
+		ap.add_animation_library("", _ual_lib)
 	if ap != null:
 		_anims[entity_id] = ap
-		var idle_name := _pick_anim(ap, ["Idle"])
+		var idle_cands: Array[String] = ["Idle"]
+		if def_id == &"guard":
+			idle_cands = ["Sword_Idle", "Idle"]
+		var idle_name := _pick_anim(ap, idle_cands)
 		if idle_name != "":
 			ap.play(idle_name)
+			ap.seek(fmod(float(entity_id) * 0.61, maxf(0.1, ap.get_animation(idle_name).length)), true)
 	elif not is_struct:
 		var sk_info := _capture_skeleton_rig(model, def_id)
 		if not sk_info.is_empty():

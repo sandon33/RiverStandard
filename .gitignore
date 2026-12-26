@@ -9,3 +9,15 @@
 /_inbox/
 /_staging/
 /_review/
+
+# Raw downloaded UAL engine variants (Godot GLB is stored in assets/animations/universal/)
+/Godot/
+/Unity/
+/Unreal Engine/
+/License.txt
+/Preview.png
+/Preview.png.import
+/Unity_Setup.png
+/Unity_Setup.png.import
+/UnrealEngine_Setup.png
+/UnrealEngine_Setup.png.import

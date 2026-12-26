@@ -2,6 +2,14 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.3.3 · 2026-12-26 · Universal Animation Library Retargeted & Live In-Game
+
+- **Found & organized**: Moved installed `Godot/AnimationLibrary_Godot_Standard.glb` (6.67 MB, CC0 1.0, 46 clips / 53 `DEF-*` bones) and `License.txt` into `assets/animations/universal/`. Added `.gdignore` and `.gitignore` entries for unused root `Unity/`, `Unreal Engine/`, `Godot/`, and setup PNGs.
+- **Retargeted 10 needed RTS clips**: Added `tools/retarget_ual.gd` and generated `assets/animations/universal/rts_villager_anims.tres` (`19` exact humanoid bone tracks per clip): `Idle`, `Walk`, `Jog_Fwd`, `Interact`, `Fixing_Kneeling`, `PickUp_Table`, `Sword_Idle`, `Sword_Attack`, `Hit_Chest`, `Death01`.
+- **Wired live**: Updated `scripts/view/entity_view_manager.gd` to attach `rts_villager_anims.tres` via `UALPlayer` onto all 5 Quaternius villager/worker variants with staggered Idle start offsets (`ap.seek(...)`), smooth Walk/Jog/Interact switching, and `Sword_Idle`/`Idle` handling for guards.
+- **MCP & Skills verified**: Godot MCP (`4.8.stable.official.6b1d9928d`) live, Blender MCP live, all Blender skills (`blender-core`, `blender-animation`, `blender-character-rigging`, etc.) and `asset-library-finder` verified installed (Marketplace returned 0 additional Godot/Blender skills).
+- **Verification**: Live D3D12 `tests/e2e_playable_test.gd` **PASS TEST 01–TEST 12** (`1920×1009` screenshots visually verified, 0 script errors).
+
 ## 0.3.2 · 2026-12-26 · Medieval Villagers (Male & Female) Added In-Game
 
 - **Downloaded & imported (CC0 1.0 Public Domain, zero attribution required)**:

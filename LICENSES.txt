@@ -52,6 +52,13 @@ Third-Party CC0 Assets
   Files: worker_male.glb, farmer_male.glb, worker_female.glb, villager_female_medieval.glb, villager_male_adventurer.glb, knight_guard.glb (12 animations)
   Added: 2026-12-26
 
+- Quaternius Universal Animation Library (Standard — Godot GLB)
+  Path: assets/animations/universal/AnimationLibrary_Godot_Standard.glb -> retargeted rts_villager_anims.tres
+  Author: Quaternius (https://quaternius.itch.io/universal-animation-library)
+  License: CC0 1.0 Universal (Public Domain) — LICENSE.txt included in folder
+  Clips applied (10/46): Idle, Walk, Jog_Fwd, Interact, Fixing_Kneeling, PickUp_Table, Sword_Idle, Sword_Attack, Hit_Chest, Death01
+  Added: 2026-12-26
+
 Audio
 -----
 - No bundled third-party audio files. AudioManager routes procedural/licensed cues per docs/audio_vfx.md.
