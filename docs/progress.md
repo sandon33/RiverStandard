@@ -4,6 +4,8 @@
 
 ## Current handoff
 
+Update `0.4.0` verified on 2026-12-26: downloaded CC0 `bonfire.glb` (`assets/models/props/quaternius_cc0/`), wired **PYROLUX Lite** `fire_campfire.tscn` + warm `OmniLight3D` outside each City Hall in `scripts/sim/match.gd`, and updated start/restart gameplay so all 6 starting workers spawn directly at the City Hall gate and walk to gather around the campfire. Visually verified in live D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`) and `tests/move_speed_regression_test.gd` (**PASS**).
+
 Update `0.3.9` verified on 2026-12-26: fixed the **repeated right-click speed-stacking bug** in `scripts/movement.gd` — reassigned units are now removed from previous groups, emptied groups are pruned, and `step()` guards `st["group_id"] == gid`. Verified via `tests/move_speed_regression_test.gd` (**PASS**: 10 clicks → exact `2.20 m/s`, `0.1100 m/tick`, `active_groups=1`), `tests/qa04_movement_test.gd` (**PASS**), and live D3D12 `tests/e2e_playable_test.gd` (**PASS TEST 01–TEST 12**).
 
 Update `0.3.8` verified on 2026-12-26: eliminated gradual walk speed ramp-up (`Walk` → `Jog_Fwd` mid-walk) in `scripts/view/entity_view_manager.gd` by reading the unit's true constant `Definitions.get_unit(def_id).speed_mps` instead of dividing 20 Hz tick jumps by render `delta`. Workers now walk smoothly at a constant `speed_scale = 1.0` from step 1 to arrival. Verified live in D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`, 0 errors).

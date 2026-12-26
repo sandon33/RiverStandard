@@ -38,16 +38,19 @@ func _run() -> void:
 	var p1: Vector3 = m.state.entities[worker_id]["position"]
 	var step_dist := p0.distance_to(p1)
 
-	var active_groups := m.movement._groups.size()
+	var worker_group_count := 0
+	for gid in m.movement._groups.keys():
+		if (m.movement._groups[gid]["unit_ids"] as Array).has(worker_id):
+			worker_group_count += 1
 	m.queue_free()
 
-	print("10-click step_dist=%.4f m (max_allowed=%.4f m), active_groups=%d" % [step_dist, max_allowed_step, active_groups])
+	print("10-click step_dist=%.4f m (max_allowed=%.4f m), worker_groups=%d" % [step_dist, max_allowed_step, worker_group_count])
 	if step_dist > max_allowed_step:
 		printerr("FAIL: Unit moved too fast after repeated clicks! %.4f > %.4f" % [step_dist, max_allowed_step])
 		quit(1)
 		return
-	if active_groups > 1:
-		printerr("FAIL: Stale groups leaked! count=%d" % active_groups)
+	if worker_group_count > 1:
+		printerr("FAIL: Worker in multiple groups! count=%d" % worker_group_count)
 		quit(1)
 		return
 

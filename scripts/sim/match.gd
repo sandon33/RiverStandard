@@ -33,6 +33,7 @@ var grid: NavGrid = NavGrid.new()
 var map_data: Dictionary = {}
 var culture: CultureDef
 var hall_ids: Dictionary = {}
+var campfire_positions: Dictionary = {} # owner_id -> Vector3
 var tutorial: TutorialTracker = TutorialTracker.new()
 
 var paused: bool = false
@@ -80,6 +81,13 @@ func start_match(match_seed: int = DEFAULT_SEED) -> void:
 	grid = boot["grid"]
 	map_data = boot["map_data"]
 	hall_ids = boot["hall_ids"]
+	campfire_positions = boot.get("campfire_positions", {})
+
+	# Spawn 3D bonfire props + PYROLUX Lite fire VFX near each City Hall
+	_spawn_campfires()
+
+	# Send Player 1's starting workers from the City Hall gate to gather around the campfire
+	_gather_workers_at_campfire(1)
 
 	# Register the two fixed River Standard crossing sites
 	var stds: Array = map_data.get("standards", [])
@@ -91,14 +99,74 @@ func start_match(match_seed: int = DEFAULT_SEED) -> void:
 	# Assign initial AI gathering so opponent visibly works right away
 	_assign_initial_ai_workers()
 
-	# Center camera on local player's hall at startup
+	# Center camera on local player's hall + campfire plaza at startup
 	var cam_rig := get_node_or_null("CameraRig") as CameraRig
 	if cam_rig != null and hall_ids.has(1):
 		var hall_pos: Vector3 = state.entities[hall_ids[1]]["position"]
-		cam_rig.focus_point(hall_pos)
+		var focus_pos: Vector3 = hall_pos
+		if campfire_positions.has(1):
+			focus_pos = hall_pos.lerp(campfire_positions[1], 0.35)
+		cam_rig.focus_point(focus_pos)
 
 	_initialized = true
 	match_initialized.emit(map_data)
+
+
+func _spawn_campfires() -> void:
+	var fx_root := get_node_or_null("Effects") as Node3D
+	if fx_root == null:
+		return
+	for child in fx_root.get_children():
+		if child.name.begins_with("Campfire_"):
+			child.queue_free()
+
+	var bonfire_scene := load("res://assets/models/props/quaternius_cc0/bonfire.glb") as PackedScene
+	var pyrolux_scene := load("res://addons/pyrolux_fx/presets/3d/fire_campfire.tscn") as PackedScene
+
+	for oid in campfire_positions.keys():
+		var fpos: Vector3 = campfire_positions[oid]
+		var holder := Node3D.new()
+		holder.name = "Campfire_%d" % int(oid)
+		holder.position = fpos
+
+		if bonfire_scene != null:
+			var logs := bonfire_scene.instantiate() as Node3D
+			logs.scale = Vector3(1.15, 1.15, 1.15)
+			holder.add_child(logs)
+
+		if pyrolux_scene != null:
+			var fire_fx := pyrolux_scene.instantiate() as Node3D
+			fire_fx.position = Vector3(0.0, 0.25, 0.0)
+			fire_fx.scale = Vector3(1.1, 1.1, 1.1)
+			holder.add_child(fire_fx)
+
+		var light := OmniLight3D.new()
+		light.position = Vector3(0.0, 1.2, 0.0)
+		light.light_color = Color(1.0, 0.62, 0.24, 1.0)
+		light.light_energy = 2.6
+		light.omni_range = 11.0
+		light.omni_attenuation = 1.4
+		holder.add_child(light)
+
+		fx_root.add_child(holder)
+
+
+func _gather_workers_at_campfire(owner_id: int) -> void:
+	if not campfire_positions.has(owner_id):
+		return
+	var fire_pos: Vector3 = campfire_positions[owner_id]
+	var fire_cell := grid.world_to_cell(fire_pos)
+	var worker_ids: Array[int] = []
+	for eid in state.entities.keys():
+		var rec: Dictionary = state.entities[eid]
+		if int(rec.get("owner_id", -1)) == owner_id and rec.get("def_id") == &"worker":
+			worker_ids.append(int(eid))
+	if worker_ids.is_empty():
+		return
+	worker_ids.sort()
+	var gid := _next_group_id
+	_next_group_id += 1
+	movement.issue_group_move(gid, worker_ids, fire_cell, MovementSystem.Formation.SQUARE, grid, state.entities, definitions.get_unit(&"worker").speed_mps)
 
 
 func restart() -> void:

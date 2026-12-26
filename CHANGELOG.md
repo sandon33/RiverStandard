@@ -2,6 +2,17 @@
 
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
+## 0.4.0 · 2026-12-26 · Pyrolux Lite Campfire VFX & Spawn-to-Campfire Gathering
+
+- **Campfire prop downloaded (CC0 1.0)**: Added `assets/models/props/quaternius_cc0/bonfire.glb` (29.9 KB, Quaternius Medieval Village Pack via `trebeljahr/quaternius-showcase`) with `source_info.json` and `LICENSES.txt` updated.
+- **PYROLUX Lite VFX wired near City Hall**: Updated `scripts/sim/match.gd` (`_spawn_campfires()`) to place `bonfire.glb` + `addons/pyrolux_fx/presets/3d/fire_campfire.tscn` + warm flickering `OmniLight3D` (`#ff9e3d`, range `11 m`) outside each City Hall on both start and restart (clearing previous nodes so zero duplicates occur).
+- **Gameplay updated (start & restart)**:
+  - `scripts/sim/match_bootstrap.gd`: spawns all 6 starting workers directly outside the City Hall gate (`hall_world ± 4.2 m`).
+  - `scripts/sim/match.gd` (`_gather_workers_at_campfire()`): automatically sends Player 1's starting workers from the City Hall gate to gather around the campfire (`Formation.SQUARE`) on both start and restart.
+- **Verified**:
+  - Live D3D12 `tests/e2e_playable_test.gd` — **PASS TEST 01–TEST 12** (`1920×1009` screenshots visually verified showing Pyrolux flames, smoke, warm light glow, and villagers gathered around the fire!).
+  - Updated `tests/move_speed_regression_test.gd` to count groups containing the selected worker (`worker_groups=1`, exact `2.20 m/s`).
+
 ## 0.3.9 · 2026-12-26 · Fixed Repeated Right-Click Speed Stacking Bug
 
 - **Root cause fixed**: `MovementSystem.issue_group_move()` added reassigned units to a new group in `_groups` without removing them from previous groups, so `step()` moved the same unit `N` times per tick after `N` right-clicks (e.g., `5` clicks → `5×` speed) and leaked stale groups forever.

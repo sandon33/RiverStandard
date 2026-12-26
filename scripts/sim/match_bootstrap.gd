@@ -43,32 +43,39 @@ static func setup_mirrored_match(
 	]
 
 	var hall_ids: Dictionary = {}
+	var campfire_positions: Dictionary = {}
 	for side in sides:
 		var oid := int(side["owner_id"])
 		var h_origin: Vector2i = side["hall_origin"]
 		var exit_cell: Vector2i = side["exit_cell"]
 		var h_center: Vector2i = side["hall_center"]
+		var hall_world := grid.cell_to_world(h_center)
 		var exit_world := grid.cell_to_world(exit_cell)
+
+		# Place warm town campfire in front of each City Hall (clear of hall footprint)
+		var fire_offset := Vector3(0.0, 0.0, 7.6) if oid == 1 else Vector3(0.0, 0.0, -7.6)
+		var fire_world := hall_world + fire_offset
+		campfire_positions[oid] = fire_world
 
 		eco.init_player_stock(oid, f0, w0, s0, g0)
 		prod.set_player_pop(oid, culture.starting_workers, hall_def.pop_provided)
 
 		var hid := state.register_entity(&"hall", oid, {
-			"position": grid.cell_to_world(h_center),
+			"position": hall_world,
 			"cell": h_center,
 			"is_structure": true,
 		})
 		hall_ids[oid] = hid
 		eco.register_depot(hid, oid, exit_world)
 		prod.register_producer(hid, oid, h_origin, hall_def.footprint, [&"worker"], exit_cell)
-		combat.register_structure(hid, oid, hall_def, grid.cell_to_world(h_center), true)
+		combat.register_structure(hid, oid, hall_def, hall_world, true)
 		vis.register_observer(hid, oid, h_center, 16.0)
 
+		# Spawn all starting workers right outside the City Hall gate (they gather around campfire on start)
+		var gate_dir := 1.0 if oid == 1 else -1.0
 		for i in range(culture.starting_workers):
-			var angle := -1.0 + float(i) * (2.0 / maxf(1.0, float(culture.starting_workers - 1)))
-			var dir_x := 1.0 if oid == 1 else -1.0
-			var offset := Vector3(dir_x * (1.8 + cos(angle) * 2.2), 0.0, sin(angle) * 3.4)
-			var spawn_world := exit_world + offset
+			var spread_x := (float(i) - float(culture.starting_workers - 1) * 0.5) * 0.75
+			var spawn_world := hall_world + Vector3(spread_x, 0.0, gate_dir * 4.2)
 			var spawn_cell := grid.world_to_cell(spawn_world)
 			var wid := state.register_entity(&"worker", oid, {
 				"position": spawn_world,
@@ -94,5 +101,6 @@ static func setup_mirrored_match(
 		"grid": grid,
 		"map_data": map_data,
 		"hall_ids": hall_ids,
+		"campfire_positions": campfire_positions,
 		"culture_id": culture.id,
 	}
