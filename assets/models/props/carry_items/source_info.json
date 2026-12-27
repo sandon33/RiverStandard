@@ -1,0 +1,8 @@
+﻿{
+  "source_url": "https://github.com/trebeljahr/quaternius-showcase/tree/main/public/glb",
+  "author": "Quaternius (rpg_items_pack, medieval_village_pack, real_time_strategy_pack)",
+  "license": "CC0 1.0 Universal (Public Domain)",
+  "attribution_required": false,
+  "downloaded_at": "2026-12-27",
+  "assets": ["Gold_Ingots.glb", "Chest_Ingots.glb", "Mineral.glb", "Crate.glb", "Rock_1.glb", "Logs.glb"]
+}

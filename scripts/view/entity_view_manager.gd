@@ -189,6 +189,8 @@ func _process(delta: float) -> void:
 					want = "CarryGold"
 				elif cargo == &"copper":
 					want = "CarryCopper"
+				elif cargo == &"iron":
+					want = "CarryIron"
 				elif cargo == &"food":
 					want = "CarryFoodBox"
 				else:
@@ -320,7 +322,7 @@ func _ensure_entity_view(entity_id: int) -> void:
 			ap.add_animation_library("", lib)
 	if ap != null:
 		if def_id == &"worker":
-			for clip in ["Idle","Walk","Run","Gather","Chop","Mine","CarryWood","CarryStone","CarryGold","CarryCopper","CarryFoodBox","Build","Farm","Fishing"]:
+			for clip in ["Idle","Walk","Run","Gather","Chop","Mine","CarryWood","CarryStone","CarryGold","CarryCopper","CarryIron","CarryFoodBox","Build","Farm","Fishing"]:
 				if ap.has_animation(clip):
 					ap.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		_anims[entity_id] = ap

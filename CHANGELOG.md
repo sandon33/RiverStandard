@@ -17,6 +17,19 @@ Added ten rigged villager variants, six clips each, animated tools, Blender sour
 
 Added centered stock counters, click-to-pan diamond minimap, speed switch, expandable construction tray and Menu with pause, settings and confirmed quit. Card artwork is rendered from local KayKit models by tests/render_hud_cards.gd. The windmill and second house represent the plot and stable.
 
+## 0.5.6 · 2026-12-27 · Upgraded All 6 Carry Props to Detailed Downloaded CC0 GLBs (+ CarryIron)
+
+- **Downloaded 6 detailed CC0 1.0 Quaternius prop GLBs** into `assets/models/props/carry_items/` (with `source_info.json`): `Gold_Ingots.glb`, `Chest_Ingots.glb`, `Mineral.glb`, `Crate.glb`, `Rock_1.glb`, and `Logs.glb`.
+- **Replaced simple box props in `tools/village_pack.py` (rebuilt all 10 villagers in Blender `5.2.4 LTS`, now **16 clips** each)**:
+  - `CarryWood` → `Logs.glb`
+  - `CarryStone` → `Mineral.glb` (limestone tint)
+  - `CarryGold` → `Gold_Ingots.glb` (metallic gold)
+  - `CarryCopper` → `Gold_Ingots.glb` (metallic copper)
+  - `CarryIron` (**new clip**) → `Gold_Ingots.glb` (metallic forged iron)
+  - `CarryFoodBox` → `Crate.glb`
+- **Runtime wiring (`scripts/view/entity_view_manager.gd`)**: Added `CarryIron` dispatch + `LOOP_LINEAR`.
+- **Verified**: Re-imported in Godot `4.8`; verified **`10/10 OK | total_clips=16 | missing=0`** and visually inspected live D3D12 6-pose showcase `docs/evidence/villagers/carry_all_6_detailed.png`.
+
 ## 0.5.5 · 2026-12-27 · Added CarryGold, CarryCopper & CarryFoodBox to All 10 Villagers
 
 - **3 new animations + 3D held props (`tools/village_pack.py`, rebuilt via Blender `5.2.4 LTS`)** across all 10 villager GLBs (`F01_Martha`..`F05_Ada`, `M01_Edwin`..`M05_Alden`, now **15 clips** each):

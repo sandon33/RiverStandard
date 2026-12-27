@@ -25,6 +25,8 @@ Godot 4.8 stable 6b1d9928d, Forward+ on RTX 3060 Ti, seed 41. The active map use
 
 ## Current handoff
 
+Update `0.5.6` verified on 2026-12-27: downloaded 6 detailed CC0 **Quaternius** prop GLBs (`assets/models/props/carry_items/`), replaced simple box carry props in `tools/village_pack.py` across all 10 villagers (`CarryWood`→`Logs.glb`, `CarryStone`→`Mineral.glb`, `CarryGold`/`CarryCopper`/`CarryIron`→`Gold_Ingots.glb` tinted metallic, `CarryFoodBox`→`Crate.glb`), added **`CarryIron`** (**16 clips each**), and wired into `scripts/view/entity_view_manager.gd`. Verified in Godot `4.8` D3D12 (`10/10 OK, missing=0`, `docs/evidence/villagers/carry_all_6_detailed.png`).
+
 Update `0.5.5` verified on 2026-12-27: added **`CarryGold`**, **`CarryCopper`**, and **`CarryFoodBox`** (animations + 3D held props) to all 10 villager GLBs (`F01_Martha`..`F05_Ada`, `M01_Edwin`..`M05_Alden` — now **15 clips each**) via `tools/village_pack.py` (Blender `5.2.4 LTS`) and wired them into `scripts/view/entity_view_manager.gd` with `LOOP_LINEAR`. Re-imported in Godot `4.8` and visually verified live in D3D12 (`docs/evidence/villagers/carry_gold_copper_foodbox.png`, `10/10 OK, missing=0`).
 
 Update `0.5.4` verified on 2026-12-27: fixed white placeholder boxes for `plot`, `tower`, `stable`, and `workshop` by wiring their matching KayKit Medieval blue/red GLTFs in `scripts/view/entity_view_manager.gd` and adding `stable`/`workshop` to `resources/league.tres` `allowed_buildings`. Verified live in D3D12 (`tools/verify_all_buildings.gd`: **`placed=7/7 placeholders=0`**, `docs/evidence/hud_reach/all_7_buildings.png`). Note: `Tower` costs `80 Stone` vs `50` starting Stone (`insufficient_stone` until Stone is gathered).

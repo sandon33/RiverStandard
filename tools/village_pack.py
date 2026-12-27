@@ -85,11 +85,66 @@ def equip(rig):
  b.context.view_layer.objects.active=rig
  rig.select_set(True)
  b.ops.object.mode_set(mode='EDIT')
- for key in ['Chop','Mine','Build','Farm','Fishing','CarryWood','CarryStone','CarryGold','CarryCopper','CarryFoodBox']:
+ def _import_carry_prop(glb_name, target_width, tint=None, metallic=None):
+  p=os.path.abspath(os.path.join('assets/models/props/carry_items',glb_name))
+  before=set(b.data.objects)
+  b.ops.import_scene.gltf(filepath=p)
+  added=[o for o in b.data.objects if o not in before]
+  meshes=[o for o in added if o.type=='MESH']
+  if not meshes:
+   for o in added: b.data.objects.remove(o,do_unlink=True)
+   return None
+  b.ops.object.select_all(action='DESELECT')
+  for m in meshes: m.select_set(True)
+  b.context.view_layer.objects.active=meshes[0]
+  if len(meshes)>1:
+   b.ops.object.join()
+  obj=b.context.view_layer.objects.active
+  for o in list(added):
+   if o!=obj and o.name in b.data.objects:
+    b.data.objects.remove(o,do_unlink=True)
+  obj.parent=None
+  b.ops.object.transform_apply(location=True,rotation=True,scale=True)
+  # Normalize to exact carry width & center on origin
+  pts=[obj.matrix_world@Vector(c) for c in obj.bound_box]
+  mn=Vector((min(v.x for v in pts),min(v.y for v in pts),min(v.z for v in pts)))
+  mx=Vector((max(v.x for v in pts),max(v.y for v in pts),max(v.z for v in pts)))
+  sz=mx-mn; ctr=(mn+mx)*0.5
+  scale=target_width/max(sz.x,sz.y,0.001)
+  for v in obj.data.vertices:
+   v.co=(v.co-ctr)*scale
+  obj.data.update()
+  obj.location=(0,0,0);obj.rotation_euler=(0,0,0);obj.scale=(1,1,1)
+  if tint is not None:
+   for mat in obj.data.materials:
+    if mat and mat.use_nodes and 'Principled BSDF' in mat.node_tree.nodes:
+     bsdf=mat.node_tree.nodes['Principled BSDF']
+     bsdf.inputs['Base Color'].default_value=tint
+     if metallic is not None:
+      bsdf.inputs['Metallic'].default_value=metallic
+      bsdf.inputs['Roughness'].default_value=0.30 if metallic>0.6 else 0.72
+  return obj
+ carry_keys=['Chop','Mine','Build','Farm','Fishing','CarryWood','CarryStone','CarryGold','CarryCopper','CarryIron','CarryFoodBox']
+ for key in carry_keys:
   bone=rig.data.edit_bones.new(key+'Tool')
   bone.head=(0,0,0);bone.tail=(0,.001,0)
  b.ops.object.mode_set(mode='OBJECT')
- for key in ['Chop','Mine','Build','Farm','Fishing','CarryWood','CarryStone','CarryGold','CarryCopper','CarryFoodBox']:
+ glb_specs={
+  'CarryWood': ('Logs.glb', 0.68, None, None),
+  'CarryStone': ('Mineral.glb', 0.44, (0.58,0.58,0.56,1), 0.08),
+  'CarryGold': ('Gold_Ingots.glb', 0.44, (0.95,0.75,0.18,1), 0.90),
+  'CarryCopper': ('Gold_Ingots.glb', 0.44, (0.78,0.39,0.20,1), 0.85),
+  'CarryIron': ('Gold_Ingots.glb', 0.44, (0.34,0.37,0.42,1), 0.88),
+  'CarryFoodBox': ('Crate.glb', 0.42, None, None),
+ }
+ for key in carry_keys:
+  if key in glb_specs:
+   glb_name,tw,tint,met=glb_specs[key]
+   obj=_import_carry_prop(glb_name,tw,tint,met)
+   if obj is not None:
+    obj.name=key+' implement'
+    obj.parent=rig;obj.parent_type='BONE';obj.parent_bone=key+'Tool';obj.location=(0,-.001,0);obj.scale=(.01,)*3
+    continue
   verts=[];faces=[];ids=[]
   def beam(x,z,width,height,depth,mat,angle=0):
    start=len(verts)
@@ -169,7 +224,7 @@ def motion(rig):
   p.rotation_mode='QUATERNION'
   p.rotation_quaternion=q.inverted()@Quaternion((1,0,0),X)@Quaternion((0,0,1),Z)@Quaternion((0,1,0),Y)@q
   p.keyframe_insert('rotation_quaternion',frame=f)
- for name,length in [('Idle',90),('Walk',30),('Run',20),('Gather',66),('Chop',48),('Mine',54),('CarryWood',36),('CarryStone',40),('CarryGold',40),('CarryCopper',40),('CarryFoodBox',36),('Build',33),('Farm',57),('Fishing',108),('Death',45)]:
+ for name,length in [('Idle',90),('Walk',30),('Run',20),('Gather',66),('Chop',48),('Mine',54),('CarryWood',36),('CarryStone',40),('CarryGold',40),('CarryCopper',40),('CarryIron',40),('CarryFoodBox',36),('Build',33),('Farm',57),('Fishing',108),('Death',45)]:
   act=b.data.actions.new(name);rig.animation_data.action=act
   carry=name.startswith('Carry');moving=carry or name in ('Walk','Run');running=name=='Run';strike=name in ('Chop','Mine')
   for f in range(1,length+2):
@@ -182,7 +237,7 @@ def motion(rig):
    if name=='Gather':bend=1.08*reach
    if strike:bend=.56-.68*hit
    if running:bend=.24
-   if carry:bend=.14 if name=='CarryWood' else (.20 if name=='CarryFoodBox' else (.24 if name in ('CarryGold','CarryCopper') else .29))
+   if carry:bend=.14 if name=='CarryWood' else (.20 if name=='CarryFoodBox' else (.24 if name in ('CarryGold','CarryCopper','CarryIron') else .29))
    if name=='Farm':bend=.44+.52*reach
    if name=='Build':bend=.39+.28*reach
    cast_angle=sin(min(1,(f-1)/54)*pi)**4
@@ -216,13 +271,13 @@ def motion(rig):
    if strike or carry or name in ('Build','Farm','Fishing'):
     b.context.view_layer.update()
     grip=sum((rig.matrix_world@rig.pose.bones['Hand.'+side].head for side in 'LR'),Vector())*.5
-   for key in ['Chop','Mine','Build','Farm','Fishing','CarryWood','CarryStone','CarryGold','CarryCopper','CarryFoodBox']:
+   for key in ['Chop','Mine','Build','Farm','Fishing','CarryWood','CarryStone','CarryGold','CarryCopper','CarryIron','CarryFoodBox']:
     tool=rig.pose.bones[key+'Tool']
     if name==key:
      if name=='Build':grip=rig.matrix_world@rig.pose.bones['Hand.R'].head
      if carry:grip+=Vector((0,-.07,.04))
      tool.location=rig.matrix_world.inverted()@grip
-     tool.rotation_quaternion=rig.matrix_world.to_quaternion().inverted()@Quaternion((0,0,1),.4 if key=='Chop' else 0)@Quaternion((1,0,0),{'Build':1.26+1.63*reach,'Farm':2.03+.83*reach,'Fishing':1.48+.86*cast_angle-.82*wave,'CarryWood':pi/2,'CarryStone':pi/2,'CarryGold':pi/2,'CarryCopper':pi/2,'CarryFoodBox':pi/2}.get(key,2.08-1.02*hit))
+     tool.rotation_quaternion=rig.matrix_world.to_quaternion().inverted()@Quaternion((0,0,1),.4 if key=='Chop' else 0)@Quaternion((1,0,0),{'Build':1.26+1.63*reach,'Farm':2.03+.83*reach,'Fishing':1.48+.86*cast_angle-.82*wave,'CarryWood':pi/2,'CarryStone':pi/2,'CarryGold':pi/2,'CarryCopper':pi/2,'CarryIron':pi/2,'CarryFoodBox':pi/2}.get(key,2.08-1.02*hit))
      tool.keyframe_insert('location',frame=f);tool.keyframe_insert('rotation_quaternion',frame=f)
     tool.scale=(1,)*3 if name==key else (.00001,)*3
     tool.keyframe_insert('scale',frame=f)
