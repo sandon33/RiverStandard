@@ -246,21 +246,6 @@ func _spawn_rally_flags() -> void:
 	pivot.add_child(pen)
 	holder.add_child(pivot)
 
-	# Subtle ground marker ring
-	var ring := MeshInstance3D.new()
-	var torus := TorusMesh.new()
-	torus.inner_radius = 0.48
-	torus.outer_radius = 0.62
-	ring.mesh = torus
-	ring.position = Vector3(0.0, 0.06, 0.0)
-	var ring_mat := StandardMaterial3D.new()
-	ring_mat.albedo_color = Color(0.28, 0.62, 1.0, 0.85)
-	ring_mat.emission_enabled = true
-	ring_mat.emission = Color(0.22, 0.56, 1.0, 1.0)
-	ring_mat.emission_energy_multiplier = 0.6
-	ring.material_override = ring_mat
-	holder.add_child(ring)
-
 	fx_root.add_child(holder)
 	_rally_flags[1] = holder
 	_rally_pennants[1] = pivot
@@ -479,6 +464,7 @@ func issue_build(owner_id: int, building_id: StringName, origin_cell: Vector2i) 
 		"build_progress": 0.0,
 	}
 	combat.register_structure(bid, owner_id, bdef, wpos, false)
+	_send_builder(bid, owner_id, origin_cell, sz)
 	vision.register_observer(bid, owner_id, center_cell, _building_sight_m(building_id))
 	if owner_id == 1 and building_id == &"house":
 		tutorial.record_event(&"house_placed")
@@ -606,6 +592,8 @@ func _execute_command(cmd: Dictionary) -> void:
 	var target_eid: int = int(cmd["target_entity_id"])
 	var issuer_id: int = int(cmd["issuer_id"])
 
+	for actor in actors:
+		if state.entities.has(actor): state.entities[actor].erase("building_site")
 	if order_type == &"gather":
 		for aid in actors:
 			if economy.workers.has(aid) and economy.assign_gather(int(aid), target_eid):
@@ -641,6 +629,37 @@ func _execute_command(cmd: Dictionary) -> void:
 			movement.issue_group_move(gid, unit_ids, goal_cell, MovementSystem.Formation.LINE, grid, state.entities, 3.0)
 
 
+func _send_builder(bid: int, owner: int, origin: Vector2i, size: Vector2i) -> void:
+	var nearest := INF
+	var builder := -1
+	var target := Vector2i.ZERO
+	for wid in economy.workers:
+		var w: Dictionary = economy.workers[wid]
+		if w.owner_id != owner or w.state != EconomySystem.WorkerState.IDLE or state.entities[wid].has("building_site"):
+			continue
+		if not movement.get_unit_state(wid).get("arrived",true):
+			continue
+		for edge in [Vector2i(size.x/2,size.y+1),Vector2i(-2,size.y/2),Vector2i(size.x+1,size.y/2),Vector2i(size.x/2,-2)]:
+			var point: Vector2i = origin+edge
+			var distance: float = w.position.distance_to(grid.cell_to_world(point))
+			if distance < nearest and grid.is_walkable(point):
+				nearest = distance
+				builder = wid
+				target = point
+	if builder < 0: return
+	var ids: Array[int] = [builder]
+	var result := movement.issue_group_move(_next_group_id,ids,target,MovementSystem.Formation.LINE,grid,state.entities,2.2)
+	_next_group_id += 1
+	if result.accepted:
+		state.entities[builder]["building_site"] = bid
+
+
+func _release_builders(bid: int) -> void:
+	for wid in economy.workers:
+		if state.entities[wid].get("building_site",-1) == bid:
+			state.entities[wid].erase("building_site")
+
+
 func _on_building_finished(building_id: int, f: Dictionary) -> void:
 	var did: StringName = f["def_id"]
 	var oid := int(f["owner_id"])
@@ -648,6 +667,10 @@ func _on_building_finished(building_id: int, f: Dictionary) -> void:
 	var sz: Vector2i = f["size"]
 	var bdef := definitions.get_building(did)
 	var center_pos := grid.cell_to_world(origin)
+	_release_builders(building_id)
+	if did == &"plot":
+		economy.register_source(building_id,&"food",250,state.entities[building_id].position,1)
+		economy.sources[building_id]["activity"] = "Farm"
 	if did == &"depot":
 		economy.register_depot(building_id, oid, center_pos)
 	if did == &"house":
@@ -659,7 +682,13 @@ func _on_building_finished(building_id: int, f: Dictionary) -> void:
 
 func _remove_entity(entity_id: int) -> void:
 	vision.remove_observer_immediately(entity_id)
+	if economy.workers.has(entity_id):
+		economy.cancel_task(entity_id)
 	economy.workers.erase(entity_id)
+	if construction.foundations.has(entity_id):
+		_release_builders(entity_id)
+		if economy.sources.get(entity_id,{}).get("activity","") == "Farm":
+			economy.sources.erase(entity_id)
 	production.destroy_producer(entity_id)
 	if construction.foundations.has(entity_id):
 		construction.destroy_foundation(entity_id, grid)

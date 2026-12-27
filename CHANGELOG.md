@@ -17,6 +17,14 @@ Added ten rigged villager variants, six clips each, animated tools, Blender sour
 
 Added centered stock counters, click-to-pan diamond minimap, speed switch, expandable construction tray and Menu with pause, settings and confirmed quit. Card artwork is rendered from local KayKit models by tests/render_hud_cards.gd. The windmill and second house represent the plot and stable.
 
+## 0.5.7 · 2026-12-27 · Removed Blue Base Circles & Upgraded Smooth Entity Selection
+
+- **Removed blue discs & flag ring (`scripts/view/entity_view_manager.gd`, `scripts/sim/match.gd`)**: Hid `team_disc` under all units/entities and removed the glowing blue `TorusMesh` ring beneath `RallyFlag_1`. The crisp golden `SelectionRing` still appears whenever an entity is selected.
+- **Smooth terrain-aware selection (`scripts/input.gd`)**:
+  - Updated `select_nearest_at()` and `select_in_screen_rect()` to project `pos.y = WorldMacroAdapter.get_terrain_height(pos.x, pos.z)` instead of `y = 0.0` (fixes missed clicks on undulating hills!).
+  - Sampled multiple vertical body points (`feet`, `chest/mid`, `head/roof`) with generous pick radii (`48 px` units, `64 px` buildings, `78 px` Town Hall) and unit-over-building priority.
+- **Verified**: Live D3D12 `tests/hud_reach.tscn` (**`HUD PASS true`**); visually inspected `docs/evidence/hud_reach/default.png` — clean, disc-free villagers and rally flag standing directly on the ground.
+
 ## 0.5.6 · 2026-12-27 · Upgraded All 6 Carry Props to Detailed Downloaded CC0 GLBs (+ CarryIron)
 
 - **Downloaded 6 detailed CC0 1.0 Quaternius prop GLBs** into `assets/models/props/carry_items/` (with `source_info.json`): `Gold_Ingots.glb`, `Chest_Ingots.glb`, `Mineral.glb`, `Crate.glb`, `Rock_1.glb`, and `Logs.glb`.

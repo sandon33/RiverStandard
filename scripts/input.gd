@@ -210,10 +210,16 @@ func select_in_screen_rect(rect: Rect2) -> Array[int]:
 		if int(rec.get("owner_id", -1)) != local_player_id:
 			continue
 		var pos: Vector3 = rec.get("position", Vector3.ZERO)
-		if cam.is_position_behind(pos):
-			continue
-		var sp := cam.unproject_position(pos)
-		if rect.has_point(sp):
+		pos.y = WorldMacroAdapter.get_terrain_height(pos.x, pos.z)
+		var is_struct := bool(rec.get("is_structure", false))
+		var h_mid := 2.2 if is_struct else 0.9
+		var hit := false
+		for off_y in [0.0, h_mid]:
+			var pt := pos + Vector3(0.0, off_y, 0.0)
+			if not cam.is_position_behind(pt) and rect.has_point(cam.unproject_position(pt)):
+				hit = true
+				break
+		if hit:
 			result.append(int(eid))
 	result.sort()
 	selected_ids = result
@@ -221,23 +227,33 @@ func select_in_screen_rect(rect: Rect2) -> Array[int]:
 	return selected_ids
 
 
-func select_nearest_at(screen_pos: Vector2, max_px: float = 28.0) -> Array[int]:
+func select_nearest_at(screen_pos: Vector2, max_px: float = 48.0) -> Array[int]:
 	if _match == null or _camera_rig == null or _camera_rig.camera == null:
 		return selected_ids
 	var cam := _camera_rig.camera
 	var best_id: int = -1
-	var best_dist: float = max_px
+	var best_score: float = INF
 	for eid in _match.state.entities.keys():
 		var rec: Dictionary = _match.state.entities[eid]
 		if int(rec.get("owner_id", -1)) != local_player_id:
 			continue
 		var pos: Vector3 = rec.get("position", Vector3.ZERO)
-		if cam.is_position_behind(pos):
-			continue
-		var dist := cam.unproject_position(pos).distance_to(screen_pos)
-		if dist <= best_dist:
-			best_dist = dist
-			best_id = int(eid)
+		pos.y = WorldMacroAdapter.get_terrain_height(pos.x, pos.z)
+		var is_struct := bool(rec.get("is_structure", false))
+		var def_id: StringName = rec.get("def_id", &"")
+		var pick_radius := (78.0 if def_id == &"hall" else 64.0) if is_struct else max_px
+		var sample_heights := [0.0, 2.2, 4.6] if is_struct else [0.0, 0.9, 1.65]
+		var min_d := INF
+		for off_y in sample_heights:
+			var pt := pos + Vector3(0.0, float(off_y), 0.0)
+			if not cam.is_position_behind(pt):
+				min_d = minf(min_d, cam.unproject_position(pt).distance_to(screen_pos))
+		if min_d <= pick_radius:
+			# Give mobile units priority when clicking near a building
+			var score := min_d + (18.0 if is_struct else 0.0)
+			if score < best_score:
+				best_score = score
+				best_id = int(eid)
 	var next_sel: Array[int] = []
 	if best_id >= 0:
 		next_sel.append(best_id)

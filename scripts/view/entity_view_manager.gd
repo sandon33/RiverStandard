@@ -341,14 +341,14 @@ func _ensure_entity_view(entity_id: int) -> void:
 			_skels[entity_id] = sk_info
 			_drive_procedural_pose(sk_info, float(entity_id) * 0.73, false, false)
 
-	# Team indicator base disc
+	# Team indicator base disc (hidden per user request; golden SelectionRing shows when selected)
 	var base_radius := 4.4 if def_id == &"hall" else (3.1 if def_id == &"yard" else (2.0 if is_struct else 0.55)) * 0.7
 	var team_disc := MeshInstance3D.new()
 	var dm := CylinderMesh.new()
 	dm.top_radius = base_radius
 	dm.bottom_radius = base_radius
 	dm.height = 0.06
-	team_disc.visible = not is_struct
+	team_disc.visible = false
 	team_disc.mesh = dm
 	team_disc.position = Vector3(0.0, 0.03, 0.0)
 	team_disc.material_override = _mat_team1 if owner_id == 1 else _mat_team2
