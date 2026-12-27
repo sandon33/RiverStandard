@@ -403,28 +403,30 @@ const PICTURES := {
 	"workshop":"M3 8H29L24 15H19V23L25 26V28H7V26L13 23V16Q5 16 3 8Z"
 }
 
-const ICON_FILES := {
-	"map": "res://assets/ui/icons/ui/map_icon.svg",
-	"people": "res://assets/ui/icons/resources/population.png",
-	"build": "res://assets/ui/icons/ui/build_icon.svg",
-	"flag": "res://assets/ui/icons/ui/rally.png",
-	"book": "res://assets/ui/icons/ui/scroll.png",
-	"menu": "res://assets/ui/icons/ui/gear.png",
-	"home": "res://assets/ui/icons/buildings/house.png",
-	"all": "res://assets/ui/icons/ui/all_icon.svg",
-	"shield": "res://assets/ui/icons/ui/armor.png",
-	"close": "res://assets/ui/icons/ui/close_icon.svg",
-	"plot": "res://assets/ui/icons/resources/food_wheat.png",
-	"workshop": "res://assets/ui/icons/buildings/yard.png",
+const WOLD_ICONS := {
+	"map": "map",
+	"people": "users",
+	"build": "hammer",
+	"flag": "flag",
+	"book": "book-open",
+	"menu": "menu",
+	"home": "house",
+	"all": "grid-2x2",
+	"shield": "shield",
+	"close": "x",
+	"plot": "wheat",
+	"workshop": "wrench",
 }
 
 func _glyph(key: String) -> Texture2D:
-	if ICON_FILES.has(key):
-		var tex := load(String(ICON_FILES[key])) as Texture2D
-		if tex != null:
-			return tex
+	if WOLD_ICONS.has(key):
+		var icon_name := String(WOLD_ICONS[key])
+		if WoldIcons.has(icon_name):
+			return WoldIcons.texture(icon_name, 112 if key == "build" else 96, 2.0 if (key == "build" or key == "menu" or key == "close") else 1.85)
+		elif icon_name == "book-open" and WoldIcons.has("book"):
+			return WoldIcons.texture("book", 96, 1.85)
 	var img := Image.new()
-	img.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32"><path fill="none" stroke="#f0c86e" stroke-linecap="round" stroke-linejoin="round" stroke-width="%s" d="%s"/></svg>' % ["3.8" if key=="build" else "2",PICTURES[key]])
+	img.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32"><path fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="%s" d="%s"/></svg>' % ["3.8" if key=="build" else "2",PICTURES[key]])
 	return ImageTexture.create_from_image(img)
 
 func _skin(bg: Color = INK, rim: Color = BRASS) -> StyleBoxFlat:

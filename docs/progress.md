@@ -12,6 +12,8 @@ Godot 4.8 stable 6b1d9928d, Forward+ on RTX 3060 Ti, seed 41. The active map use
 
 ## Current handoff
 
+Update `0.5.3` verified on 2026-12-27: switched all HUD toolbar, Menu, and Build-tab icons in `scripts/view/runtime_hud.gd` to crisp white **WoldUI Lucide icons** via `WoldIcons.texture(...)` (`addons/woldui/core/wold_icons.gd`). Verified live in D3D12 (`tests/hud_reach.tscn`: **`HUD PASS true`**, `docs/evidence/hud_reach/default.png` & `build.png`).
+
 Update `0.5.2` verified on 2026-12-27: replaced all flat white-outline HUD icons (`Menu`, bottom-center dock, and Build category tabs) in `scripts/view/runtime_hud.gd` with cohesive painted medieval icons from `assets/ui/icons/` plus 5 newly downloaded & gold-styled **Game-icons.net** (CC BY 3.0) SVGs (`map_icon.svg`, `build_icon.svg`, `menu_icon.svg`, `close_icon.svg`, `all_icon.svg`). Visually verified live in D3D12 (`tests/hud_reach.tscn`: **`HUD PASS true`**, `docs/evidence/hud_reach/default.png` & `build.png`).
 
 Update `0.5.1` verified on 2026-12-26: wired real **`ViviWorldGen`** (`vWorldGenerator.generate(match_seed)` → `vWorldGrid` Voronoi cells, height, precipitation, rivers, biomes) directly into `scripts/sim/world_macro_adapter.gd` to build the 4× (`384 × 384 m`) map from scratch, and **removed all low-poly cone/sphere trees** from `scripts/view/terrain_renderer.gd` (now 100% tall realistic leafy multi-branch trees across all 294+ trees). Visually verified in live D3D12 (`tests/e2e_playable_test.gd`: **PASS TEST 01–TEST 12**, `1920×1009`) and 5 refreshed captures under `docs/evidence/map_update_v1/`.

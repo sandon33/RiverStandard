@@ -4,6 +4,14 @@
 
 Added centered stock counters, click-to-pan diamond minimap, speed switch, expandable construction tray and Menu with pause, settings and confirmed quit. Card artwork is rendered from local KayKit models by tests/render_hud_cards.gd. The windmill and second house represent the plot and stable.
 
+## 0.5.3 · 2026-12-27 · Switched HUD Icons to Crisp White WoldUI Lucide Icons
+
+- **Used `WoldIcons.texture(...)` (`addons/woldui/core/wold_icons.gd`, 1,848 bundled white Lucide icons, ISC license)** in `scripts/view/runtime_hud.gd` (`_glyph()` / `WOLD_ICONS`):
+  - Top-right `Menu`: `menu`.
+  - Bottom-center dock: `map`, `users`, `hammer`, `flag`, `book-open`.
+  - Build category tabs: `grid-2x2`, `house`, `wheat`, `shield`, `wrench`, `x`.
+- **Verified**: Live D3D12 `tests/hud_reach.tscn` (**`HUD PASS true`**); visually inspected `docs/evidence/hud_reach/default.png` and `docs/evidence/hud_reach/build.png`.
+
 ## 0.5.2 · 2026-12-27 · Upgraded HUD Toolbar, Menu & Build-Tab Icons
 
 - **Downloaded & styled 5 free Game-icons.net SVGs (CC BY 3.0)** into `assets/ui/icons/ui/` with `source_info_gameicons.json`: `map_icon.svg`, `build_icon.svg` (crossed axes), `menu_icon.svg`, `close_icon.svg`, and `all_icon.svg` (castle), styled warm gold (`#f0c86e`) with dark espresso outline (`#2a1d10`) to match the HUD's painted medieval aesthetic.
