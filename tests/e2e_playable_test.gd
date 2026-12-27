@@ -27,7 +27,7 @@ func _save_screenshot(path: String) -> void:
 	await process_frame
 	var img := root.get_viewport().get_texture().get_image()
 	if img != null and not img.is_empty():
-		var abs_path := ProjectSettings.globalize_path("res://docs/evidence/oyster_reach/" + path.get_file())
+		var abs_path := ProjectSettings.globalize_path("res://docs/evidence/villager_start/" + path.get_file())
 		DirAccess.make_dir_recursive_absolute(abs_path.get_base_dir())
 		img.save_png(abs_path)
 		print("SCREENSHOT: ", abs_path, " (", img.get_width(), "x", img.get_height(), ")")
@@ -52,10 +52,10 @@ func _run_all() -> void:
 	# TEST 01: Populated playable world appears
 	_assert_true(m.state.phase == MatchState.Phase.ACTIVE, "TEST 01: Match must be ACTIVE")
 	_assert_true(m.get_node("Terrain").has_node("GeneratedTerrain"), "TEST 01: TerrainRenderer must generate world")
-	_assert_true(ent_view.view_count() == 14, "TEST 01: Expected 14 starting 3D views (2 halls + 12 workers), got %d" % ent_view.view_count())
+	_assert_true(ent_view.view_count() == 22, "TEST 01: Expected 22 starting 3D views (2 halls + 20 workers), got %d" % ent_view.view_count())
 	await _save_screenshot("res://docs/evidence/phase_29/01_starting_settlement.png")
 
-	# TEST 02: 1 starting hall and 6 villagers for local player
+	# TEST 02: 1 starting hall and 10 villagers for local player
 	var p1_halls := 0; var p1_workers := 0
 	var first_worker_id := -1
 	for eid in m.state.entities.keys():
@@ -65,7 +65,7 @@ func _run_all() -> void:
 			elif rec["def_id"] == &"worker":
 				p1_workers += 1
 				if first_worker_id < 0: first_worker_id = int(eid)
-	_assert_true(p1_halls == 1 and p1_workers == 6, "TEST 02: Expected 1 hall & 6 workers for P1, got %d/%d" % [p1_halls, p1_workers])
+	_assert_true(p1_halls == 1 and p1_workers == 10, "TEST 02: Expected 1 hall & 10 workers for P1, got %d/%d" % [p1_halls, p1_workers])
 
 	# TEST 03: Select a villager -> visible selection indicator ring appears
 	match_input.selected_ids = [first_worker_id]
@@ -125,7 +125,7 @@ func _run_all() -> void:
 	for eid in m.state.entities.keys():
 		if int(m.state.entities[eid]["owner_id"]) == 2 and m.state.entities[eid]["def_id"] == &"worker":
 			p2_workers += 1
-	_assert_true(p2_workers > 6 or m.governor.has_yard, "TEST 08: Enemy AI must independently train workers or build yard")
+	_assert_true(p2_workers > 10 or m.governor.has_yard, "TEST 08: Enemy AI must independently train workers or build yard")
 
 	# TEST 09: Combat, damage, death & view removal
 	var enemy_id := -1
@@ -154,7 +154,7 @@ func _run_all() -> void:
 	m.restart()
 	_assert_true(m.state.tick == 0, "TEST 11: Restart must reset tick to 0")
 	await process_frame
-	_assert_true(ent_view.view_count() == 14, "TEST 11: Restart must restore exactly 14 views with zero duplicates, got %d" % ent_view.view_count())
+	_assert_true(ent_view.view_count() == 22, "TEST 11: Restart must restore exactly 22 views with zero duplicates, got %d" % ent_view.view_count())
 
 	# TEST 12: Complete match through victory (destroy enemy hall)
 	var hud_root := m.get_node("HUD/HUDRoot")
@@ -182,5 +182,5 @@ func _run_all() -> void:
 		quit(1)
 		return
 
-	print("PASS: E2E TEST 01–TEST 12 (live Match.tscn, 14 3D views, selection ring, move, gather+deposit, build house, train worker, AI active, combat removal, save/load, restart, victory)")
+	print("PASS: E2E TEST 01–TEST 12 (live Match.tscn, 22 3D views, selection ring, move, gather+deposit, build house, train worker, AI active, combat removal, save/load, restart, victory)")
 	quit(0)

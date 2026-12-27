@@ -1,5 +1,18 @@
 # Risks and unresolved decisions
 
+## Villager animations
+
+Select a villager and zoom in during fishing or hammering to review approximate hand grips. Construction keeps its timer even if no idle builder is available.
+
+
+## Live villagers | 27 December 2026
+
+The earlier live binding note is superseded. Ten workers fill the hall. Build a house to expand to 15. The worker speed fixture and balance table now match the existing 2.2 m/s runtime value.
+
+## Villager pack | 27 December 2026
+
+Play Walk or Run on a skirted villager to review hem intersections. Tool grips are approximate. These variants share four bases and are not bound to live units.
+
 ## Oyster Reach HUD | 27 December 2026
 
 Settings apply to this session. Exit confirmation was opened and canceled in the interactive test. Packaged application exit remains unverified. A stale UI hover previously blocked selection in QA-02. The hit check now validates the actual pointer coordinates.

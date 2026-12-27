@@ -93,6 +93,8 @@ static func setup_mirrored_match(
 	for r in map_data["resources"]:
 		var r_cell: Vector2i = r["cell"]
 		eco.register_source(src_id, r["kind"], int(r["amount"]), grid.cell_to_world(r_cell), 2)
+		if r.get("fishery",false):
+			eco.sources[src_id]["activity"] = "Fishing"
 		if r.kind in [&"iron",&"stone",&"gold",&"copper",&"sulfur"]:
 			var spots: Array[Vector3] = []
 			for off in [Vector2i(-2,3),Vector2i(2,3),Vector2i(-3,0),Vector2i(3,0),Vector2i(0,-3)]:

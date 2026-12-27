@@ -1,5 +1,19 @@
 # Implementation order and acceptance checks
 
+## Villager animations
+
+Verified worker animation set with tests/villagers.gd and tests/villager_jobs.gd. Open follow-up — review hand contact and foot sliding at close zoom.
+
+
+## Live villagers | 27 December 2026
+
+- [x] Use all ten variants per settlement and start both sides with ten workers. Verify population, training and restart.
+
+## Villager pack | 27 December 2026
+
+- [x] Export 10 stylized villagers and check GLB rigs, PBR maps and clip presence.
+- [ ] Review clipping, retargeting and LODs before live use.
+
 ## Oyster Reach HUD | 27 December 2026
 
 - [x] Implement compact stock display, diamond minimap, contextual commands, illustrated construction filters and Menu popup.

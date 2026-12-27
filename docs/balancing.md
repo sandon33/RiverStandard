@@ -2,12 +2,12 @@
 
 [Project index](../gameplan.md) · Revision 0.1 · Design proposal
 
-All values are provisional. F food, W wood, S stone, G gold. Start at 200 F, 180 W, 50 S, 0 G. Hall capacity 10. Houses add 5 up to 100. Reserve one population per unit except ram which uses three.
+All values are provisional. F food, W wood, S stone, G gold. Each side starts with 10 workers. Start at 200 F, 180 W, 50 S, 0 G. Hall capacity 10. Houses add 5 up to 100. Reserve one population per unit except ram which uses three.
 
 
 | ID | Cost / seconds | HP / armor | Hit / interval s | Reach / speed / sight in m, m/s, m | Bonus |
 |---|---|---|---|---|---|
-| worker | 50F / 20 | 40 / 0 | 3 / 2 | 1 / 3 / 8 | none |
+| worker | 50F / 20 | 40 / 0 | 3 / 2 | 1 / 2.2 / 14 | none |
 | guard | 60F 20W / 24 | 90 / 2 | 9 / 1.5 | 1.8 / 3 / 10 | +8 vs rider |
 | bow | 40F 40W / 28 | 50 / 0 | 7 / 2 | 12 / 3.2 / 14 | +3 vs guard |
 | rider | 90F 30G / 35 | 115 / 2 | 12 / 1.5 | 1.5 / 5 / 14 | +5 vs bow |

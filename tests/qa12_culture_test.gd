@@ -23,7 +23,7 @@ func _run_all() -> void:
 		quit(1)
 		return
 	_assert_true(league.id == &"silt_league", "Expected id silt_league")
-	_assert_true(league.starting_workers == 6, "League must start with 6 workers")
+	_assert_true(league.starting_workers == 10, "League must start with 10 workers")
 
 	var defs := Definitions.new()
 	defs.load_defaults()
@@ -56,7 +56,7 @@ func _run_all() -> void:
 		else:
 			troops += 1
 
-	_assert_true(w1 == 6 and w2 == 6, "Both sides must have 6 workers at tick 0, got %d/%d" % [w1, w2])
+	_assert_true(w1 == 10 and w2 == 10, "Both sides must have 10 workers at tick 0, got %d/%d" % [w1, w2])
 	_assert_true(h1 == 1 and h2 == 1, "Both sides must have 1 hall at tick 0, got %d/%d" % [h1, h2])
 	_assert_true(troops == 0, "No starting troops allowed at tick 0, got %d" % troops)
 
@@ -67,7 +67,7 @@ func _run_all() -> void:
 
 	_assert_true(eco.get_stock(1, &"food") == 200 and eco.get_stock(1, &"wood") == 180 and eco.get_stock(1, &"stone") == 50 and eco.get_stock(1, &"gold") == 0, "Starting stock must match balancing.md (200F 180W 50S 0G)")
 	_assert_true(prod.producers.size() == 2, "Expected 2 hall producers (no duplicates), got %d" % prod.producers.size())
-	_assert_true(prod.get_pop_used(1) == 6 and prod.get_pop_used(2) == 6, "Both sides must use 6/10 pop at tick 0")
+	_assert_true(prod.get_pop_used(1) == 10 and prod.get_pop_used(2) == 10, "Both sides must use 10/10 pop at tick 0")
 	_assert_true(boot["culture_id"] == &"silt_league", "Bootstrap culture_id must be silt_league")
 
 	if _failed:
@@ -75,5 +75,5 @@ func _run_all() -> void:
 		quit(1)
 		return
 
-	print("PASS: QA-12 culture (Silt League mirrored: 6 workers each, 1 hall each, 0 troops, identical 200F/180W/50S/0G at tick 0)")
+	print("PASS: QA-12 culture (Silt League mirrored: 10 workers each, 1 hall each, 0 troops, identical 200F/180W/50S/0G at tick 0)")
 	quit(0)

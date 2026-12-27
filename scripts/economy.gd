@@ -207,12 +207,13 @@ func step(dt_s: float) -> void:
 			var kind: StringName = s["kind"]
 			var rate := float(GATHER_RATE_PER_SEC.get(kind, 1.0))
 			var room := float(CARRY_CAPACITY) - float(w["cargo"])
-			var avail := float(s["amount"])
+			var avail := float(s["amount"]) - float(s.get("fraction_taken",0.0))
 			var gained := minf(rate * dt_s, minf(room, avail))
 			w["cargo"] = float(w["cargo"]) + gained
 			# Preserve fractional work; only subtract whole units when reached
 			var new_avail := maxf(0.0, avail - gained)
 			s["amount"] = int(ceil(new_avail - 1e-6)) if new_avail > 1e-6 else 0
+			s["fraction_taken"] = maxf(0.0,float(s["amount"])-new_avail)
 			if float(w["cargo"]) + 1e-6 >= float(CARRY_CAPACITY) or int(s["amount"]) <= 0:
 				var dep := _find_nearest_depot(int(w["owner_id"]), w["position"])
 				if dep >= 0:

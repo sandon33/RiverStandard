@@ -6,7 +6,7 @@
 script = ExtResource("1_cult")
 id = &"silt_league"
 display_name = "Silt League"
-starting_workers = 6
+starting_workers = 10
 starting_stock = {
 "food": 200,
 "gold": 0,

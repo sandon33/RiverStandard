@@ -5,7 +5,7 @@ extends Resource
 
 @export var id: StringName = &""
 @export var display_name: String = ""
-@export var starting_workers: int = 6
+@export var starting_workers: int = 10
 @export var starting_stock: Dictionary = {"food": 200, "wood": 180, "stone": 50, "gold": 0}
 @export var allowed_units: Array[StringName] = []
 @export var allowed_buildings: Array[StringName] = []
