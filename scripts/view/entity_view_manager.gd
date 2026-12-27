@@ -3,7 +3,6 @@ extends Node3D
 
 ## Binds MatchState.entities to live 3D nodes:
 ## - Fresh CC0 KayKit Medieval team-colored buildings (Castle/Hall, House, Barracks/Yard, Lumbermill/Depot)
-## - Rigged & animated unit models (U01_worker_rigged.glb, U02_guard_rigged.glb) with fallback to U01/U02
 ## Displays 3D brass selection rings, team discs, and drives Idle / Walk / Chop / Attack animations.
 
 var _match: MatchController
@@ -21,15 +20,12 @@ var _anim_phase: float = 0.0
 var _buildings_blue: Dictionary = {}
 var _buildings_red: Dictionary = {}
 var _glb_workers: Array[PackedScene] = []
-var _worker_is_female: Array[bool] = []
-var _glb_worker: PackedScene
 var _glb_guard: PackedScene
 var _glb_hall_fallback: PackedScene
 var _glb_yard_fallback: PackedScene
 var _glb_house_fallback: PackedScene
 var _glb_depot_fallback: PackedScene
 var _ual_lib_male: AnimationLibrary
-var _ual_lib_female: AnimationLibrary
 
 var _mat_team1: StandardMaterial3D
 var _mat_team2: StandardMaterial3D
@@ -63,22 +59,19 @@ func _ready() -> void:
 	_glb_house_fallback = load("res://assets/models/buildings/B02_house.glb") as PackedScene
 	_glb_depot_fallback = load("res://assets/models/buildings/B03_depot.glb") as PackedScene
 	_ual_lib_male = load("res://assets/animations/universal/rts_villager_male_anims.tres") as AnimationLibrary
-	_ual_lib_female = load("res://assets/animations/universal/rts_villager_female_anims.tres") as AnimationLibrary
 
-	_glb_workers.clear()
-	_worker_is_female.clear()
-	for entry in [
-		["res://assets/models/units/quaternius_cc0/farmer_male.glb", false],
-		["res://assets/models/units/quaternius_cc0/villager_female_medieval.glb", true],
-		["res://assets/models/units/quaternius_cc0/villager_male_adventurer.glb", false],
-		["res://assets/models/units/quaternius_cc0/worker_female.glb", true],
-		["res://assets/models/units/quaternius_cc0/worker_male.glb", false],
-	]:
-		var ps := load(String(entry[0])) as PackedScene
-		if ps != null:
-			_glb_workers.append(ps)
-			_worker_is_female.append(bool(entry[1]))
-	_glb_worker = _glb_workers[0] if not _glb_workers.is_empty() else (load("res://assets/models/units/U01.glb") as PackedScene)
+	_glb_workers = [
+		preload("res://assets/models/character/F01_Martha.glb"),
+		preload("res://assets/models/character/F02_Elin.glb"),
+		preload("res://assets/models/character/F03_Rosa.glb"),
+		preload("res://assets/models/character/F04_Nell.glb"),
+		preload("res://assets/models/character/F05_Ada.glb"),
+		preload("res://assets/models/character/M01_Edwin.glb"),
+		preload("res://assets/models/character/M02_Bram.glb"),
+		preload("res://assets/models/character/M03_Rowan.glb"),
+		preload("res://assets/models/character/M04_Hugh.glb"),
+		preload("res://assets/models/character/M05_Alden.glb"),
+	]
 	_glb_guard = load("res://assets/models/units/quaternius_cc0/knight_guard.glb") as PackedScene
 	if _glb_guard == null:
 		_glb_guard = load("res://assets/models/units/U02_guard_rigged.glb") as PackedScene
@@ -182,8 +175,32 @@ func _process(delta: float) -> void:
 			var is_guard: bool = rec.get("def_id") == &"guard"
 			var want := ""
 			var want_speed := 1.0
-			if is_gathering:
-				want = _pick_anim(ap, ["Interact", "Fixing_Kneeling", "Chop", "Attack"])
+			var worker: Dictionary = _match.economy.workers.get(eid,{})
+			var site: Dictionary = _match.state.entities.get(rec.get("building_site",-1),{})
+			var cargo: StringName = worker.get("cargo_kind",&"")
+			if not site.is_empty() and not is_moving and _match.movement.get_unit_state(eid).get("arrived", false):
+				var to_site: Vector3 = site.position-next_pos
+				_target_yaw[eid] = atan2(to_site.x,to_site.z)
+				want = "Build"
+			elif worker.get("state",-1) == EconomySystem.WorkerState.TO_DEPOT and worker.get("cargo",0)>0 and cargo != &"food":
+				if cargo == &"wood":
+					want = "CarryWood"
+				elif cargo == &"gold":
+					want = "CarryGold"
+				elif cargo == &"copper":
+					want = "CarryCopper"
+				elif cargo == &"food":
+					want = "CarryFoodBox"
+				else:
+					want = "CarryStone"
+			elif is_gathering:
+				var source: Dictionary = _match.economy.sources.get(worker.get("source_id",-1),{})
+				match source.get("kind",&"food"):
+					&"wood": want = "Chop"
+					&"stone", &"gold", &"iron", &"copper", &"sulfur": want = "Mine"
+					_: want = source.get("activity","Gather")
+				var facing: Vector3 = source.get("position",next_pos)-next_pos
+				if facing.length_squared()>.01: _target_yaw[eid] = atan2(facing.x,facing.z)
 				want_speed = 1.0
 			elif is_running:
 				want = _pick_anim(ap, ["Jog_Fwd", "Sprint", "Run", "Walk"])
@@ -226,6 +243,8 @@ func _on_match_reset(_data) -> void:
 
 
 func clear_all() -> void:
+	for child in get_children():
+		if child.has_meta("dying"): child.queue_free()
 	for eid in _views.keys():
 		var n: Node3D = _views[eid]
 		if is_instance_valid(n):
@@ -290,10 +309,7 @@ func _ensure_entity_view(entity_id: int) -> void:
 	# Cache AnimationPlayer (attach gender-matched Universal Animation Library to Quaternius villagers!)
 	var ap := _find_animation_player(model)
 	if ap == null and not is_struct and model.find_children("*", "Skeleton3D", true, false).size() > 0:
-		var use_female := false
-		if def_id == &"worker" and not _worker_is_female.is_empty():
-			use_female = _worker_is_female[abs(entity_id) % _worker_is_female.size()]
-		var lib: AnimationLibrary = _ual_lib_female if use_female else _ual_lib_male
+		var lib: AnimationLibrary = _ual_lib_male
 		if lib != null:
 			ap = AnimationPlayer.new()
 			ap.name = "UALPlayer"
@@ -303,6 +319,10 @@ func _ensure_entity_view(entity_id: int) -> void:
 			model.add_child(ap)
 			ap.add_animation_library("", lib)
 	if ap != null:
+		if def_id == &"worker":
+			for clip in ["Idle","Walk","Run","Gather","Chop","Mine","CarryWood","CarryStone","CarryGold","CarryCopper","CarryFoodBox","Build","Farm","Fishing"]:
+				if ap.has_animation(clip):
+					ap.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		_anims[entity_id] = ap
 		var idle_cands: Array[String] = ["Idle"]
 		if def_id == &"guard":
@@ -353,7 +373,16 @@ func _remove_entity_view(entity_id: int) -> void:
 	if _views.has(entity_id):
 		var n: Node3D = _views[entity_id]
 		if is_instance_valid(n):
-			n.queue_free()
+			var player: AnimationPlayer = _anims.get(entity_id)
+			if n.visible and player and player.has_animation("Death") and n.name.ends_with("_worker"):
+				n.set_meta("dying",true)
+				for i in range(1,n.get_child_count()): n.get_child(i).hide()
+				player.speed_scale = 1.0
+				player.get_animation("Death").loop_mode = Animation.LOOP_NONE
+				player.animation_finished.connect(func(_clip): n.queue_free(),CONNECT_ONE_SHOT)
+				player.play("Death")
+			else:
+				n.queue_free()
 		_views.erase(entity_id)
 	_rings.erase(entity_id)
 	_anims.erase(entity_id)
@@ -385,10 +414,7 @@ func _instantiate_model(def_id: StringName, owner_id: int, entity_id: int = 0) -
 	if def_id == &"depot" and _glb_depot_fallback != null:
 		return _glb_depot_fallback.instantiate() as Node3D
 	if def_id == &"worker":
-		if not _glb_workers.is_empty():
-			return _glb_workers[abs(entity_id) % _glb_workers.size()].instantiate() as Node3D
-		if _glb_worker != null:
-			return _glb_worker.instantiate() as Node3D
+		return _glb_workers[entity_id % _glb_workers.size()].instantiate() as Node3D
 	if def_id == &"guard" and _glb_guard != null:
 		return _glb_guard.instantiate() as Node3D
 

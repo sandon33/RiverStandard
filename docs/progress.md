@@ -1,5 +1,18 @@
 # Milestones and current handoff
 
+## Villager animations
+
+Godot 4.8 stable 6b1d9928d, seed 41. Verified ten imported villagers, twelve clips per rig, live work transitions and death cleanup. QA05 and E2E 01–12 passed. Evidence in docs/evidence/villagers and local .godot/villager_jobs.log. Next review grips at close zoom.
+
+
+## Live villagers | 27 December 2026
+
+Godot 4.8 stable, seed 41. Opening test verified ten distinct local worker GLBs, six clips per actor and 11 visible views. QA-01, QA-12 and E2E 01–12 passed including restart and house-gated training. See docs/evidence/villager_start/camp.png. Next review tool contact during long harvest cycles.
+
+## Villager pack | 27 December 2026
+
+Blender 5.2.4 and Godot 4.8, procedural seed 51. tests/villagers.gd loaded ten GLBs and sampled six poses each. Evidence in docs/evidence/villagers. Next review full movement cycles at RTS zoom.
+
 ## Oyster Reach HUD | 27 December 2026
 
 Godot 4.8 stable, seed 41. Verified at 1280 x 720 and 1920 x 1009. QA-02, QA-13, live E2E 01-12 and tests/hud_reach.tscn passed. Mouse checks cover opening and filtering construction, entering placement, opening settings, canceling quit, pausing, resuming and centering the map. Evidence in docs/evidence/hud_reach/. Next check settings persistence across launches.
@@ -11,6 +24,8 @@ Godot 4.8 stable 6b1d9928d, Forward+ on RTX 3060 Ti, seed 41. The active map use
 [Project index](../gameplan.md) · Revision 0.1 · Design proposal
 
 ## Current handoff
+
+Update `0.5.5` verified on 2026-12-27: added **`CarryGold`**, **`CarryCopper`**, and **`CarryFoodBox`** (animations + 3D held props) to all 10 villager GLBs (`F01_Martha`..`F05_Ada`, `M01_Edwin`..`M05_Alden` — now **15 clips each**) via `tools/village_pack.py` (Blender `5.2.4 LTS`) and wired them into `scripts/view/entity_view_manager.gd` with `LOOP_LINEAR`. Re-imported in Godot `4.8` and visually verified live in D3D12 (`docs/evidence/villagers/carry_gold_copper_foodbox.png`, `10/10 OK, missing=0`).
 
 Update `0.5.4` verified on 2026-12-27: fixed white placeholder boxes for `plot`, `tower`, `stable`, and `workshop` by wiring their matching KayKit Medieval blue/red GLTFs in `scripts/view/entity_view_manager.gd` and adding `stable`/`workshop` to `resources/league.tres` `allowed_buildings`. Verified live in D3D12 (`tools/verify_all_buildings.gd`: **`placed=7/7 placeholders=0`**, `docs/evidence/hud_reach/all_7_buildings.png`). Note: `Tower` costs `80 Stone` vs `50` starting Stone (`insufficient_stone` until Stone is gathered).
 

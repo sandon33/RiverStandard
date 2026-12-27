@@ -1,8 +1,30 @@
 # Change history
 
+## Villager animations
+
+Added CarryWood, CarryStone, Build, Farm, Fishing and Death to all ten villagers. Idle workers approach new foundations. Completed plots supply 250 food each. Resource depletion now accumulates fractional gathering across ticks.
+
+
+## Live villagers | 27 December 2026
+
+New matches and restarts use ten villagers per side with embedded movement and resource-specific work clips.
+
+## Villager pack | 27 December 2026
+
+Added ten rigged villager variants, six clips each, animated tools, Blender sources and Godot preview checks.
+
 ## Oyster Reach HUD | 27 December 2026
 
 Added centered stock counters, click-to-pan diamond minimap, speed switch, expandable construction tray and Menu with pause, settings and confirmed quit. Card artwork is rendered from local KayKit models by tests/render_hud_cards.gd. The windmill and second house represent the plot and stable.
+
+## 0.5.5 · 2026-12-27 · Added CarryGold, CarryCopper & CarryFoodBox to All 10 Villagers
+
+- **3 new animations + 3D held props (`tools/village_pack.py`, rebuilt via Blender `5.2.4 LTS`)** across all 10 villager GLBs (`F01_Martha`..`F05_Ada`, `M01_Edwin`..`M05_Alden`, now **15 clips** each):
+  - **`CarryGold`** (`40` frames / `1.37 s`) — shimmering gold bar & nuggets.
+  - **`CarryCopper`** (`40` frames / `1.37 s`) — warm copper ore chunks with patina accent (spelling normalized from `CarryCppper`).
+  - **`CarryFoodBox`** (`36` frames / `1.23 s`) — wooden food crate filled with apples & bread/wheat (spacing normalized from `Carry FoodBox`).
+- **Runtime wiring (`scripts/view/entity_view_manager.gd`)**: Dispatched `CarryGold`, `CarryCopper`, and `CarryFoodBox` based on worker cargo type and enabled `LOOP_LINEAR` on all 3.
+- **Verified**: Re-imported all 10 GLBs in Godot `4.8`; verified **`10/10 OK | total_clips=15 | missing=0`** and visually inspected live D3D12 preview `docs/evidence/villagers/carry_gold_copper_foodbox.png`.
 
 ## 0.5.4 · 2026-12-27 · Fixed Missing 3D Models for Plot, Tower, Stable & Workshop
 
