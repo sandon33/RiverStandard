@@ -1,5 +1,18 @@
 # Change history
 
+## Oyster Reach HUD | 27 December 2026
+
+Added centered stock counters, click-to-pan diamond minimap, speed switch, expandable construction tray and Menu with pause, settings and confirmed quit. Card artwork is rendered from local KayKit models by tests/render_hud_cards.gd. The windmill and second house represent the plot and stable.
+
+## 0.5.2 · 2026-12-27 · Upgraded HUD Toolbar, Menu & Build-Tab Icons
+
+- **Downloaded & styled 5 free Game-icons.net SVGs (CC BY 3.0)** into `assets/ui/icons/ui/` with `source_info_gameicons.json`: `map_icon.svg`, `build_icon.svg` (crossed axes), `menu_icon.svg`, `close_icon.svg`, and `all_icon.svg` (castle), styled warm gold (`#f0c86e`) with dark espresso outline (`#2a1d10`) to match the HUD's painted medieval aesthetic.
+- **Replaced flat white procedural SVG outlines in `scripts/view/runtime_hud.gd` (`_glyph()` / `ICON_FILES`)**:
+  - Top-right `Menu` → painted gold `gear.png`.
+  - Bottom-center dock: `Map` → `map_icon.svg`, `Commands` → `population.png`, `Build` → `build_icon.svg`, `Rally` → `rally.png`, `Advancement` → `scroll.png`.
+  - Build category tabs: `All` → `all_icon.svg`, `Housing` → `house.png`, `Economy` → `food_wheat.png`, `Military` → `armor.png`, `Industry` → `yard.png`, `Close` → `close_icon.svg`.
+- **Verified**: Live D3D12 `tests/hud_reach.tscn` (**`HUD PASS true`**); visually inspected `docs/evidence/hud_reach/default.png` and `docs/evidence/hud_reach/build.png`.
+
 ## Oyster Reach | 27 December 2026
 
 Replaced the default battlefield with a 768 m coastal valley, inland ridges, a walkable summit, a winding river with two fords and two working fisheries. Reduced grid spacing to 0.5 m, tightened building footprints, scaled unit models, aligned picking and fog with elevation, and routed gatherers around blocked terrain. Corrected the per-cell movement speed bonus.

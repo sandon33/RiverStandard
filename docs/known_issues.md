@@ -1,5 +1,9 @@
 # Risks and unresolved decisions
 
+## Oyster Reach HUD | 27 December 2026
+
+Settings apply to this session. Exit confirmation was opened and canceled in the interactive test. Packaged application exit remains unverified. A stale UI hover previously blocked selection in QA-02. The hit check now validates the actual pointer coordinates.
+
 ## Oyster Reach | 27 December 2026
 
 Start the default match with Godot 4.8 to reproduce the legacy bush-02 surface format warning. The model renders. Check building corners on steep shoulders before treating hillside placement as fully validated. The smoke test covers stock restoration, not complete entity restoration. Boats are decorative. The renderer comparison and export checks remain open.

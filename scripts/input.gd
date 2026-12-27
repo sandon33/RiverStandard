@@ -159,7 +159,7 @@ func is_pointer_over_ui(screen_pos: Vector2) -> bool:
 	var vp := get_viewport()
 	if vp != null:
 		var hovered := vp.gui_get_hovered_control()
-		if hovered != null and hovered.visible and hovered.mouse_filter == Control.MOUSE_FILTER_STOP:
+		if hovered != null and hovered.is_visible_in_tree() and hovered.mouse_filter == Control.MOUSE_FILTER_STOP and hovered.get_global_rect().has_point(screen_pos):
 			return true
 	return false
 
@@ -334,6 +334,8 @@ func _contains_blocking_control(node: Node, screen_pos: Vector2) -> bool:
 			if not ctrl.visible:
 				continue
 			if ctrl.mouse_filter == Control.MOUSE_FILTER_STOP and ctrl.get_global_rect().has_point(screen_pos):
+				if ctrl.has_method("_has_point") and not ctrl.call("_has_point",ctrl.get_global_transform().affine_inverse()*screen_pos):
+					continue
 				return true
 			if _contains_blocking_control(ctrl, screen_pos):
 				return true

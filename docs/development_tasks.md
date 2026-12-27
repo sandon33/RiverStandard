@@ -1,5 +1,10 @@
 # Implementation order and acceptance checks
 
+## Oyster Reach HUD | 27 December 2026
+
+- [x] Implement compact stock display, diamond minimap, contextual commands, illustrated construction filters and Menu popup.
+- [ ] Check persistent settings and full application exit in a packaged build.
+
 ## Oyster Reach | 27 December 2026
 
 - [x] Replace active geography and halve grid spacing. Check hill access, quarry, fish delivery and navigation in tests/oyster_reach.tscn and QA-04.
