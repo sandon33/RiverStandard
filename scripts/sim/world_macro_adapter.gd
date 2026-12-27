@@ -7,19 +7,19 @@ extends RefCounted
 ## lookup maps, and blends cleanly with playable valley plazas, winding river fords,
 ## dirt roads, western ocean bay, and northern mountain rim.
 
-const PLAYABLE_SIZE_M: float = 384.0     # 192 x 192 cells * 2.0 m (4x area)
-const RIVER_HALF_WIDTH_M: float = 9.0    # ~18 m winding valley river
-const SEA_WEST_EDGE_M: float = 16.0      # scenic coastal bay begins on the far west rim
+const PLAYABLE_SIZE_M: float = 768.0
+const RIVER_HALF_WIDTH_M: float = 6.5
+const SEA_WEST_EDGE_M: float = 62.0
 const NORTH_MOUNTAIN_Z_M: float = 40.0   # foothills rise smoothly near the north rim
-const VIVI_LUT_SIZE: int = 64
+const VIVI_LUT_SIZE: int = 128
 
 static var _active_seed: int = 41
 static var _river_phase: float = 0.0
 static var _river_amp: float = 20.0
-static var _hall_w_pos: Vector2 = Vector2(72.0, 192.0)
-static var _hall_e_pos: Vector2 = Vector2(312.0, 192.0)
-static var _ford_n_pos: Vector2 = Vector2(192.0, 102.0)
-static var _ford_s_pos: Vector2 = Vector2(192.0, 282.0)
+static var _hall_w_pos: Vector2 = Vector2(144.0, 384.0)
+static var _hall_e_pos: Vector2 = Vector2(624.0, 384.0)
+static var _ford_n_pos: Vector2 = Vector2(384.0, 204.0)
+static var _ford_s_pos: Vector2 = Vector2(384.0, 564.0)
 static var _noise: FastNoiseLite = null
 static var _vivi_world: vWorldGrid = null
 static var _vivi_height_lut: PackedFloat32Array = PackedFloat32Array()
@@ -164,91 +164,72 @@ static func _ensure_noise() -> void:
 	_noise.fractal_gain = 0.48
 
 
-## Exact winding river center X (in world meters) for any Z coordinate.
+# Oyster Reach. Elevation, material masks, walkable shallows and map UI
+# use the same world-space banks. The upper valley turns west into a salt marsh.
+static func coast_x(z: float) -> float:
+	return 54.0 + 41.0*exp(-pow((z-392.0)/87.0,2.0)) + 11.0*sin(z*.036) + 3.0*sin(z*.119) + 1.6*cos(z*.26)
+
+
 static func river_center_x(z: float) -> float:
-	var t := clampf(z / PLAYABLE_SIZE_M, 0.0, 1.0)
-	var mid := PLAYABLE_SIZE_M * 0.5
-	var s1 := sin((t * TAU) + _river_phase) * _river_amp
-	var s2 := sin((t * TAU * 2.0) - _river_phase * 1.3) * (_river_amp * 0.28)
-	return mid + s1 + s2
+	var reach := 1.0 - smoothstep(48.0,228.0,absf(z-384.0))
+	return 379.0 - 195.0*reach + 12.0*sin((z-382.0)*.059 + _river_phase) + 4.2*sin(z*.127) + 20.0*sin(z*.022)*(1.0-reach)
 
 
-static func river_dist(x: float, z: float) -> float:
-	return absf(x - river_center_x(z))
+static func river_dist(x: float,z: float) -> float:
+	return absf(x-river_center_x(z))
 
 
-static func road_dist(x: float, z: float) -> float:
-	var p := Vector2(x, z)
-	var d := _seg_dist(p, _hall_w_pos, _ford_n_pos)
-	d = minf(d, _seg_dist(p, _hall_w_pos, _ford_s_pos))
-	d = minf(d, _seg_dist(p, _hall_e_pos, _ford_n_pos))
-	d = minf(d, _seg_dist(p, _hall_e_pos, _ford_s_pos))
-	d = minf(d, _seg_dist(p, _hall_w_pos, Vector2(18.0, 212.0)))
+# (centre x, centre z, radius, rise). Broken ridges leave navigable saddles.
+const PEAKS := [
+	Vector4(157,347,17,19), Vector4(169,348,12,14), Vector4(131,325,18,17),
+	Vector4(114,332,13,15), Vector4(258,409,45,32), Vector4(280,389,28,22),
+	Vector4(522,291,52,43), Vector4(555,313,32,31), Vector4(612,448,34,27),
+	Vector4(229,584,48,39), Vector4(190,592,29,27), Vector4(486,654,46,29),
+	Vector4(180,152,58,45), Vector4(228,144,41,28), Vector4(636,130,62,49)
+]
+
+
+static func road_dist(x: float,z: float) -> float:
+	var p := Vector2(x,z)
+	var d := minf(_seg_dist(p,_hall_w_pos,_ford_n_pos),_seg_dist(p,_hall_e_pos,_ford_n_pos))
+	d = minf(d,_seg_dist(p,_hall_e_pos,_ford_s_pos))
+	d = minf(d,_seg_dist(p,_hall_w_pos,Vector2(coast_x(375)+1,375)))
+	d = minf(d,_seg_dist(p,_hall_w_pos,Vector2(120,396)))
+	return maxf(0.0,d + sin(x*.26+z*.1)*.55 + .26*sin(z*.58))
+
+
+static func is_in_ford(x: float,z: float) -> bool:
+	return river_dist(x,z) < 10.0 and minf(absf(z-_ford_n_pos.y),absf(z-_ford_s_pos.y)) <= 9.0
+
+
+static func get_terrain_height(x: float,z: float) -> float:
 	_ensure_noise()
-	var wobble := _noise.get_noise_2d(x * 2.8, z * 2.8) * 2.2
-	return maxf(0.0, d + wobble)
-
-
-static func is_in_ford(x: float, z: float) -> bool:
-	var rcx := river_center_x(z)
-	if absf(x - rcx) > RIVER_HALF_WIDTH_M + 4.0:
-		return false
-	return absf(z - _ford_n_pos.y) <= 8.5 or absf(z - _ford_s_pos.y) <= 8.5
-
-
-## Exact terrain surface height (y in world meters) combining ViviWorldGen Voronoi relief
-## with fine detail noise, playable building plazas, winding river, coast, and mountains.
-static func get_terrain_height(x: float, z: float) -> float:
-	_ensure_noise()
-	var vivi_h := _sample_vivi_height(x, z) * 2.4
-	var h_roll := _noise.get_noise_2d(x, z) * 0.95
-	var h_fine := _noise.get_noise_2d(x * 3.1 + 71.0, z * 3.1 - 33.0) * 0.22
-	var h := 1.05 + vivi_h + h_roll + h_fine
-
-	# Flatten gentle sunlit building plazas around both Town Halls & campfires
-	var dw := Vector2(x, z).distance_to(_hall_w_pos)
-	var de := Vector2(x, z).distance_to(_hall_e_pos)
-	var plaza_blend := 1.0 - smoothstep(14.0, 34.0, minf(dw, de))
-	h = lerpf(h, 0.95, plaza_blend)
-
-	# Slight raised hillside shoulders toward far north/east/south edges of the valley
-	var north_t := clampf((NORTH_MOUNTAIN_Z_M - z) / 80.0, 0.0, 1.4)
-	if z < 0.0:
-		var ridge_noise := 0.55 + 0.45 * absf(_noise.get_noise_2d(x * 0.8 + 19.0, z * 0.8))
-		h += pow(clampf(-z / 95.0, 0.0, 1.4), 1.45) * 44.0 * ridge_noise
-	elif north_t > 0.0:
-		h += north_t * north_t * 3.4
-
-	if x > PLAYABLE_SIZE_M:
-		var ex_t := clampf((x - PLAYABLE_SIZE_M) / 90.0, 0.0, 1.2)
-		var er_n := 0.5 + 0.5 * absf(_noise.get_noise_2d(x * 0.7, z * 0.7 + 44.0))
-		h += pow(ex_t, 1.3) * 28.0 * er_n
-
-	if z > PLAYABLE_SIZE_M:
-		var s_t := clampf((z - PLAYABLE_SIZE_M) / 95.0, 0.0, 1.2)
-		h += pow(s_t, 1.35) * 18.0
-
-	# Scenic western ocean coastline sloping smoothly beneath water level (y = -0.52)
-	if x < SEA_WEST_EDGE_M:
-		var coast_t := clampf((SEA_WEST_EDGE_M - x) / 34.0, 0.0, 1.0)
-		h = lerpf(h, -3.4, smoothstep(0.0, 1.0, coast_t))
-
-	# Carve winding river channel below water surface, keeping fords shallow & walkable
-	var rdist := river_dist(x, z)
-	if rdist < RIVER_HALF_WIDTH_M + 8.0:
-		var bank_t := 1.0 - smoothstep(RIVER_HALF_WIDTH_M - 1.5, RIVER_HALF_WIDTH_M + 8.0, rdist)
-		var bed_target := -1.85
-		if absf(z - _ford_n_pos.y) <= 9.0 or absf(z - _ford_s_pos.y) <= 9.0:
-			bed_target = -0.15
-		h = lerpf(h, bed_target, bank_t)
-
-	# Keep dirt roads smoothly graded for crisp marching armies
-	var rd := road_dist(x, z)
-	if rd < 5.5 and rdist > RIVER_HALF_WIDTH_M + 2.0 and x > SEA_WEST_EDGE_M + 4.0:
-		var road_t := 1.0 - smoothstep(1.8, 5.5, rd)
-		h = lerpf(h, maxf(0.28, h * 0.70), road_t * 0.65)
-
-	return h
+	var p := Vector2(x,z)
+	var grain := _noise.get_noise_2d(x*5.5,z*5.5)
+	var h := 1.38 + 2.6*_sample_vivi_height(x,z) + 1.1*_noise.get_noise_2d(x,z) + grain*.27
+	var crest := 0.0
+	for ridge: Vector4 in PEAKS:
+		var radius := ridge.z
+		if absf(x-ridge.x)>radius*1.25 or absf(z-ridge.y)>radius*1.25:
+			continue
+		var r := Vector2(x-ridge.x,z-ridge.y).length()/radius
+		var detail := _noise.get_noise_2d(x*14,z*14)
+		var weight := 1.0-smoothstep(.02,1.05,r + grain*.15 + detail*.055)
+		crest = maxf(crest,ridge.w*weight*(1.0+detail*.09))
+	# Match the open summit and its graded southern footpath in the navigation grid.
+	var shelf := 1.0-smoothstep(3.5,6.5,absf(x-157.0))
+	shelf *= smoothstep(340.0,343.0,z)*(1.0-smoothstep(362.0,367.0,z))
+	crest = lerpf(crest,13.0*(1.0-smoothstep(351.0,367.0,z)),shelf)
+	h += crest
+	h += 2.35*smoothstep(0.0,1.0,.5+.5*sin(x*.033+sin(z*.043))*cos(z*.026))
+	var home := minf(p.distance_to(_hall_w_pos),p.distance_to(_hall_e_pos))
+	h = lerpf(1.45,h,smoothstep(11.0,27.0,home))
+	var shore := x-coast_x(z)
+	h = lerpf(-3.2,-.68,smoothstep(-16.0,-3.0,shore)) + smoothstep(-1.0,17.0,shore)*(h+.68)
+	var river := river_dist(x,z)
+	var crossing := minf(absf(z-_ford_n_pos.y),absf(z-_ford_s_pos.y))
+	var channel := lerpf(-.72,-3.1,smoothstep(9.0,12.0,crossing))
+	return lerpf(channel,h,smoothstep(4.6,13.0,river+grain*.65))
 
 
 static func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:

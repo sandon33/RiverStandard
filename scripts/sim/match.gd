@@ -24,7 +24,7 @@ var economy: EconomySystem = EconomySystem.new()
 var construction: ConstructionSystem = ConstructionSystem.new()
 var production: ProductionSystem = ProductionSystem.new()
 var combat: CombatSystem = CombatSystem.new()
-var vision: VisionSystem = VisionSystem.new()
+var vision: VisionSystem = VisionSystem.new(TwinFordsGenerator.GRID_SIZE, TwinFordsGenerator.GRID_SIZE, TwinFordsGenerator.CELL_M)
 var research: ResearchSystem = ResearchSystem.new()
 var movement: MovementSystem = MovementSystem.new()
 var territory: TerritorySystem = TerritorySystem.new()
@@ -75,7 +75,7 @@ func _process(delta: float) -> void:
 
 
 func start_match(match_seed: int = DEFAULT_SEED) -> void:
-	definitions.load_defaults()
+	definitions.load_defaults(TwinFordsGenerator.CELL_M)
 	var errors := definitions.validate()
 	assert(errors.is_empty(), "Definitions validation failed: %s" % ", ".join(errors))
 
@@ -361,9 +361,9 @@ func step_tick() -> void:
 		vision.move_observer(eid, rec["cell"])
 
 	# 3. Step economy (gather, travel, deposit)
-	var prev_deposits := economy.deposited_events
+	var prev_wood := economy.get_stock(1, &"wood")
 	economy.step(FIXED_DT_S)
-	if economy.deposited_events > prev_deposits:
+	if economy.get_stock(1, &"wood") > prev_wood:
 		tutorial.record_event(&"wood_deposited")
 	for wid in economy.workers.keys():
 		if not state.entities.has(wid):
@@ -467,7 +467,7 @@ func issue_build(owner_id: int, building_id: StringName, origin_cell: Vector2i) 
 		return res
 	var sz: Vector2i = res["size"]
 	var center_cell := Vector2i(origin_cell.x + int(sz.x / 2), origin_cell.y + int(sz.y / 2))
-	var wpos := grid.cell_to_world(center_cell)
+	var wpos := grid.cell_to_world(center_cell) - Vector3(0.5,0,0.5) * grid.cell_size_m
 	state.entities[bid] = {
 		"id": bid,
 		"def_id": building_id,
@@ -609,7 +609,8 @@ func _execute_command(cmd: Dictionary) -> void:
 	if order_type == &"gather":
 		for aid in actors:
 			if economy.workers.has(aid) and economy.assign_gather(int(aid), target_eid):
-				tutorial.record_event(&"tree_selected")
+				if economy.sources[target_eid]["kind"] == &"wood":
+					tutorial.record_event(&"tree_selected")
 		return
 
 	if order_type == &"attack":
@@ -621,7 +622,7 @@ func _execute_command(cmd: Dictionary) -> void:
 		for aid in actors:
 			combat.set_target(int(aid), -1)
 			if economy.workers.has(aid):
-				economy.workers[aid]["state"] = EconomySystem.WorkerState.IDLE
+				economy.cancel_task(aid)
 		return
 
 	if order_type == &"move" or order_type == &"attack_move":
@@ -631,7 +632,7 @@ func _execute_command(cmd: Dictionary) -> void:
 			if state.entities.has(id_int) and not bool(state.entities[id_int].get("is_structure", false)):
 				unit_ids.append(id_int)
 				if economy.workers.has(id_int):
-					economy.workers[id_int]["state"] = EconomySystem.WorkerState.IDLE
+					economy.cancel_task(id_int)
 				combat.set_target(id_int, -1)
 		if not unit_ids.is_empty():
 			var goal_cell := grid.world_to_cell(target_pos)

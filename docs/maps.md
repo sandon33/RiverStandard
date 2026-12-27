@@ -1,8 +1,18 @@
 # Terrain, visibility and map generation
 
+## Oyster Reach | 27 December 2026
+
+World positions below are X and Z in metres. Start at (144,384). Follow the western trail to the dock near Z 375. Send workers to the two buoy clusters near (99,371) and (102,399) for food. The limestone quarry is at (120,397) and a broken outcrop lies near (144,404). Approach (157,347) from the south to reach the summit. Cliff cores block travel. The river turns past the right of the village with crossings near Z 388 and 572. Deep water stays closed to land units. Boats are scenery.
+
+Grid spacing is 0.5 m across 768 m. Hall, house and yard footprints span 12, 6 and 9 cells respectively. Long paths beyond 150 cells use weighted A* with factor 1.12. Workers recalculate travel after reservation changes. Use the Oyster Reach quick slot for new games.
+
 [Project index](../gameplan.md) · Revision 0.1 · Design proposal
 
-## Twin Fords
+## Live Twin Fords expansion
+
+The match uses 768 x 768 one-metre cells. Halls occupy eight cells per side around (144,384) and (624,384). The river follows WorldMacroAdapter. Ford rows are 195-212 and 555-572 inclusive. Read crossing centres from map_data. Mirror through (767-x,767-z). Use [MapUpdateV1](MapUpdateV1_Plan.md) for current implementation status.
+
+## Historical Twin Fords proposal
 
 A 96 × 96 grid spans 192 m. Origin is the north-west corner, x east and z south. Hall centres sit at (16,48) and (80,48). The river blocks columns 45–50 except rows 24–29 and 66–71. Place standard sites at (43,27) and (52,68). Both banks have equal travel distance to each crossing pair in aggregate.
 

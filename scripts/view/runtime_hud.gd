@@ -7,6 +7,7 @@ extends Control
 @onready var food_val: Label = $StocksPanel/Margin/HBox/FoodVal
 @onready var wood_val: Label = $StocksPanel/Margin/HBox/WoodVal
 @onready var stone_val: Label = $StocksPanel/Margin/HBox/StoneVal
+@onready var iron_val: Label = $StocksPanel/Margin/HBox/IronVal
 @onready var gold_val: Label = $StocksPanel/Margin/HBox/GoldVal
 @onready var pop_val: Label = $StocksPanel/Margin/HBox/PopVal
 @onready var worker_val: Label = $StocksPanel/Margin/HBox/WorkerVal
@@ -169,6 +170,7 @@ func _process(_delta: float) -> void:
 	if wood_val != null: wood_val.text = str(w)
 	if stone_val != null: stone_val.text = str(s)
 	if gold_val != null: gold_val.text = str(g)
+	iron_val.text = str(_match.economy.get_stock(1, &"iron"))
 	if pop_val != null: pop_val.text = "%d/%d" % [pop_u, pop_c]
 	if worker_val != null: worker_val.text = str(p1_workers)
 
@@ -279,14 +281,14 @@ func _on_save_pressed() -> void:
 	if _match == null:
 		return
 	var snap := SnapshotStore.capture_snapshot(_match.state, _match.economy, _match.production, _match.research)
-	var res := SaveSystem.save_atomic("quick_save", snap)
+	var res := SaveSystem.save_atomic("quick_save_oyster_reach", snap)
 	_show_status("Game saved." if bool(res.get("saved", false)) else "Save failed.")
 
 
 func _on_load_pressed() -> void:
 	if _match == null:
 		return
-	var res := SaveSystem.load_safe("quick_save", {}, true)
+	var res := SaveSystem.load_safe("quick_save_oyster_reach", {}, true)
 	if bool(res["loaded"]):
 		SnapshotStore.apply_snapshot(res["data"], _match.state, _match.economy, _match.production, _match.research, _match.combat)
 		_show_status("Save loaded.")

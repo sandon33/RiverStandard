@@ -2,7 +2,7 @@ class_name FogOverlay
 extends MeshInstance3D
 
 ## World-space fog-of-war overlay driven by VisionSystem and shaders/fog.gdshader.
-## Updates a 96x96 L8 ImageTexture every 4 ticks (0 = unknown, 128 = explored, 255 = visible).
+## Updates a grid-sized R8 ImageTexture every 4 ticks (0 = unknown, 128 = explored, 255 = visible).
 
 const UPDATE_EVERY_TICKS: int = 4
 
@@ -19,17 +19,18 @@ func _ready() -> void:
 	if sh == null:
 		return
 
-	var w := 192
-	var h := 192
-	if _match != null and _match.vision != null:
-		w = _match.vision.width
-		h = _match.vision.height
-	var map_w := float(w) * NavGrid.CELL_SIZE_M
-	var map_h := float(h) * NavGrid.CELL_SIZE_M
+	if _match == null:
+		return
+	var w := _match.vision.width
+	var h := _match.vision.height
+	var map_w := float(w) * _match.vision.cell_size_m
+	var map_h := float(h) * _match.vision.cell_size_m
 
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(map_w, map_h)
 	mesh = pm
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	extra_cull_margin = 900.0
 	position = Vector3(map_w * 0.5, 6.2, map_h * 0.5) # hovers cleanly above undulating terrain & low units
 
 	_image = Image.create(w, h, false, Image.FORMAT_R8)
@@ -38,9 +39,11 @@ func _ready() -> void:
 
 	_shader_mat = ShaderMaterial.new()
 	_shader_mat.shader = sh
+	_shader_mat.render_priority = 50
+	_shader_mat.set_shader_parameter("world_size", Vector2(map_w,map_h))
 	_shader_mat.set_shader_parameter("fog_mask", _texture)
-	_shader_mat.set_shader_parameter("unknown_color", Color(0.08, 0.09, 0.10, 0.86))
-	_shader_mat.set_shader_parameter("explored_color", Color(0.10, 0.11, 0.12, 0.42))
+	_shader_mat.set_shader_parameter("unknown_color", Color(0.08, 0.09, 0.10, 0.24))
+	_shader_mat.set_shader_parameter("explored_color", Color(0.10, 0.11, 0.12, 0.16))
 	material_override = _shader_mat
 
 	if _match != null:
@@ -64,13 +67,5 @@ func _refresh_now() -> void:
 	var vis := _match.vision
 	var w := vis.width
 	var h := vis.height
-	for y in range(h):
-		for x in range(w):
-			var st := vis.get_cell_state(1, Vector2i(x, y))
-			var v := 0.0
-			if st == VisionSystem.VisibilityState.VISIBLE:
-				v = 1.0
-			elif st == VisionSystem.VisibilityState.EXPLORED:
-				v = 0.5
-			_image.set_pixel(x, y, Color(v, 0.0, 0.0, 1.0))
+	_image.set_data(w, h, false, Image.FORMAT_R8, vis.fog_bytes(1))
 	_texture.update(_image)

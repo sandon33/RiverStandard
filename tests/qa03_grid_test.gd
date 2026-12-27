@@ -64,6 +64,8 @@ func _run_all() -> void:
 		if bool(data["used_fallback"]):
 			fallback_count += 1
 
+		_assert_true(tg.width == 1536 and tg.height == 1536 and tg.cell_size_m == 0.5, "Expected 768 m world with half-metre cells")
+		_assert_true(tg.world_to_cell(Vector3(767.99,0,767.99)) == Vector2i(1535,1535), "Last cell lost")
 		var wn := tg.find_path(w_exit, fn)
 		var ws := tg.find_path(w_exit, fs)
 		var en := tg.find_path(e_exit, fn)
@@ -76,12 +78,12 @@ func _run_all() -> void:
 
 		# Spot-check river blocking on seed 41
 		if s == 41:
-			_assert_true(tg.get_cell_type(Vector2i(47, 10)) == NavGrid.CellType.WATER, "River must block non-ford rows")
-			_assert_true(tg.get_cell_type(Vector2i(47, 48)) == NavGrid.CellType.WATER, "River center must block")
+			_assert_true(tg.get_cell_type(tg.world_to_cell(Vector3(WorldMacroAdapter.river_center_x(10.5),0,10.5))) == NavGrid.CellType.WATER, "River must block non-ford rows")
+			_assert_true(tg.get_cell_type(tg.world_to_cell(Vector3(WorldMacroAdapter.river_center_x(300.5),0,300.5))) == NavGrid.CellType.WATER, "River center must block")
 			_assert_true(tg.get_cell_type(fn) == NavGrid.CellType.FORD, "North ford must be FORD")
 			_assert_true(tg.get_cell_type(fs) == NavGrid.CellType.FORD, "South ford must be FORD")
 			var res_list: Array = data["resources"]
-			_assert_true(res_list.size() == 60, "Expected 60 mirrored resources (30/side), got %d" % res_list.size())
+			_assert_true(res_list.size() == 154, "Expected 152 mirrored resources and two fisheries, got %d" % res_list.size())
 			# Verify deterministic repeat produces identical resource count & coords
 			var data2 := TwinFordsGenerator.generate(41)
 			_assert_true(data2["resources"].size() == res_list.size(), "Repeated seed 41 must match resource count")

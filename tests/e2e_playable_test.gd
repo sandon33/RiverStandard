@@ -27,10 +27,10 @@ func _save_screenshot(path: String) -> void:
 	await process_frame
 	var img := root.get_viewport().get_texture().get_image()
 	if img != null and not img.is_empty():
-		var abs_path := ProjectSettings.globalize_path(path)
+		var abs_path := ProjectSettings.globalize_path("res://docs/evidence/oyster_reach/" + path.get_file())
 		DirAccess.make_dir_recursive_absolute(abs_path.get_base_dir())
 		img.save_png(abs_path)
-		print("SCREENSHOT: ", path, " (", img.get_width(), "x", img.get_height(), ")")
+		print("SCREENSHOT: ", abs_path, " (", img.get_width(), "x", img.get_height(), ")")
 
 
 func _run_all() -> void:
@@ -102,7 +102,7 @@ func _run_all() -> void:
 
 	# TEST 06: Construct a house -> resources deducted, foundation advances & completes
 	var h_center: Vector2i = m.state.entities[m.hall_ids[1]]["cell"]
-	var site := GovernorAI._find_build_site(m.grid, h_center + Vector2i(5, -2), Vector2i(2, 2))
+	var site := GovernorAI._find_build_site(m.grid, h_center + Vector2i(16, -8), m.definitions.get_building(&"house").footprint)
 	var w_pre_build := m.economy.get_stock(1, &"wood")
 	var build_res := m.issue_build(1, &"house", site)
 	_assert_true(bool(build_res["placed"]), "TEST 06: House foundation must place")

@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/resources/wood_logs.png" id="11_wood"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/resources/stone.png" id="12_stone"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/resources/gold.png" id="13_gold"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/resources/iron.png" id="13_iron"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/resources/population.png" id="14_pop"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/units/worker.png" id="15_worker"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/units/guard.png" id="16_guard"]
@@ -46,7 +47,7 @@ ambient_light_color = Color(0.85, 0.82, 0.74, 1)
 ambient_light_energy = 0.65
 fog_enabled = true
 fog_light_color = Color(0.84, 0.85, 0.82, 1)
-fog_density = 0.0018
+fog_density = 0.00065
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.14, 0.10, 0.07, 0.94)
@@ -133,6 +134,7 @@ transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -
 light_color = Color(1.0, 0.94, 0.84, 1)
 light_energy = 1.0
 shadow_enabled = true
+directional_shadow_max_distance = 185.0
 
 [node name="Entities" type="Node3D" parent="."]
 script = ExtResource("6_ent")
@@ -260,6 +262,24 @@ theme_override_font_sizes/font_size = 16
 text = "0"
 
 [node name="Sep4" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+layout_mode = 2
+
+[node name="IronIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+tooltip_text = "Iron"
+texture = ExtResource("13_iron")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IronVal" type="Label" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+
+[node name="SepIron" type="VSeparator" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]
 layout_mode = 2
 
 [node name="PopIcon" type="TextureRect" parent="HUD/HUDRoot/StocksPanel/Margin/HBox"]

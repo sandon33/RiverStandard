@@ -12,7 +12,6 @@ enum Formation {
 
 const MAX_STALL_TICKS: int = 20
 const MAX_REPLAN_ATTEMPTS: int = 3
-const ARRIVAL_DIST_M: float = 0.25
 
 var blocked_cell_entries: int = 0
 var _groups: Dictionary = {} # group_id -> Dictionary
@@ -60,11 +59,7 @@ static func allocate_formation_slots(
 		var lateral := (float(col) - float(cols - 1) * 0.5)
 		var depth := (float(row) - float(rows - 1) * 0.5)
 		# Line spreads laterally (perpendicular to facing); Column spreads along facing
-		var offset_2d: Vector2
-		if formation == Formation.COLUMN:
-			offset_2d = right * (lateral * 1.2) - fwd * (depth * 1.2)
-		else:
-			offset_2d = right * (lateral * 1.2) - fwd * (depth * 1.2)
+		var offset_2d := (right * lateral - fwd * depth) * (1.6 / grid.cell_size_m)
 		var ideal := Vector2i(
 			target_cell.x + int(round(offset_2d.x)),
 			target_cell.y + int(round(offset_2d.y))
@@ -236,21 +231,24 @@ func step(dt_s: float, grid: NavGrid, entities: Dictionary) -> Dictionary:
 							st["path_index"] = 0
 				continue
 
-			var wp_world := grid.cell_to_world(wp_cell)
-			var to_wp := Vector3(wp_world.x - pos.x, 0.0, wp_world.z - pos.z)
-			var dist := to_wp.length()
-			var max_step := speed_mps * dt_s
-
+			# Carry the unused part of the tick across cell centres. A fixed
+			# arrival tolerance gives an unintended speed bonus on a fine grid.
+			var remaining := speed_mps * dt_s
 			var next_pos := pos
-			if dist <= max_step + ARRIVAL_DIST_M:
-				next_pos = wp_world
-				st["path_index"] = p_idx + 1
-				if int(st["path_index"]) >= path.size():
-					st["arrived"] = true
-					grp_arrived += 1
-					arrived += 1
-			else:
-				next_pos = pos + to_wp.normalized() * max_step
+			while p_idx < path.size() and remaining > .000001:
+				if not grid.is_walkable(path[p_idx]):
+					break
+				var waypoint := grid.cell_to_world(path[p_idx])
+				var distance := next_pos.distance_to(waypoint)
+				next_pos = next_pos.move_toward(waypoint,remaining)
+				remaining -= distance
+				if remaining >= 0.0:
+					p_idx += 1
+			st["path_index"] = p_idx
+			if p_idx == path.size():
+				st["arrived"] = true
+				grp_arrived += 1
+				arrived += 1
 
 			var next_cell := grid.world_to_cell(next_pos)
 			if grid.is_walkable(next_cell):

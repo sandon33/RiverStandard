@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+render_mode depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
 // Multi-layer PBR Coastal Valley Terrain Shader (MapUpdateV1)
 // Uses all 8 bundled PBR sets from res://addons/terrain_texture_browser/samples/
@@ -22,8 +22,8 @@ uniform sampler2D nrm_grass1 : hint_normal, repeat_enable, filter_linear_mipmap;
 uniform sampler2D nrm_dirt2 : hint_normal, repeat_enable, filter_linear_mipmap;
 uniform sampler2D nrm_rocks6 : hint_normal, repeat_enable, filter_linear_mipmap;
 
-uniform float tile_scale = 0.085;
-uniform float rock_tile_scale = 0.055;
+uniform float tile_scale = 0.23;
+uniform float rock_tile_scale = 0.16;
 
 varying vec3 v_world_pos;
 varying vec3 v_world_normal;
@@ -85,11 +85,11 @@ void fragment() {
 
 	// 2. Packed dirt roads (vertex R)
 	vec3 dirt_col = texture(tex_dirt2, uv * 1.35).rgb;
-	float road_w = clamp(v_splat.r, 0.0, 1.0);
-	base_col = mix(base_col, dirt_col * vec3(1.06, 0.98, 0.86), road_w * 0.92);
+	float road_w = smoothstep(.19,.93,v_splat.r + (n_detail-.5)*.32);
+	base_col = mix(base_col, mix(dirt_col * vec3(1.21, 1.47, 1.36), dry_earth * 1.45, .55), road_w * 0.92);
 
 	// 3. Coastal beach sand & shallow riverbank gravel (vertex G + actual shoreline below y=-0.2)
-	vec3 sand_col = texture(tex_sand1, uv * 1.15).rgb;
+	vec3 sand_col = texture(tex_sand1, uv * 1.15).rgb * vec3(1.04,1.29,1.49);
 	float shore_w = clamp(v_splat.g + (1.0 - smoothstep(-0.85, -0.05, v_world_pos.y)) * 0.90, 0.0, 1.0);
 	base_col = mix(base_col, sand_col * vec3(1.02, 0.97, 0.86), shore_w * 0.82);
 
@@ -100,16 +100,19 @@ void fragment() {
 
 	// 5. Triplanar limestone & dark mountain cliff rock by slope and high altitude
 	float slope = 1.0 - clamp(v_world_normal.y, 0.0, 1.0);
-	float rock_w = smoothstep(0.16, 0.44, slope);
-	float peak_w = smoothstep(9.0, 26.0, v_world_pos.y);
+	float rock_w = smoothstep(0.09, 0.32, slope);
+	float peak_w = smoothstep(6.5, 16.0, v_world_pos.y);
 	vec3 cliff_col = triplanar_sample(tex_rocks6, v_world_pos, v_world_normal, rock_tile_scale);
 	vec3 rock_mix = mix(lime_col, cliff_col, smoothstep(0.28, 0.62, slope + peak_w * 0.5));
 	// Add subtle sunlit scree breakup on mid slopes
 	rock_mix = mix(rock_mix, scree_earth * 1.05, smoothstep(0.55, 0.85, n_macro) * (1.0 - peak_w) * 0.3);
+	rock_mix = mix(rock_mix,vec3(dot(rock_mix,vec3(.3,.59,.11))),.52) * vec3(.66,.69,.76);
 	base_col = mix(base_col, rock_mix, clamp(max(rock_w, peak_w * 0.85), 0.0, 1.0));
 
-	// Slight macro sunlight variation so vast 384x384m plains never look tiled
+	// Slight macro sunlight variation so vast 768x768m plains never look tiled
 	float macro_tint = 0.90 + 0.18 * texture(tex_ground1, uv_macro).r;
+	float sun_grass = (1.-road_w)*(1.-shore_w)*(1.-rock_w)*(1.-mine_w);
+	base_col *= mix(vec3(1.12,1.04,.95),vec3(2.03,1.88,.79),sun_grass);
 	ALBEDO = base_col * macro_tint;
 
 	// Normal map blend (grass -> dirt -> cliff)

@@ -30,32 +30,33 @@ func _run_all() -> void:
 
 	var cam_rig: CameraRig = match_node.get_node("CameraRig") as CameraRig
 	var match_input: MatchInput = match_node.get_node("MatchInput") as MatchInput
-	var hud_label: Label = match_node.get_node("HUD/HUDRoot/SelectionPanel/Margin/HBox/SelectionLabel") as Label
-	var hud_panel: Control = match_node.get_node("HUD/HUDRoot/SelectionPanel") as Control
+	var hud_label: Label = match_node.get_node("HUD/HUDRoot/CommandCard/Margin/HBox/SelectionSide/HeaderRow/SelectionLabel") as Label
+	var hud_panel: Control = match_node.get_node("HUD/HUDRoot/CommandCard") as Control
 
 	_assert_true(cam_rig != null and cam_rig.camera != null, "CameraRig and Camera3D must exist")
 	_assert_true(match_input != null, "MatchInput must exist")
 	_assert_true(hud_label != null and hud_panel != null, "HUD selection panel and label must exist")
 
 	# Spawn 12 friendly capsules (player 1) + 1 enemy capsule (player 2)
+	var field := Vector3(320,0,384)
 	var expected_ids: Array[int] = []
 	for i in range(12):
 		var col := i % 4
 		var row := int(i / 4)
-		var pos := Vector3((float(col) - 1.5) * 2.0, 0.0, (float(row) - 1.0) * 2.0)
+		var pos := field + Vector3((float(col) - 1.5) * 2.0, 0.0, (float(row) - 1.0) * 2.0)
 		var eid: int = match_node.state.register_entity(&"worker", 1, {"position": pos})
 		expected_ids.append(eid)
-	var enemy_id: int = match_node.state.register_entity(&"guard", 2, {"position": Vector3(0.0, 0.0, 0.0)})
+	var enemy_id: int = match_node.state.register_entity(&"guard", 2, {"position": field})
 
-	# 1. Verify zoom clamps to [14, 52] m
+	# 1. Verify zoom clamps to [14, 124] m
 	cam_rig.zoom(100.0)
 	_assert_true(abs(cam_rig.height_m - 14.0) < 0.001, "Zoom in must clamp to 14 m, got %f" % cam_rig.height_m)
 	cam_rig.zoom(-100.0)
-	_assert_true(abs(cam_rig.height_m - 52.0) < 0.001, "Zoom out must clamp to 52 m, got %f" % cam_rig.height_m)
+	_assert_true(abs(cam_rig.height_m - 124.0) < 0.001, "Zoom out must clamp to 124 m, got %f" % cam_rig.height_m)
 	cam_rig.height_m = CameraRig.DEFAULT_HEIGHT_M
 	cam_rig.yaw_rad = 0.0
 	cam_rig._apply_transform()
-	cam_rig.focus_point(Vector3.ZERO)
+	cam_rig.focus_point(field)
 	await process_frame
 
 	# 2. Compute screen bounding rect of all 12 friendly actors and drag-select them
@@ -82,10 +83,10 @@ func _run_all() -> void:
 	match_input.save_control_group(1)
 	cam_rig.pan(Vector2(1.0, 1.0), 2.5)
 	var moved_pos := cam_rig.global_position
-	_assert_true(moved_pos.length() > 10.0, "Camera must pan away before recall")
+	_assert_true(moved_pos.distance_to(field) > 10.0, "Camera must pan away before recall")
 	match_input.selected_ids = []
 	match_input.selection_changed.emit(match_input.selected_ids)
-	_assert_true(hud_label.text == "Selected: 0", "HUD label must reset to 0 after clear")
+	_assert_true(match_input.selected_ids.is_empty() and hud_label.text == "Town Hall", "Clearing the group must restore default hall information")
 
 	var recalled := match_input.recall_control_group(1)
 	_assert_true(recalled.size() == 12, "Control group 1 recall must restore 12 actors, got %d" % recalled.size())
@@ -93,18 +94,18 @@ func _run_all() -> void:
 
 	# Space centers camera on centroid of selection
 	var centroid := match_input.center_on_selection()
-	_assert_true(cam_rig.global_position.distance_to(centroid) < 0.01, "Center must move camera to selection centroid")
+	_assert_true(Vector2(cam_rig.global_position.x,cam_rig.global_position.z).distance_to(Vector2(centroid.x,centroid.z)) < 0.01, "Center must move camera to selection centroid")
 
 	# 4. Verify UI click-through is blocked on the HUD panel
 	var panel_rect := hud_panel.get_global_rect()
 	var panel_center := panel_rect.get_center()
-	_assert_true(match_input.is_pointer_over_ui(panel_center), "Pointer over SelectionPanel must report UI hit")
+	_assert_true(match_input.is_pointer_over_ui(panel_center), "Pointer over CommandCard must report UI hit")
 	match_input.begin_drag(panel_center)
 	_assert_true(not match_input.is_dragging, "Drag starting on UI panel must be rejected")
 	_assert_true(match_input.selected_ids.size() == 12, "UI click must not clear existing selection")
 
 	# 5. Verify command dispatch and validation (duplicate sequence & foreign actor)
-	var move_res := match_input.dispatch_order(&"move", Vector3(12.0, 0.0, 8.0))
+	var move_res := match_input.dispatch_order(&"move", field + Vector3(12.0, 0.0, 8.0))
 	_assert_true(bool(move_res["accepted"]), "Valid move order for 12 actors must be accepted")
 	_assert_true(match_node.commands.pending_count() == 1, "Command queue must hold 1 accepted command")
 

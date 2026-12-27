@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/oyster_reach.gd" id="1"]
+
+[node name="OysterReach" type="Node"]
+script = ExtResource("1")

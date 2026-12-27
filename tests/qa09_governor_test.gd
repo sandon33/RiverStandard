@@ -18,7 +18,7 @@ func _assert_true(cond: bool, msg: String) -> void:
 
 func _run_all() -> void:
 	var defs := Definitions.new()
-	defs.load_defaults()
+	defs.load_defaults(TwinFordsGenerator.CELL_M)
 
 	var map_data := TwinFordsGenerator.generate(41)
 	var grid: NavGrid = map_data["grid"]
@@ -39,9 +39,11 @@ func _run_all() -> void:
 
 	var state := MatchState.new()
 	state.reset(41)
+	state.register_entity(&"hall",1,{"cell":map_data.hall_west,"is_structure":true})
+	state.register_entity(&"hall",2,{"cell":map_data.hall_east,"is_structure":true})
 	var prod := ProductionSystem.new()
 	prod.set_player_pop(2, 6, 10)
-	prod.register_producer(2, 2, east_origin, Vector2i(4, 4), [&"worker"], east_exit)
+	prod.register_producer(2, 2, east_origin, TwinFordsGenerator.HALL_SIZE, [&"worker"], east_exit)
 
 	# Spawn 6 starting workers (3 food, 2 wood, 1 builder -> assigned to wood)
 	for i in range(6):

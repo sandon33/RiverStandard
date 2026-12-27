@@ -193,7 +193,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/lowland_forge/plugin.cfg", "res://addons/simplegrasstextured/plugin.cfg", "res://addons/terrain_texture_browser/plugin.cfg", "res://addons/viviWorldGen/plugin.cfg")
+enabled=PackedStringArray("res://addons/lowland_forge/plugin.cfg", "res://addons/simplegrasstextured/plugin.cfg", "res://addons/terrain_3d/plugin.cfg", "res://addons/terrain_texture_browser/plugin.cfg", "res://addons/viviWorldGen/plugin.cfg")
 
 [gui]
 

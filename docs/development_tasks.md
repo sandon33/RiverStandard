@@ -1,5 +1,11 @@
 # Implementation order and acceptance checks
 
+## Oyster Reach | 27 December 2026
+
+- [x] Replace active geography and halve grid spacing. Check hill access, quarry, fish delivery and navigation in tests/oyster_reach.tscn and QA-04.
+- [x] Check mining and HUD interactions in tests/expansion_mines.tscn, QA-02 and the live E2E fixture.
+- [ ] Profile large armies on the finer grid and check building foundations along uneven slopes in a long match.
+
 [Project index](../gameplan.md) · Revision 0.1 · Design proposal
 
 Process phases in numeric order. Each second task depends on its first. Use the prior phase as baseline except that P21 can proceed from P19 when multiplayer is deferred. Prototype minimal visibility for AI in P09 and basic serialization for research in P11. Complete them in P10 and P13. Start placeholder views at P02 and one Blender worker at P05.
@@ -243,3 +249,9 @@ For each phase retain the fixture, implementation diff and test record. On failu
 
 - [x] **P49 - Opening scene pass**. Verify terrain, hall, HUD labels and hidden opponents at seed 41.
 - [ ] **P50 - Repair P42**. Pass world_restore_test.gd and compare resumed simulation. See [quality audit](quality_audit.md).
+
+## MapUpdateV1 expansion
+- [x] M8a Launch 768 m Twin Fords with metre cells, check hall exits and both fords on seeds 0-99.
+- [x] M11a.1 Verify iron, gold and stone delivery and JSON stock round trip on seed 41.
+- [ ] M7b Compare the Terrain3D sample and existing renderer with matching camera, regional seams, export and frame timing. Retain current runtime until verified.
+- [ ] M8b Verify legacy compatibility and fix R10. Continue [MapUpdateV1](MapUpdateV1_Plan.md) including the open M11b download.

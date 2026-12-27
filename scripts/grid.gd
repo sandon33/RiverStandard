@@ -1,16 +1,17 @@
 class_name NavGrid
 extends RefCounted
 
-## 2D navigation & footprint grid (2 m per cell, origin NW, x east, z south).
+## 2D navigation & footprint grid (configurable metres per cell, origin NW, x east, z south).
 ## Atomic whole-footprint reservations and 8-neighbour A* without corner cutting.
 
 enum CellType {
 	DRY = 0,
 	WATER = 1,
 	FORD = 2,
+	CLIFF = 3,
 }
 
-const CELL_SIZE_M: float = 2.0
+var cell_size_m: float = 2.0
 const DIRS_8: Array[Vector2i] = [
 	Vector2i(1, 0),
 	Vector2i(-1, 0),
@@ -30,7 +31,9 @@ var _cells: PackedByteArray
 var _reserved: Dictionary = {} # int (flat index) -> int (owner/entity id)
 
 
-func _init(grid_width: int = 192, grid_height: int = 192) -> void:
+func _init(grid_width: int = 192, grid_height: int = 192, spacing_m: float = 2.0) -> void:
+	assert(spacing_m > 0.0)
+	cell_size_m = spacing_m
 	resize(grid_width, grid_height)
 
 
@@ -50,6 +53,15 @@ func is_in_bounds(cell: Vector2i) -> bool:
 
 func _idx(cell: Vector2i) -> int:
 	return cell.y * width + cell.x
+
+
+func paint_span(y: int, left: int, end: int, kind: CellType) -> void:
+	if y < 0 or y >= height:
+		return
+	var start := y * width
+	for x in range(maxi(left,0),mini(end,width)):
+		_cells[start+x] = kind
+	passability_revision += 1
 
 
 func set_cell_type(cell: Vector2i, cell_type: CellType) -> void:
@@ -83,7 +95,7 @@ func is_walkable(cell: Vector2i) -> bool:
 	if not is_in_bounds(cell):
 		return false
 	var i := _idx(cell)
-	if _cells[i] == CellType.WATER:
+	if _cells[i] == CellType.WATER or _cells[i] == CellType.CLIFF:
 		return false
 	return not _reserved.has(i)
 
@@ -102,7 +114,7 @@ func can_reserve_footprint(origin: Vector2i, size: Vector2i, dry_only: bool = tr
 			var ct := _cells[i] as CellType
 			if dry_only and ct != CellType.DRY:
 				return false
-			if not dry_only and ct == CellType.WATER:
+			if not dry_only and ct in [CellType.WATER,CellType.CLIFF]:
 				return false
 	return true
 
@@ -140,16 +152,16 @@ func reserved_cell_count() -> int:
 
 func cell_to_world(cell: Vector2i) -> Vector3:
 	return Vector3(
-		(float(cell.x) + 0.5) * CELL_SIZE_M,
+		(float(cell.x) + 0.5) * cell_size_m,
 		0.0,
-		(float(cell.y) + 0.5) * CELL_SIZE_M
+		(float(cell.y) + 0.5) * cell_size_m
 	)
 
 
 func world_to_cell(world_pos: Vector3) -> Vector2i:
 	return Vector2i(
-		int(floor(world_pos.x / CELL_SIZE_M)),
-		int(floor(world_pos.z / CELL_SIZE_M))
+		int(floor(world_pos.x / cell_size_m)),
+		int(floor(world_pos.z / cell_size_m))
 	)
 
 
@@ -158,25 +170,31 @@ func flood_reachable(start: Vector2i) -> PackedByteArray:
 	visited.resize(width * height)
 	if not is_walkable(start):
 		return visited
+	# Without corner cutting, diagonal reachability equals cardinal reachability.
+	# Flood horizontal spans to avoid allocating a queue entry for each cell.
 	var queue: Array[Vector2i] = [start]
-	var head := 0
-	visited[_idx(start)] = 1
-	while head < queue.size():
-		var cur: Vector2i = queue[head]
-		head += 1
-		for d in DIRS_8:
-			var nxt := cur + d
-			if not is_walkable(nxt):
+	while not queue.is_empty():
+		var c: Vector2i = queue.pop_back()
+		if visited[_idx(c)]:
+			continue
+		var left := c.x
+		var right := c.x
+		while left > 0 and is_walkable(Vector2i(left-1,c.y)):
+			left -= 1
+		while right+1 < width and is_walkable(Vector2i(right+1,c.y)):
+			right += 1
+		for x in range(left,right+1):
+			visited[c.y*width+x] = 1
+		for y in [c.y-1,c.y+1]:
+			if y < 0 or y >= height:
 				continue
-			var ni := _idx(nxt)
-			if visited[ni] != 0:
-				continue
-			# Forbid cutting blocked corners on diagonal moves.
-			if d.x != 0 and d.y != 0:
-				if not is_walkable(Vector2i(cur.x + d.x, cur.y)) or not is_walkable(Vector2i(cur.x, cur.y + d.y)):
-					continue
-			visited[ni] = 1
-			queue.append(nxt)
+			var inside := false
+			for x in range(left,right+1):
+				var i: int = y*width+x
+				var free := visited[i] == 0 and _cells[i] != CellType.WATER and _cells[i] != CellType.CLIFF and not _reserved.has(i)
+				if free and not inside:
+					queue.append(Vector2i(x,y))
+				inside = free
 	return visited
 
 
@@ -187,6 +205,8 @@ func find_path(start: Vector2i, goal: Vector2i) -> Array[Vector2i]:
 	if start == goal:
 		return [start]
 
+	# Prefer progress on long trips across the half-metre grid. Short paths stay exact.
+	var weight := 1.12 if start.distance_to(goal) > 150.0 else 1.0
 	var total := width * height
 	var start_idx := _idx(start)
 	var goal_idx := _idx(goal)
@@ -237,22 +257,22 @@ func find_path(start: Vector2i, goal: Vector2i) -> Array[Vector2i]:
 			var ni := ny * width + nx
 			if closed[ni] != 0:
 				continue
-			if _cells[ni] == CellType.WATER or _reserved.has(ni):
+			if _cells[ni] == CellType.WATER or _cells[ni] == CellType.CLIFF or _reserved.has(ni):
 				continue
 			var is_diag := (d.x != 0 and d.y != 0)
 			if is_diag:
 				var ax := cy * width + nx
 				var ay := ny * width + cx
-				if _cells[ax] == CellType.WATER or _reserved.has(ax):
+				if _cells[ax] == CellType.WATER or _cells[ax] == CellType.CLIFF or _reserved.has(ax):
 					continue
-				if _cells[ay] == CellType.WATER or _reserved.has(ay):
+				if _cells[ay] == CellType.WATER or _cells[ay] == CellType.CLIFF or _reserved.has(ay):
 					continue
 			var step_cost := 1.4142135 if is_diag else 1.0
 			var tentative_g := cur_g + step_cost
 			if tentative_g < g_score[ni]:
 				came_from[ni] = cur_idx
 				g_score[ni] = tentative_g
-				var f := tentative_g + _octile(Vector2i(nx, ny), goal)
+				var f := tentative_g + weight * _octile(Vector2i(nx, ny), goal)
 				heap_f.append(f)
 				heap_i.append(ni)
 				_sift_up(heap_f, heap_i, heap_i.size() - 1)

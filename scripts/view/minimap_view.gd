@@ -38,25 +38,29 @@ func _draw() -> void:
 	draw_circle(center, radius * 0.72, Color(0.41, 0.49, 0.25, 1.0))
 
 	if _match != null and _match.grid != null:
-		var map_w := float(_match.grid.width) * NavGrid.CELL_SIZE_M
-		var map_h := float(_match.grid.height) * NavGrid.CELL_SIZE_M
+		var map_w := float(_match.grid.width) * _match.grid.cell_size_m
+		var map_h := float(_match.grid.height) * _match.grid.cell_size_m
 
-		# Draw slight radial forest canopy texture clipped inside disc
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 2026
-		for _i in range(44):
-			var ang := rng.randf() * TAU
-			var dist := rng.randf_range(radius * 0.52, radius * 0.90)
-			var tp := center + Vector2(cos(ang), sin(ang)) * dist
-			draw_circle(tp, rng.randf_range(5.0, 9.5), Color(0.17, 0.25, 0.11, 0.72))
+		for ridge: Vector4 in WorldMacroAdapter.PEAKS:
+			var peak := _map_to_circle(ridge.x,ridge.y,map_w,map_h,center,radius)
+			var extent := minf(radius-peak.distance_to(center),ridge.z*radius*2/map_w)
+			if extent > 0:
+				draw_circle(peak,extent,Color("#74654c"))
+				draw_circle(peak,extent*.57,Color("#a99b81"))
+		for source in _match.map_data.get("resources",[]):
+			if source.kind != &"wood": continue
+			var p := _match.grid.cell_to_world(source.cell)
+			var tree := _map_to_circle(p.x,p.z,map_w,map_h,center,radius)
+			if tree.distance_to(center) < radius-3:
+				draw_circle(tree,2.6,Color("#32451e"))
 
 		# Western coastal sea tint (strictly non-self-intersecting)
 		var coast_left := PackedVector2Array()
 		var coast_right := PackedVector2Array()
-		var coast_wx := WorldMacroAdapter.SEA_WEST_EDGE_M + 8.0
-		var coast_cx := center.x + ((coast_wx / map_w) * 2.0 - 1.0) * radius
+
 		for i in range(25):
 			var t := float(i) / 24.0
+			var coast_cx := center.x + (WorldMacroAdapter.coast_x(t*map_h)/map_w*2.0-1.0)*radius
 			var y := lerpf(center.y - radius + 2.0, center.y + radius - 2.0, t)
 			var dy := y - center.y
 			var max_dx := sqrt(maxf(0.0, radius * radius - dy * dy))
@@ -76,7 +80,7 @@ func _draw() -> void:
 		# Actual winding valley river clipped cleanly to circle
 		var half_rw := ((WorldMacroAdapter.RIVER_HALF_WIDTH_M + 1.0) / map_w) * 2.0 * radius
 		var river_pts := PackedVector2Array()
-		var steps := 32
+		var steps := 120
 		for i in range(steps + 1):
 			var t := float(i) / float(steps)
 			var wz := t * map_h
@@ -103,11 +107,24 @@ func _draw() -> void:
 				var fp := _map_to_circle(fw.x, fw.z, map_w, map_h, center, radius)
 				draw_rect(Rect2(fp - Vector2(half_rw + 2.5, 4.0), Vector2((half_rw + 2.5) * 2.0, 8.0)), Color(0.78, 0.68, 0.44, 1.0))
 
+		# Match source IDs to the live economy so depleted mines disappear.
+		var ore_colors := {&"gold": Color("#ffd665"), &"iron": Color("#b4baca"), &"stone": Color("#ede3cc")}
+		for source in _match.economy.sources.values():
+			if not ore_colors.has(source.kind) or source.amount <= 0:
+				continue
+			var pos: Vector3 = source.position
+			if not _match.vision.is_cell_explored(1, _match.grid.world_to_cell(pos)):
+				continue
+			var marker := _map_to_circle(pos.x, pos.z, map_w, map_h, center, radius)
+			if marker.distance_to(center) < radius - 3:
+				draw_circle(marker, 3.0, Color("#30291e"))
+				draw_circle(marker, 2.0, ore_colors[source.kind])
+
 		# Permitted entities only (fog-filtered via VisionSystem)
 		var perm := _match.vision.get_permitted_view(1, _match.state.entities, _match.state.tick)
 		for blip in perm["minimap_blips"]:
 			var cell: Vector2i = blip["cell"]
-			var bp := _map_to_circle(float(cell.x) * NavGrid.CELL_SIZE_M, float(cell.y) * NavGrid.CELL_SIZE_M, map_w, map_h, center, radius)
+			var bp := _map_to_circle(float(cell.x) * _match.grid.cell_size_m, float(cell.y) * _match.grid.cell_size_m, map_w, map_h, center, radius)
 			if bp.distance_to(center) > radius - 4.0:
 				continue
 			var oid := int(blip["owner_id"])
@@ -125,7 +142,7 @@ func _draw() -> void:
 		# Camera viewport indicator box
 		if _cam_rig != null:
 			var cp := _map_to_circle(_cam_rig.global_position.x, _cam_rig.global_position.z, map_w, map_h, center, radius)
-			var box_sz := Vector2(26.0, 20.0)
+			var box_sz := Vector2(2.4, 1.8) * radius * _cam_rig.height_m / map_w
 			draw_rect(Rect2(cp - box_sz * 0.5, box_sz), Color(0.96, 0.93, 0.84, 0.92), false, 1.5)
 
 	# Double ornate antique gold rim

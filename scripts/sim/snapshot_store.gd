@@ -26,6 +26,9 @@ static func capture_snapshot(
 			"wood": int(st.get(&"wood", 0)),
 			"stone": int(st.get(&"stone", 0)),
 			"gold": int(st.get(&"gold", 0)),
+			"iron": int(st.get(&"iron", 0)),
+			"copper": int(st.get(&"copper", 0)),
+			"sulfur": int(st.get(&"sulfur", 0)),
 		}
 
 	var pop_out: Dictionary = {}
@@ -104,6 +107,8 @@ static func apply_snapshot(
 			int(st.get("stone", 0)),
 			int(st.get("gold", 0))
 		)
+		for ore in [&"iron", &"copper", &"sulfur"]:
+			eco.stocks[oid][ore] = int(st.get(ore, 0))
 
 	var pop_in: Dictionary = data.get("pop", {})
 	for k in pop_in.keys():

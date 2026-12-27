@@ -15,28 +15,24 @@ void vertex() {
 	VERTEX.y += sin(v_world_pos.x * 0.14 + TIME * 1.1) * 0.04 + cos(v_world_pos.z * 0.11 + TIME * 0.85) * 0.03;
 }
 
-void fragment() {
-	vec2 wp = v_world_pos.xz;
-	// Smooth multi-directional continuous waves (zero blocky noise grid artifacts)
-	float w1 = sin(wp.x * 0.22 + wp.y * 0.13 + TIME * wave_speed);
-	float w2 = sin(wp.x * -0.17 + wp.y * 0.28 + TIME * wave_speed * 0.72);
-	float w3 = cos(wp.x * 0.41 - wp.y * 0.37 - TIME * wave_speed * 1.15);
-	float wave = (w1 + w2 + w3 * 0.6) / 2.6;
-
-	float fresnel = pow(1.0 - max(dot(normalize(NORMAL), normalize(VIEW)), 0.0), 3.0);
-	float coastal_t = smoothstep(26.0, -35.0, wp.x);
-	vec3 col = mix(shallow_color.rgb, deep_color.rgb, clamp(coastal_t * 0.78 + (wave * 0.5 + 0.5) * 0.22, 0.0, 1.0));
-	col = mix(col, vec3(0.74, 0.84, 0.90), fresnel * 0.42);
-
-	// Soft rippling crest highlight (subtle sunlit sheen)
-	float sheen = smoothstep(0.58, 0.92, wave) * (0.18 + coastal_t * 0.22);
-	col = mix(col, foam_color.rgb, sheen);
-
-	ALBEDO = col;
-	ALPHA = mix(shallow_color.a, deep_color.a, clamp(coastal_t + fresnel * 0.35, 0.0, 1.0));
-	ROUGHNESS = mix(0.20, 0.09, fresnel);
-	METALLIC = 0.08;
-
-	vec3 n_pert = normalize(vec3(w1 * 0.18 + w3 * 0.08, 1.0, w2 * 0.18 - w3 * 0.08));
-	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(n_pert, 0.0)).xyz, 0.32));
+uniform sampler2D depth_map : hint_depth_texture, repeat_disable, filter_nearest;
+void fragment(){
+	vec2 p = v_world_pos.xz;
+	float t = TIME * wave_speed;
+	p += vec2(sin(p.y*.72+t*.6)+.3*cos(p.x*1.4), .45*sin(p.x*1.31+t*.4)+.36*cos(p.y*.63+p.x*.34));
+	vec4 floor_view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV*2.-1.,texture(depth_map,SCREEN_UV).r,1.);
+	float depth = max(0., VERTEX.z-floor_view.z/floor_view.w);
+	float shallow = 1.-smoothstep(.02,3.1,depth);
+	float a = sin(dot(p,vec2(1.3,3.2))+t+sin(p.x*1.35-t));
+	float b = cos(dot(p,vec2(-.87,5.7))-t*1.35+a);
+	float c = sin(dot(p,vec2(2.6,8.3))+a+b+t*.8);
+	float ripples = .52*a+.29*b+.19*c;
+	float foam = 1.-smoothstep(.08,.48,abs(depth-.28-.14*a-.08*b));
+	foam *= smoothstep(-.5,.82,b+c*.6);
+	vec3 water = mix(vec3(.018,.14,.23),vec3(.12,.44,.42),shallow);
+	water += vec3(.055,.08,.09)*ripples + .28*smoothstep(.75,1.,ripples);
+	ALBEDO = mix(water,vec3(.88,.94,.92),foam*.47);
+	ALPHA = clamp(.87-.44*shallow+foam*.31,.24,.98);
+	ROUGHNESS = .39;
+	NORMAL = normalize(mat3(VIEW_MATRIX)*normalize(vec3(.09*a+.04*c,1.,.12*b)));
 }

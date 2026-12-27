@@ -32,7 +32,11 @@ var deposited_events: int = 0
 var _seen_receipts: Dictionary = {} # receipt_key -> true
 
 
+var navigation: NavGrid
+var _routes := {}
+
 func clear() -> void:
+	_routes.clear()
 	sources.clear()
 	depots.clear()
 	stocks.clear()
@@ -136,6 +140,11 @@ func assign_gather(worker_id: int, source_id: int) -> bool:
 		if claimants.size() >= int(s["max_slots"]):
 			return false
 		_release_worker_slot(worker_id)
+		var slot := 0
+		for other in claimants:
+			if int(workers[other].get("slot",0)) == 0:
+				slot = 1
+		w["slot"] = slot
 		claimants.append(worker_id)
 
 	w["source_id"] = source_id
@@ -181,7 +190,10 @@ func step(dt_s: float) -> void:
 				_handle_source_depleted(wid)
 				continue
 			var target: Vector3 = sources[sid]["position"]
-			var move_res := _move_toward(pos, target, speed * dt_s)
+			var spots: Array = sources[sid].get("work_spots", [])
+			if spots.size() == 2:
+				target = spots[int(w.get("slot",0))]
+			var move_res := _travel(wid, pos, target, speed * dt_s)
 			w["position"] = move_res["pos"]
 			if bool(move_res["arrived"]):
 				w["state"] = WorkerState.GATHERING
@@ -220,7 +232,7 @@ func step(dt_s: float) -> void:
 					w["state"] = WorkerState.IDLE
 					continue
 			var target: Vector3 = depots[did]["position"]
-			var move_res := _move_toward(pos, target, speed * dt_s)
+			var move_res := _travel(wid, pos, target, speed * dt_s)
 			w["position"] = move_res["pos"]
 			if bool(move_res["arrived"]):
 				w["trip_seq"] = int(w["trip_seq"]) + 1
@@ -274,6 +286,12 @@ func _find_nearest_depot(owner_id: int, pos: Vector3) -> int:
 	return best_id
 
 
+func cancel_task(worker_id: int) -> void:
+	_release_worker_slot(worker_id)
+	workers[worker_id]["source_id"] = -1
+	workers[worker_id]["state"] = WorkerState.IDLE
+
+
 func _release_worker_slot(worker_id: int) -> void:
 	for sid in sources.keys():
 		var claimants: Array = sources[sid]["claimants"]
@@ -286,6 +304,43 @@ func _release_all_claimants(source_id: int) -> void:
 		return
 	var claimants: Array = sources[source_id]["claimants"]
 	claimants.clear()
+
+
+func _travel(wid: int, pos: Vector3, target: Vector3, budget: float) -> Dictionary:
+	if navigation == null:
+		return _move_toward(pos, target, budget)
+	var route: Dictionary = _routes.get(wid, {})
+	if route.get("target") != target or route.get("revision") != navigation.passability_revision or route.get("last") != pos:
+		var start := navigation.world_to_cell(pos)
+		var goal := navigation.world_to_cell(target)
+		# Depots take deliveries at their nearest accessible edge.
+		if navigation.is_reserved(goal):
+			route.erase("edge")
+			var nearest := INF
+			for direction in NavGrid.DIRS_8:
+				var edge := goal
+				while navigation.is_in_bounds(edge) and navigation.is_reserved(edge):
+					edge += direction
+				if navigation.is_walkable(edge) and edge.distance_to(start) < nearest:
+					nearest = edge.distance_to(start)
+					route["edge"] = edge
+			goal = route.get("edge", goal)
+		route = {"target":target, "revision":navigation.passability_revision,
+			"path":navigation.find_path(start, goal), "index":0, "last":pos}
+		_routes[wid] = route
+	if route.path.is_empty():
+		return {"pos":pos, "arrived":false}
+	while route.index < route.path.size():
+		var waypoint := navigation.cell_to_world(route.path[route.index])
+		var step := _move_toward(pos, waypoint, budget)
+		budget -= pos.distance_to(step.pos)
+		pos = step.pos
+		route.last = pos
+		if not step.arrived:
+			return step
+		route.index += 1
+	_routes.erase(wid)
+	return {"pos":pos, "arrived":true}
 
 
 static func _move_toward(pos: Vector3, target: Vector3, max_step: float) -> Dictionary:

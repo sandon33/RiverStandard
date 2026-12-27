@@ -311,7 +311,7 @@ func _dispatch_ground_order(screen_pos: Vector2, order_type: StringName) -> void
 	var t := -origin.y / dir.y
 	if t < 0.0:
 		return
-	var ground_hit := origin + dir * t
+	var ground_hit := _terrain_hit_xz(origin, dir, t)
 
 	# Context-sensitive right-click: enemy -> attack, resource -> gather, ground -> move
 	if order_type == &"move":
@@ -383,7 +383,7 @@ func _set_rally_at_screen(screen_pos: Vector2) -> void:
 	var t := -origin.y / dir.y
 	if t < 0.0:
 		return
-	var hit := origin + dir * t
+	var hit := _terrain_hit_xz(origin, dir, t)
 	_match.set_rally_point(local_player_id, hit)
 	status_message.emit("Gather point set!")
 
@@ -421,8 +421,8 @@ func enter_placement(building_id: StringName) -> void:
 	pending_build_id = building_id
 	pending_order_mode = &""
 	var bm := BoxMesh.new()
-	var w := float(bdef.footprint.x) * NavGrid.CELL_SIZE_M
-	var d := float(bdef.footprint.y) * NavGrid.CELL_SIZE_M
+	var w := float(bdef.footprint.x) * _match.grid.cell_size_m
+	var d := float(bdef.footprint.y) * _match.grid.cell_size_m
 	bm.size = Vector3(w * 0.94, 2.4, d * 0.94)
 	_placement_ghost.mesh = bm
 	_placement_ghost.visible = true
@@ -456,15 +456,16 @@ func _update_placement_ghost() -> void:
 	var t := -origin.y / dir.y
 	if t < 0.0:
 		return
-	var hit := origin + dir * t
+	var hit := _terrain_hit_xz(origin, dir, t)
 	var cell := _match.grid.world_to_cell(hit)
 	var site := Vector2i(cell.x - int(bdef.footprint.x / 2), cell.y - int(bdef.footprint.y / 2))
 	_placement_cell = site
 	var center_w := Vector3(
-		(float(site.x) + float(bdef.footprint.x) * 0.5) * NavGrid.CELL_SIZE_M,
+		(float(site.x) + float(bdef.footprint.x) * 0.5) * _match.grid.cell_size_m,
 		1.2,
-		(float(site.y) + float(bdef.footprint.y) * 0.5) * NavGrid.CELL_SIZE_M
+		(float(site.y) + float(bdef.footprint.y) * 0.5) * _match.grid.cell_size_m
 	)
+	center_w.y = WorldMacroAdapter.get_terrain_height(center_w.x, center_w.z) + .65
 	_placement_ghost.global_position = center_w
 	var can_afford: bool = true
 	for k in bdef.cost.keys():
@@ -488,3 +489,25 @@ func _try_confirm_placement() -> void:
 		status_message.emit("%s placed!" % String(bid).capitalize())
 	else:
 		status_message.emit("Cannot place %s (%s)." % [String(bid).capitalize(), String(res.get("reason", "blocked"))])
+
+
+# Refine the ray on the heightfield, then return planar simulation coordinates.
+func _terrain_hit_xz(origin: Vector3, direction: Vector3, t: float) -> Vector3:
+	# Search from the camera so the back slope cannot steal a summit click.
+	var low := maxf(0.0,(origin.y-65.0)/-direction.y)
+	var end := t + 4.0/-direction.y
+	while low < end:
+		var high := minf(low+1.25,end)
+		var p := origin + direction*high
+		if p.y <= WorldMacroAdapter.get_terrain_height(p.x,p.z):
+			for i in 8:
+				var mid := (low+high)*.5
+				p = origin + direction*mid
+				if p.y > WorldMacroAdapter.get_terrain_height(p.x,p.z):
+					low = mid
+				else:
+					high = mid
+			return Vector3(p.x,0,p.z)
+		low = high
+	var fallback := origin + direction*t
+	return Vector3(fallback.x,0,fallback.z)

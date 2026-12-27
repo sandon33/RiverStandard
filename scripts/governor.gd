@@ -84,7 +84,7 @@ func step(
 				has_yard = true
 				yard_id = int(bid)
 				var yard_origin: Vector2i = updated["origin"]
-				prod.register_producer(yard_id, owner_id, yard_origin, Vector2i(3, 3), [&"guard", &"bow"], yard_origin + Vector2i(-2, 1))
+				prod.register_producer(yard_id, owner_id, yard_origin, updated["size"], [&"guard", &"bow"], yard_origin + Vector2i(-2, 1))
 
 	plan_timer_s -= dt_s
 	if plan_timer_s > 0.0:
@@ -106,6 +106,8 @@ func _run_plan(
 	threat_near_hall: bool
 ) -> Array[Dictionary]:
 	var actions: Array[Dictionary] = []
+	var home: Vector2i = state.entities.get(hall_id, {}).get("cell", Vector2i(80,48))
+	var step_cells := int(2.0 / grid.cell_size_m)
 
 	# 1. Threat defense near hall
 	if threat_near_hall:
@@ -116,7 +118,7 @@ func _run_plan(
 	var free_pop := prod.get_pop_cap(owner_id) - (prod.get_pop_used(owner_id) + prod.get_pop_reserved(owner_id))
 	if free_pop <= 2 and prod.get_pop_cap(owner_id) < ProductionSystem.MAX_POP_CAP and not _has_unfinished(cs, &"house"):
 		var house_def := defs.get_building(&"house")
-		var site := _find_build_site(grid, Vector2i(78, 46), house_def.footprint)
+		var site := _find_build_site(grid, home + Vector2i(3, -5) * step_cells, house_def.footprint)
 		if site.x >= 0:
 			var bid := _next_bldg_id
 			_next_bldg_id += 1
@@ -141,7 +143,7 @@ func _run_plan(
 	# 4. Build yard if not yet built or under construction
 	if not has_yard and not _has_unfinished(cs, &"yard"):
 		var yard_def := defs.get_building(&"yard")
-		var site := _find_build_site(grid, Vector2i(72, 46), yard_def.footprint)
+		var site := _find_build_site(grid, home + Vector2i(-9, -4) * step_cells, yard_def.footprint)
 		if site.x >= 0:
 			var bid := _next_bldg_id
 			_next_bldg_id += 1
@@ -170,7 +172,7 @@ func _run_plan(
 	# 4c. Scout both crossings using observed terrain
 	if scouts_sent < scout_targets.size():
 		var target := scout_targets[scouts_sent]
-		var start_cell := Vector2i(77, 48)
+		var start_cell := home - Vector2i(3 * step_cells, 0)
 		var path := grid.find_path(start_cell, target)
 		if not path.is_empty():
 			scouts_sent += 1

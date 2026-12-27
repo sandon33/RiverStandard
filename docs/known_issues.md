@@ -1,5 +1,9 @@
 # Risks and unresolved decisions
 
+## Oyster Reach | 27 December 2026
+
+Start the default match with Godot 4.8 to reproduce the legacy bush-02 surface format warning. The model renders. Check building corners on steep shoulders before treating hillside placement as fully validated. The smoke test covers stock restoration, not complete entity restoration. Boats are decorative. The renderer comparison and export checks remain open.
+
 [Project index](../gameplan.md) · Revision 0.1 · Design proposal
 
 These are open risks and decisions. No game defects have been reproduced.
@@ -27,3 +31,10 @@ Record severity, build, operating system, map seed, reproduction steps, expected
 ## R10 - Release blocker, incomplete restore
 
 Windows Godot 4.8.stable.official.6b1d9928d seed 41. Run --headless --script tests/world_restore_test.gd. Capture starting state, train a worker, advance 600 ticks, apply snapshot. Expected 14 entities and views. Observed success with 16 of each (1/1). Avoid relying on quick load. P50 retest pending. See docs/quality_audit.md.
+
+## Map expansion checks on Godot 4.8, seed 41
+
+- R10 remains open. The 768 m HUD uses quick_save_twin_fords_768 to isolate legacy saves. Stock restore alone cannot restore entities.
+- M7 run tests/terrain3d_trial.gd using DYNAMIC_GAME and cast across the entire region. Only 497/900 rays matched because collision follows the camera. FULL_GAME matched 900/900 in the sample. Full-map cost remains unmeasured.
+- M11b download from cdn.3dassets.dev failed with curl error 6. Local iron portal in use. Existing Shapespark bush mesh emits an old surface format warning at match startup.
+- QA04 previously tested fixed points away from the generated river. It now crosses both real fords. The first enlarged seed 41 layout missed the 26 s wood delivery window. A starter tree by each exit restored the original acceptance check.

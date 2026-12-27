@@ -1,5 +1,9 @@
 # Change history
 
+## Oyster Reach | 27 December 2026
+
+Replaced the default battlefield with a 768 m coastal valley, inland ridges, a walkable summit, a winding river with two fords and two working fisheries. Reduced grid spacing to 0.5 m, tightened building footprints, scaled unit models, aligned picking and fog with elevation, and routed gatherers around blocked terrain. Corrected the per-cell movement speed bonus.
+
 [Project index](gameplan.md) · Revision 0.1 · Design proposal
 
 ## 0.5.1 · 2026-12-26 · Real ViviWorldGen Pipeline & Realistic Leafy Trees Only
@@ -490,3 +494,7 @@ No game implementation, skill installation or production art is included. For fu
 ## 2026-12-24 - Opening scene pass
 
 Added meadow and courtyard shading, hall details, varied trees, softened fog, hidden enemy views, clearer stock and selection labels and stricter worker tutorial checks. Added opening and restore tests. Reopened incomplete save and release checks.
+
+## 2026-12-27 - MapUpdateV1 first playable pass
+
+Twin Fords now spans 768 m per side with 1 m cells, matching fog, building footprints and camera limits. Added a standalone Terrain3D test, indexed ground mesh, iron portal, worker positions, ore markers, iron HUD and mineral stock serialization. Expanded quick saves use their own slot. Full world restoration, Terrain3D adoption and visual polish remain open.

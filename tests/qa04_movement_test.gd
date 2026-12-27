@@ -21,14 +21,17 @@ func _run_all() -> void:
 	var map_data := TwinFordsGenerator.generate(41)
 	var grid: NavGrid = map_data["grid"]
 
-	# Run twice: north ford (rows 24..29) and south ford (rows 66..71) per R03
-	var res_north := _run_crossing_case(grid, Vector2i(32, 26), Vector2i(62, 26), "north_ford")
-	var res_south := _run_crossing_case(grid, Vector2i(32, 68), Vector2i(62, 68), "south_ford")
+	# Preserve a 60 metre crossing test around the actual generated river.
+	var north: Vector2i = map_data.ford_north
+	var south: Vector2i = map_data.ford_south
+	var approach := Vector2i(60,0)
+	var res_north := _run_crossing_case(grid, north - approach, north + approach, "north_ford")
+	var res_south := _run_crossing_case(grid, south - approach, south + approach, "south_ford")
 
 	# Verify repeated deterministic slot allocation (no duplicate cells)
 	var unit_ids: Array[int] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-	var slots_a := MovementSystem.allocate_formation_slots(unit_ids, Vector2i(62, 26), Vector2(1, 0), MovementSystem.Formation.LINE, grid)
-	var slots_b := MovementSystem.allocate_formation_slots(unit_ids, Vector2i(62, 26), Vector2(1, 0), MovementSystem.Formation.LINE, grid)
+	var slots_a := MovementSystem.allocate_formation_slots(unit_ids, north + approach, Vector2(1, 0), MovementSystem.Formation.LINE, grid)
+	var slots_b := MovementSystem.allocate_formation_slots(unit_ids, north + approach, Vector2(1, 0), MovementSystem.Formation.LINE, grid)
 	var unique_cells: Dictionary = {}
 	for uid in unit_ids:
 		_assert_true(slots_a[uid] == slots_b[uid], "Slot allocation must be deterministic for unit %d" % uid)
@@ -82,6 +85,7 @@ func _run_crossing_case(grid: NavGrid, start_center: Vector2i, goal_center: Vect
 	var grp := mover.get_group_state(1)
 	var time_s := float(arrived_tick) * dt if arrived_tick > 0 else 999.0
 
+	_assert_true(time_s >= 19.9, "Fine cells must not accelerate a 60 m crossing at 3 m/s")
 	_assert_true(arrived_tick > 0, "[%s] all 12 units must cross within 90 s" % label)
 	_assert_true(mover.blocked_cell_entries == 0, "[%s] expected 0 blocked cell entries, got %d" % [label, mover.blocked_cell_entries])
 	_assert_true(bool(grp.get("compressed_ever", false)), "[%s] squad must compress to COLUMN inside ford" % label)

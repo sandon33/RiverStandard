@@ -9,7 +9,7 @@ var _buildings: Dictionary = {}
 var _locked: bool = false
 
 
-func load_defaults() -> void:
+func load_defaults(cell_m: float = 2.0) -> void:
 	_units = {}
 	_buildings = {}
 	_locked = false
@@ -29,6 +29,9 @@ func load_defaults() -> void:
 	_register_building(_make_building(&"stable", Vector2i(3, 3), 650, 2, 45.0, {"wood": 130}, 0, [&"rider"], &"charter", false))
 	_register_building(_make_building(&"workshop", Vector2i(3, 3), 700, 2, 45.0, {"wood": 120, "stone": 40}, 0, [&"ram"], &"charter", false))
 
+	# Authored footprint units span two metres.
+	for building in _buildings.values():
+		building.footprint = Vector2i(Vector2(building.footprint) * ((1.5 if cell_m == 0.5 else 2.0) / cell_m))
 	_units.make_read_only()
 	_buildings.make_read_only()
 	_locked = true

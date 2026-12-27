@@ -21,6 +21,8 @@ var _explored: Dictionary = {} # team_id -> PackedByteArray
 var _current_count: Dictionary = {} # team_id -> PackedInt32Array
 var _observers: Dictionary = {} # observer_id -> {id, team_id, cell, sight_cells, alive}
 var _ridges: PackedByteArray
+var _ridge_count := 0
+var _fog_bytes: Dictionary = {}
 var _structure_memory: Dictionary = {} # team_id -> Dictionary[entity_id, Dictionary]
 var _ticks_since_update: int = 0
 
@@ -34,6 +36,8 @@ func _init(grid_width: int = 192, grid_height: int = 192, p_cell_size_m: float =
 
 
 func clear() -> void:
+	_fog_bytes.clear()
+	_ridge_count = 0
 	_explored.clear()
 	_current_count.clear()
 	_observers.clear()
@@ -44,7 +48,10 @@ func clear() -> void:
 
 func set_ridge(cell: Vector2i, blocked: bool) -> void:
 	if _in_bounds(cell):
-		_ridges[_idx(cell)] = 1 if blocked else 0
+		var i := _idx(cell)
+		var value := 1 if blocked else 0
+		_ridge_count += value - _ridges[i]
+		_ridges[i] = value
 
 
 func register_observer(observer_id: int, team_id: int, cell: Vector2i, sight_m: float) -> void:
@@ -192,6 +199,7 @@ func _stamp_observer(obs: Dictionary, delta: int) -> void:
 	var r2 := r * r
 	var counts: PackedInt32Array = _current_count[team_id]
 	var explored: PackedByteArray = _explored[team_id]
+	var mask: PackedByteArray = _fog_bytes[team_id]
 
 	for dy in range(-r, r + 1):
 		for dx in range(-r, r + 1):
@@ -200,12 +208,13 @@ func _stamp_observer(obs: Dictionary, delta: int) -> void:
 			var c := Vector2i(origin.x + dx, origin.y + dy)
 			if not _in_bounds(c):
 				continue
-			if _is_blocked_by_ridge(origin, c):
+			if _ridge_count > 0 and _is_blocked_by_ridge(origin, c):
 				continue
 			var i := _idx(c)
 			counts[i] = maxi(0, counts[i] + delta)
 			if delta > 0:
 				explored[i] = 1
+			mask[i] = 255 if counts[i] > 0 else 128
 
 	_current_count[team_id] = counts
 	_explored[team_id] = explored
@@ -224,11 +233,17 @@ func _is_blocked_by_ridge(from_cell: Vector2i, to_cell: Vector2i) -> bool:
 	return false
 
 
+func fog_bytes(team_id: int) -> PackedByteArray:
+	_ensure_team(team_id)
+	return _fog_bytes[team_id]
+
+
 func _ensure_team(team_id: int) -> void:
 	if not _explored.has(team_id):
 		var e := PackedByteArray()
 		e.resize(width * height)
 		_explored[team_id] = e
+		_fog_bytes[team_id] = e.duplicate()
 	if not _current_count.has(team_id):
 		var c := PackedInt32Array()
 		c.resize(width * height)

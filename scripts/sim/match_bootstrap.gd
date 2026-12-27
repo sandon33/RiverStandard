@@ -28,6 +28,7 @@ static func setup_mirrored_match(
 
 	var map_data := TwinFordsGenerator.generate(map_seed)
 	var grid: NavGrid = map_data["grid"]
+	eco.navigation = grid
 	var hall_def := defs.get_building(&"hall")
 	var worker_def := defs.get_unit(&"worker")
 
@@ -49,7 +50,7 @@ static func setup_mirrored_match(
 		var h_origin: Vector2i = side["hall_origin"]
 		var exit_cell: Vector2i = side["exit_cell"]
 		var h_center: Vector2i = side["hall_center"]
-		var hall_world := grid.cell_to_world(h_center)
+		var hall_world := grid.cell_to_world(h_center) - Vector3(0.5,0,0.5) * grid.cell_size_m
 		var exit_world := grid.cell_to_world(exit_cell)
 
 		# Place warm town campfire in front of each City Hall (clear of hall footprint)
@@ -75,7 +76,7 @@ static func setup_mirrored_match(
 		var gate_dir := 1.0 if oid == 1 else -1.0
 		for i in range(culture.starting_workers):
 			var spread_x := (float(i) - float(culture.starting_workers - 1) * 0.5) * 0.75
-			var spawn_world := hall_world + Vector3(spread_x, 0.0, gate_dir * 4.2)
+			var spawn_world := hall_world + Vector3(spread_x, 0.0, gate_dir * 3.45)
 			var spawn_cell := grid.world_to_cell(spawn_world)
 			var wid := state.register_entity(&"worker", oid, {
 				"position": spawn_world,
@@ -92,6 +93,14 @@ static func setup_mirrored_match(
 	for r in map_data["resources"]:
 		var r_cell: Vector2i = r["cell"]
 		eco.register_source(src_id, r["kind"], int(r["amount"]), grid.cell_to_world(r_cell), 2)
+		if r.kind in [&"iron",&"stone",&"gold",&"copper",&"sulfur"]:
+			var spots: Array[Vector3] = []
+			for off in [Vector2i(-2,3),Vector2i(2,3),Vector2i(-3,0),Vector2i(3,0),Vector2i(0,-3)]:
+				if grid.is_walkable(r_cell+off*2):
+					spots.append(grid.cell_to_world(r_cell+off*2))
+				if spots.size() == 2:
+					break
+			eco.sources[src_id]["work_spots"] = spots
 		src_id += 1
 
 	if ai != null:

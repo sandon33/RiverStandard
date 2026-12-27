@@ -1,5 +1,9 @@
 # Milestones and current handoff
 
+## Oyster Reach | 27 December 2026
+
+Godot 4.8 stable 6b1d9928d, Forward+ on RTX 3060 Ti, seed 41. The active map uses the new shoreline and river, uplands, materials, trees, coastal food sources and smaller footprints. Godot MCP launched the map test. Direct engine runs verified right-click fishing (+20 food), summit access, adjacent impassable cliff, fixed quarry, iron/gold/stone (+10 each), and live match E2E 01-12. QA-02/04/05/06/09/10/13/16/19 passed. QA-03 reached both fords from both halls on 100/100 seeds (0-99), zero fallbacks. QA-04 measured 20.1 seconds per 60 m crossing, no blocked entries. The AI fixture raided at 222.3 seconds. See evidence/oyster_reach/valley.png, iron.png and 01 through 04. Next check long matches and placement on uneven ground.
+
 [Project index](../gameplan.md) · Revision 0.1 · Design proposal
 
 ## Current handoff
@@ -124,3 +128,5 @@ Append a row after each run. Mark a task passed only with observed results. Coun
 | ASSET-REG | Python 3.13.9 + Blender 5.2.4 + 7-Zip 26.06 + Godot 4.8 | — | Completed full safe asset pipeline: installed `7-Zip 26.06`, inspected **14 priority `.blend` files read-only (`--disable-autoexec`)** recording exact tris/dims/anims/poly_tier, inspected **all `.7z`/`.zip`/`.tar` archives (`0` warnings)**, extracted **8 standalone resource PNG icons** from `Medieval RTS Icon Atlas.png` with manifest and imported cleanly in Godot. Final registry: **439 files**, **7 exact SHA-256 dup groups**, **0 corrupt/empty**, **0 warnings**, **0 validation errors**. | `docs/assets/asset_registry.json`, `docs/assets/blend_inspection.json`, `docs/assets/icon_manifest.json` | Export selected `.blend` models & wire extracted icons into HUD |
 
 | P49 | 4.8.stable.official.6b1d9928d | 41 | Opening render passed at 1280x720, 14 views and 7 visible. QA10, QA16 and scripted E2E passed. P42 restore failed. | docs/evidence/phase_49/opening.png and docs/quality_audit.md | P50 restore world |
+
+| M7/M8a/M11a.1 | Godot 4.8.stable.official.6b1d9928d | 41, 0-99 | Live 768 m grid, 100/100 routes, scripted gathering and isolated Terrain3D trial passed. Full integration open. | docs/evidence/map_update_v1/expansion/results.md | M7b |
