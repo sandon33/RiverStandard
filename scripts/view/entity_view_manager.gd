@@ -40,14 +40,22 @@ func _ready() -> void:
 	_buildings_blue = {
 		&"hall": load("res://assets/models/buildings/kaykit_medieval/blue/building_castle_blue.gltf") as PackedScene,
 		&"house": load("res://assets/models/buildings/kaykit_medieval/blue/building_home_A_blue.gltf") as PackedScene,
-		&"yard": load("res://assets/models/buildings/kaykit_medieval/blue/building_barracks_blue.gltf") as PackedScene,
 		&"depot": load("res://assets/models/buildings/kaykit_medieval/blue/building_lumbermill_blue.gltf") as PackedScene,
+		&"plot": load("res://assets/models/buildings/kaykit_medieval/blue/building_windmill_blue.gltf") as PackedScene,
+		&"yard": load("res://assets/models/buildings/kaykit_medieval/blue/building_barracks_blue.gltf") as PackedScene,
+		&"tower": load("res://assets/models/buildings/kaykit_medieval/blue/building_tower_A_blue.gltf") as PackedScene,
+		&"stable": load("res://assets/models/buildings/kaykit_medieval/blue/building_home_B_blue.gltf") as PackedScene,
+		&"workshop": load("res://assets/models/buildings/kaykit_medieval/blue/building_blacksmith_blue.gltf") as PackedScene,
 	}
 	_buildings_red = {
 		&"hall": load("res://assets/models/buildings/kaykit_medieval/red/building_castle_red.gltf") as PackedScene,
 		&"house": load("res://assets/models/buildings/kaykit_medieval/red/building_home_A_red.gltf") as PackedScene,
-		&"yard": load("res://assets/models/buildings/kaykit_medieval/red/building_barracks_red.gltf") as PackedScene,
 		&"depot": load("res://assets/models/buildings/kaykit_medieval/red/building_lumbermill_red.gltf") as PackedScene,
+		&"plot": load("res://assets/models/buildings/kaykit_medieval/red/building_windmill_red.gltf") as PackedScene,
+		&"yard": load("res://assets/models/buildings/kaykit_medieval/red/building_barracks_red.gltf") as PackedScene,
+		&"tower": load("res://assets/models/buildings/kaykit_medieval/red/building_tower_A_red.gltf") as PackedScene,
+		&"stable": load("res://assets/models/buildings/kaykit_medieval/red/building_home_B_red.gltf") as PackedScene,
+		&"workshop": load("res://assets/models/buildings/kaykit_medieval/red/building_blacksmith_red.gltf") as PackedScene,
 	}
 
 	_glb_hall_fallback = load("res://assets/models/buildings/B01_hall_new.glb") as PackedScene
@@ -271,7 +279,7 @@ func _ensure_entity_view(entity_id: int) -> void:
 
 	# Normalize KayKit building & rigged unit scale/grounding automatically
 	if is_struct:
-		var target_w := 7.2 if def_id == &"hall" else (6.0 if def_id == &"yard" else (4.2 if def_id == &"house" else 4.6))
+		var target_w := 7.2 if def_id == &"hall" else (6.0 if (def_id == &"yard" or def_id == &"stable" or def_id == &"workshop") else (4.0 if def_id == &"tower" else (4.2 if def_id == &"house" else 4.6)))
 		_fit_to_footprint(model, target_w * 0.70)
 		model.rotation_degrees.y = 180.0 if owner_id == 2 else 0.0
 	else:

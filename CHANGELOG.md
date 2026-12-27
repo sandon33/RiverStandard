@@ -4,6 +4,17 @@
 
 Added centered stock counters, click-to-pan diamond minimap, speed switch, expandable construction tray and Menu with pause, settings and confirmed quit. Card artwork is rendered from local KayKit models by tests/render_hud_cards.gd. The windmill and second house represent the plot and stable.
 
+## 0.5.4 · 2026-12-27 · Fixed Missing 3D Models for Plot, Tower, Stable & Workshop
+
+- **Replaced white placeholder boxes (`scripts/view/entity_view_manager.gd`)**: Added the 4 missing KayKit Medieval team-colored GLTFs matching the Build Cards to both `_buildings_blue` and `_buildings_red`:
+  - `plot` → `building_windmill_*.gltf`
+  - `tower` → `building_tower_A_*.gltf`
+  - `stable` → `building_home_B_*.gltf`
+  - `workshop` → `building_blacksmith_*.gltf`
+  - Tuned footprint scales (`hall 7.2`, `yard/stable/workshop 6.0`, `tower 4.0`, `house 4.2`, `depot/plot 4.6`).
+- **Added missing build unlocks (`resources/league.tres`)**: Added `&"stable"` and `&"workshop"` to `allowed_buildings`.
+- **Verified**: Live D3D12 `tools/verify_all_buildings.gd` (**`placed=7/7 placeholders=0`**); visually inspected `docs/evidence/hud_reach/all_7_buildings.png`. Note: `Tower` requires `60 Wood + 80 Stone` while match start gives `180 Wood + 50 Stone` (gather 30 more Stone to build a Tower).
+
 ## 0.5.3 · 2026-12-27 · Switched HUD Icons to Crisp White WoldUI Lucide Icons
 
 - **Used `WoldIcons.texture(...)` (`addons/woldui/core/wold_icons.gd`, 1,848 bundled white Lucide icons, ISC license)** in `scripts/view/runtime_hud.gd` (`_glyph()` / `WOLD_ICONS`):

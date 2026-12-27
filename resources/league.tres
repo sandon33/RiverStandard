@@ -14,7 +14,7 @@ starting_stock = {
 "wood": 180
 }
 allowed_units = Array[StringName]([&"worker", &"guard", &"bow"])
-allowed_buildings = Array[StringName]([&"hall", &"house", &"depot", &"yard", &"plot", &"tower"])
+allowed_buildings = Array[StringName]([&"hall", &"house", &"depot", &"yard", &"plot", &"tower", &"stable", &"workshop"])
 allowed_doctrines = Array[StringName]([&"deep_baskets", &"drill_ground"])
 banner_shape = &"heron"
 primary_color = Color(0.71, 0.42, 0.28, 1)

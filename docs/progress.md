@@ -12,6 +12,8 @@ Godot 4.8 stable 6b1d9928d, Forward+ on RTX 3060 Ti, seed 41. The active map use
 
 ## Current handoff
 
+Update `0.5.4` verified on 2026-12-27: fixed white placeholder boxes for `plot`, `tower`, `stable`, and `workshop` by wiring their matching KayKit Medieval blue/red GLTFs in `scripts/view/entity_view_manager.gd` and adding `stable`/`workshop` to `resources/league.tres` `allowed_buildings`. Verified live in D3D12 (`tools/verify_all_buildings.gd`: **`placed=7/7 placeholders=0`**, `docs/evidence/hud_reach/all_7_buildings.png`). Note: `Tower` costs `80 Stone` vs `50` starting Stone (`insufficient_stone` until Stone is gathered).
+
 Update `0.5.3` verified on 2026-12-27: switched all HUD toolbar, Menu, and Build-tab icons in `scripts/view/runtime_hud.gd` to crisp white **WoldUI Lucide icons** via `WoldIcons.texture(...)` (`addons/woldui/core/wold_icons.gd`). Verified live in D3D12 (`tests/hud_reach.tscn`: **`HUD PASS true`**, `docs/evidence/hud_reach/default.png` & `build.png`).
 
 Update `0.5.2` verified on 2026-12-27: replaced all flat white-outline HUD icons (`Menu`, bottom-center dock, and Build category tabs) in `scripts/view/runtime_hud.gd` with cohesive painted medieval icons from `assets/ui/icons/` plus 5 newly downloaded & gold-styled **Game-icons.net** (CC BY 3.0) SVGs (`map_icon.svg`, `build_icon.svg`, `menu_icon.svg`, `close_icon.svg`, `all_icon.svg`). Visually verified live in D3D12 (`tests/hud_reach.tscn`: **`HUD PASS true`**, `docs/evidence/hud_reach/default.png` & `build.png`).
